@@ -24,12 +24,12 @@ const Projects = () => {
         </div>
 
         {/* Flexbox-based Grid */}
-        <div className="flex flex-wrap -mx-4">
+        <div className="flex flex-wrap -mx-5">
           {projects.slice(0, 6).map((project, index) => {
             const displayTitle = tr(project.homeTitle || project.title, language);
             const displayDescription = tr(project.description, language);
             return (
-            <div key={index} className="w-full md:w-1/2 lg:w-1/3 px-4 mb-8">
+            <div key={index} className="w-full md:w-1/2 lg:w-1/3 px-5 mb-10">
               {/* Animated Glowing Border Wrapper */}
               <div className="project-card relative group shadow-lg aspect-[4/3] w-full bg-transparent rounded-2xl z-0 border border-slate-200/70 dark:border-white/10">
 

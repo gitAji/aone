@@ -1,22 +1,38 @@
 "use client";
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
 import Link from "next/link";
 import Image from "next/image";
 import { useLanguage } from "@/context/LanguageContext";
 import { motion, AnimatePresence } from "framer-motion";
-import { FaEnvelope, FaPhone, FaExternalLinkAlt, FaUser } from "react-icons/fa";
+import { FaEnvelope, FaPhone, FaExternalLinkAlt, FaChevronDown } from "react-icons/fa";
 import ThemeToggle from "./ThemeToggle";
 
 const HamburgerMenu = () => {
   const { language, changeLanguage, t } = useLanguage();
   const [isOpen, setIsOpen] = useState(false);
+  // Language switcher is a dropdown (current flag + the other option
+  // revealed on click) instead of both flags shown side by side at all
+  // times -- same information, a narrower header pill.
+  const [langOpen, setLangOpen] = useState(false);
+  const langRef = useRef(null);
   // Portal target isn't available during SSR -- only render it once mounted
   // on the client.
   const [mounted, setMounted] = useState(false);
   useEffect(() => {
     setMounted(true);
   }, []);
+
+  useEffect(() => {
+    if (!langOpen) return;
+    const handleClickOutside = (e) => {
+      if (langRef.current && !langRef.current.contains(e.target)) {
+        setLangOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, [langOpen]);
 
   const toggleMenu = () => {
     setIsOpen(!isOpen);
@@ -50,29 +66,30 @@ const HamburgerMenu = () => {
 
   return (
     <div className="hamburger-menu flex items-center gap-3">
-      {/* Utility pill -- theme, language, and client portal used to float as
-          three separately-shaped buttons (a pill + two circles) with
-          inconsistent padding/rhythm; merged into one pill so the header
-          reads as CTA + one utility cluster + menu trigger, not five
-          disconnected shapes. Full version (all three segments) on desktop;
-          a trimmed two-segment version (no language, already reachable in
-          the fullscreen menu's footer) on mobile, matching the segments'
-          prior individual breakpoints. */}
+      {/* Utility pill -- theme + language. Client Portal used to live here
+          too but has moved to the footer (next to the cookie/accessibility
+          icons), so this pill stays theme + language only now. Language is
+          desktop-only here (a dropdown); on mobile it lives in the
+          fullscreen menu's footer row instead, where there's room for it. */}
       <div className="flex items-center gap-1 bg-slate-100 dark:bg-slate-900 pl-1.5 pr-1.5 py-1 rounded-full border border-slate-200/50 dark:border-slate-800/50">
         <ThemeToggle />
 
         {/* Language Switcher -- desktop only; on mobile it lives in the
-            fullscreen menu's footer row instead, where there's room for it. */}
-        <div className="hidden lg:flex items-center gap-2.5 pl-1">
-          <div className="w-px h-4 bg-slate-300 dark:bg-slate-800" />
+            fullscreen menu's footer row instead, where there's room for it.
+            A dropdown (current flag, click to reveal the other option)
+            instead of both flags shown side by side, to keep the pill
+            narrow. */}
+        <div ref={langRef} className="hidden lg:flex items-center pl-1 relative">
+          <div className="w-px h-4 bg-slate-300 dark:bg-slate-800 mr-2" />
           <button
-            onClick={() => changeLanguage('en')}
+            onClick={() => setLangOpen((o) => !o)}
             className="flex items-center gap-1.5 group transition-all duration-300"
-            aria-label="English"
+            aria-label="Change language"
+            aria-expanded={langOpen}
           >
             <Image
-              src={getFlagUrl('en')}
-              alt="English"
+              src={getFlagUrl(language)}
+              alt={language === 'en' ? 'English' : 'Norsk'}
               width={16}
               height={12}
               // w-4 h-3 pin both axes to exactly the declared 16x12 --
@@ -81,52 +98,49 @@ const HamburgerMenu = () => {
               // attribute (CSS always beats a presentational attribute) and
               // lets the real, unverifiable-from-here flagcdn ratio leak
               // through; explicit utility classes win over that base layer.
-              className={`w-4 h-3 rounded-[1px] transition-all duration-300 ${language === 'en' ? 'opacity-100 scale-105 shadow-sm' : 'opacity-40 group-hover:opacity-75'}`}
+              className="w-4 h-3 rounded-[1px] opacity-100 shadow-sm"
               unoptimized
             />
-            <span className={`text-[10px] font-bold tracking-wider transition-colors duration-300 ${language === 'en' ? 'text-rose-700 dark:text-rose-400' : 'text-slate-600 dark:text-slate-400 group-hover:text-slate-900 dark:group-hover:text-white'}`}>
-              EN
+            <span className="text-[10px] font-bold tracking-wider text-rose-700 dark:text-rose-400">
+              {language.toUpperCase()}
             </span>
+            <FaChevronDown className={`text-[7px] text-slate-400 transition-transform duration-200 ${langOpen ? 'rotate-180' : ''}`} />
           </button>
 
-          <div className="w-px h-3 bg-slate-300 dark:bg-slate-800" />
-
-          <button
-            onClick={() => changeLanguage('no')}
-            className="flex items-center gap-1.5 group transition-all duration-300"
-            aria-label="Norsk"
-          >
-            <Image
-              src={getFlagUrl('no')}
-              alt="Norsk"
-              width={16}
-              height={12}
-              className={`w-4 h-3 rounded-[1px] transition-all duration-300 ${language === 'no' ? 'opacity-100 scale-105 shadow-sm' : 'opacity-40 group-hover:opacity-75'}`}
-              unoptimized
-            />
-            <span className={`text-[10px] font-bold tracking-wider transition-colors duration-300 ${language === 'no' ? 'text-rose-700 dark:text-rose-400' : 'text-slate-600 dark:text-slate-400 group-hover:text-slate-900 dark:group-hover:text-white'}`}>
-              NO
-            </span>
-          </button>
-        </div>
-
-        {/* Client Portal -- hidden below 360px to leave room for the quote
-            button and menu trigger on the narrowest phones (same fallback
-            link then lives in the fullscreen menu's footer). */}
-        <div className="hidden min-[360px]:flex items-center pl-0.5">
-          <div className="w-px h-4 bg-slate-300 dark:bg-slate-800" />
-          <a
-            href="https://crm.aone.no"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group relative flex items-center justify-center w-7 h-7 rounded-full ml-1 transition-colors duration-200 hover:bg-black/5 dark:hover:bg-white/10 text-slate-700 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white"
-            aria-label="Client Login"
-          >
-            <FaUser className="text-sm" />
-            <span className="pointer-events-none absolute top-full left-1/2 mt-2.5 -translate-x-1/2 whitespace-nowrap rounded-md bg-slate-950 dark:bg-white px-2.5 py-1.5 text-[9px] font-black uppercase tracking-widest text-white dark:text-slate-900 opacity-0 scale-95 transition-all duration-200 group-hover:opacity-100 group-hover:scale-100 shadow-xl hidden sm:block">
-              CLIENT PORTAL
-            </span>
-          </a>
+          <AnimatePresence>
+            {langOpen && (
+              <motion.div
+                initial={{ opacity: 0, y: -4, scale: 0.96 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, y: -4, scale: 0.96 }}
+                transition={{ duration: 0.15 }}
+                className="absolute top-full right-0 mt-2 bg-white dark:bg-slate-900 rounded-xl shadow-xl border border-slate-200 dark:border-slate-800 overflow-hidden z-10"
+              >
+                {['en', 'no'].filter((l) => l !== language).map((l) => (
+                  <button
+                    key={l}
+                    onClick={() => {
+                      changeLanguage(l);
+                      setLangOpen(false);
+                    }}
+                    className="flex items-center gap-2 px-3 py-2 w-full whitespace-nowrap hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+                  >
+                    <Image
+                      src={getFlagUrl(l)}
+                      alt={l === 'en' ? 'English' : 'Norsk'}
+                      width={16}
+                      height={12}
+                      className="w-4 h-3 rounded-[1px]"
+                      unoptimized
+                    />
+                    <span className="text-[10px] font-bold tracking-wider text-slate-600 dark:text-slate-300">
+                      {l.toUpperCase()}
+                    </span>
+                  </button>
+                ))}
+              </motion.div>
+            )}
+          </AnimatePresence>
         </div>
       </div>
 
@@ -208,18 +222,6 @@ const HamburgerMenu = () => {
                     NO
                   </button>
                 </div>
-                {/* Below 360px the header hides the Client Portal icon to fit
-                    the quote button -- this is the fallback so the link
-                    stays reachable on those narrowest phones. */}
-                <a
-                  href="https://crm.aone.no"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hidden max-[359px]:flex items-center gap-2 font-bold tracking-widest uppercase text-white/40 hover:text-white transition-colors"
-                >
-                  {language === 'no' ? 'Kundeportal' : 'Client Portal'}
-                  <FaExternalLinkAlt className="text-[9px]" />
-                </a>
                 <div className="flex items-center gap-5 text-slate-400">
                   <a href="mailto:info@aone.no" className="flex items-center gap-2 hover:text-white transition-colors">
                     <FaEnvelope className="text-rose-500" />

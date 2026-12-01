@@ -8,6 +8,7 @@ const DynamicClientLogos = dynamic(() => import("@/components/ClientLogos"));
 const DynamicStatsStrip = dynamic(() => import("@/components/StatsStrip"));
 const DynamicServices = dynamic(() => import("@/components/Services"));
 const DynamicAISearchShowcase = dynamic(() => import("@/components/AISearchShowcase"));
+const DynamicPromoVideoShowcase = dynamic(() => import("@/components/PromoVideoShowcase"));
 const DynamicProjects = dynamic(() => import("@/components/Projects"));
 const DynamicTestimonials = dynamic(() => import("@/components/Testimonials"));
 const DynamicBrandingShowcase = dynamic(() => import("@/components/BrandingShowcase"));
@@ -27,6 +28,8 @@ const HomeClient = () => {
       <DynamicServices />
       {/* AI Search / GEO Showcase */}
       <DynamicAISearchShowcase />
+      {/* AI Automations promo video */}
+      <DynamicPromoVideoShowcase />
 
       {/* Projects */}
       <DynamicProjects />
