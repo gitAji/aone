@@ -63,7 +63,7 @@ const ProjectsShowcase = () => {
     <div
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
-      className="mt-10 min-h-[56px] flex flex-wrap items-center justify-center gap-3 sm:gap-4"
+      className="mt-5 min-h-[56px] flex flex-wrap items-center justify-center gap-3 sm:gap-4"
     >
       <AnimatePresence mode="popLayout">
         {current.map((project, i) => (
