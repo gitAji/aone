@@ -67,7 +67,7 @@ export const metadata = {
     type: "website",
     images: [
       {
-        url: "/images/og-image.png",
+        url: "/images/og-image.jpg",
         width: 1200,
         height: 630,
         alt: "Aone | AI-drevet digitalt byrå i Bergen",
@@ -78,7 +78,7 @@ export const metadata = {
     card: "summary_large_image",
     title: "Aone | Webdesign Bergen, Webutvikling & AI-byrå Norge",
     description: "Ledende AI-drevet digitalt byrå i Bergen. Premium webdesign, webutvikling og forretnings-AI for norske bedrifter.",
-    images: ["/images/og-image.png"],
+    images: ["/images/og-image.jpg"],
   },
 };
 

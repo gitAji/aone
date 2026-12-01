@@ -2,6 +2,7 @@ import { notFound } from 'next/navigation';
 import projects from "@/app/data/projects";
 import ProjectDetailClient from "./ProjectDetailClient";
 import { tr } from "@/lib/projectText";
+import { toOgImageUrl } from "@/lib/ogImage";
 
 // Metadata/JSON-LD generation runs server-side with no client language
 // state, so it defaults to Norwegian -- matching the site's own SSR default
@@ -34,13 +35,13 @@ export async function generateMetadata({ params }) {
       description,
       type: 'article',
       url,
-      images: [{ url: project.imageUrl, width: 1200, height: 630, alt: title }],
+      images: [{ url: toOgImageUrl(project.imageUrl), width: 1200, height: 630, alt: title }],
     },
     twitter: {
       card: 'summary_large_image',
       title: `${title} | Aone`,
       description,
-      images: [project.imageUrl],
+      images: [toOgImageUrl(project.imageUrl)],
     },
   };
 }

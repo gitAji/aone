@@ -99,7 +99,7 @@ const HeroSection = ({ isHomePage = false, title, subtitle }) => {
   }, [isHomePage, phrases.length]);
 
   return (
-    <section className={`relative flex items-center justify-center overflow-hidden ${isHomePage ? 'min-h-[100vh] pt-28 md:pt-40 pb-32' : 'min-h-[60vh] pt-32'} bg-slate-50 dark:bg-[#020617]`}>
+    <section className={`relative flex items-center justify-center overflow-hidden ${isHomePage ? 'min-h-[100vh] pt-28 md:pt-40 pb-40' : 'min-h-[60vh] pt-32'} bg-slate-50 dark:bg-[#020617]`}>
       
       {/* Refined Background Elements - Very subtle and professional */}
       <AnimatedGrid />
@@ -136,7 +136,7 @@ const HeroSection = ({ isHomePage = false, title, subtitle }) => {
               </div>
 
               {/* Subtitle */}
-              <p className="text-xl md:text-2xl text-slate-600 dark:text-slate-400 max-w-3xl mb-12 leading-relaxed font-medium">
+              <p className="text-xl md:text-2xl text-slate-600 dark:text-slate-400 max-w-3xl mb-8 leading-relaxed font-medium">
                 {t('hero.subtitle')}
               </p>
 
@@ -173,7 +173,7 @@ const HeroSection = ({ isHomePage = false, title, subtitle }) => {
                 {t('hero.trustStats')}
               </p>
 
-              <div className="mt-4 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-[11px] text-slate-600 dark:text-slate-400">
+              <div className="mt-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-[11px] text-slate-600 dark:text-slate-400">
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#f38020" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
                 </svg>

@@ -55,6 +55,10 @@ const HamburgerMenu = () => {
     return `https://flagcdn.com/w40/${code}.png`;
   };
 
+  // Request Quote + Free SEO Audit used to live as always-visible header
+  // buttons (crowding the header on every breakpoint); moved here so
+  // they're still one tap away from the nav, especially on mobile where
+  // the header has the least room to spare.
   const menuLinks = [
     { num: "00", name: t('nav.services'), href: '/services', desc: t('nav.desc.services') || "Tailored web design & business AI automation" },
     { num: "01", name: t('nav.pricing'), href: '/pricing', desc: t('nav.desc.pricing') || "Transparent packages & custom enterprise quotes" },
@@ -63,6 +67,8 @@ const HamburgerMenu = () => {
     { num: "04", name: t('nav.about'), href: '/about', desc: t('nav.desc.about') || "Our story, team values, and mission statement" },
     { num: "05", name: t('nav.blog'), href: '/blog', desc: t('nav.desc.blog') || "Insights, technology guides & industry news" },
     { num: "06", name: t('nav.contact'), href: '/contact', desc: t('nav.desc.contact') || "Get in touch or schedule a virtual discovery call" },
+    { num: "07", name: t('requestQuote'), href: '/request-quote', desc: t('nav.desc.requestQuote') || "Tell us about your project and get a custom quote" },
+    { num: "08", name: t('freeSeoAuditCta'), href: '/free-seo-audit', desc: t('nav.desc.freeSeoAudit') || "A free, no-obligation report on your current website" },
   ];
 
   return (
