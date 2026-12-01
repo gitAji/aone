@@ -143,7 +143,7 @@ const FreeConsultationClient = () => {
             {step === 1 && (
               <motion.div key="date" initial={{ opacity: 0, x: 12 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -12 }} transition={{ duration: 0.2 }}>
                 <h3 className={labelClass}>{isNo ? 'Velg en dato' : 'Pick a date'}</h3>
-                <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 mt-3">
+                <div className="grid grid-cols-2 sm:grid-cols-3 gap-3.5 mt-4">
                   {days.map((d) => {
                     const selected = selectedDate && d.getTime() === selectedDate.getTime();
                     return (
@@ -171,7 +171,7 @@ const FreeConsultationClient = () => {
                   <FaChevronLeft className="text-[9px]" /> {selectedDate?.toLocaleDateString(locale, { weekday: 'long', day: 'numeric', month: 'long' })}
                 </button>
                 <h3 className={labelClass}>{isNo ? 'Velg et klokkeslett' : 'Pick a time'}</h3>
-                <div className="grid grid-cols-3 sm:grid-cols-4 gap-2.5 mt-3">
+                <div className="grid grid-cols-3 sm:grid-cols-4 gap-3.5 mt-4">
                   {TIME_SLOTS.map((time) => {
                     const selected = selectedTime === time;
                     return (
