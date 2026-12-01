@@ -7,6 +7,7 @@ import { useLanguage } from "@/context/LanguageContext";
 import { motion, AnimatePresence } from "framer-motion";
 import { FaEnvelope, FaPhone, FaExternalLinkAlt, FaChevronDown } from "react-icons/fa";
 import ThemeToggle from "./ThemeToggle";
+import MailLink from "./MailLink";
 
 const HamburgerMenu = () => {
   const { language, changeLanguage, t } = useLanguage();
@@ -223,10 +224,10 @@ const HamburgerMenu = () => {
                   </button>
                 </div>
                 <div className="flex items-center gap-5 text-slate-400">
-                  <a href="mailto:info@aone.no" className="flex items-center gap-2 hover:text-white transition-colors">
-                    <FaEnvelope className="text-rose-500" />
-                    <span>info@aone.no</span>
-                  </a>
+                  <MailLink
+                    className="flex items-center gap-2 hover:text-white transition-colors"
+                    icon={<FaEnvelope className="text-rose-500" />}
+                  />
                   <a href="tel:40071654" className="hidden sm:flex items-center gap-2 hover:text-white transition-colors">
                     <FaPhone className="text-rose-500" />
                     <span>400 71 654</span>
