@@ -1,6 +1,7 @@
 import React from "react";
 import { FaEnvelope, FaPhone, FaArrowRight, FaMapMarkerAlt, FaCookieBite, FaUser } from "react-icons/fa";
 import Link from "next/link";
+import MailLink from "./MailLink";
 import * as CookieConsent from "vanilla-cookieconsent";
 import { useLanguage } from "@/context/LanguageContext";
 import { motion } from "framer-motion";
@@ -139,12 +140,15 @@ const Footer = () => {
           <div className="footer-section contact-info flex-1 min-w-0">
             <h3 className="text-[10px] uppercase tracking-[0.3em] font-black mb-8 text-white">Contact</h3>
             <div className="space-y-4">
-              <a href="mailto:info@aone.no" className="flex items-center gap-3 text-white group">
-                <div className="w-8 h-8 rounded-full bg-slate-800 flex items-center justify-center border border-slate-700 group-hover:bg-rose-500 group-hover:border-rose-500 transition-all">
-                  <FaEnvelope className="text-xs text-slate-400 group-hover:text-white transition-colors" />
-                </div>
-                <span className="text-sm font-bold group-hover:text-rose-500 transition-colors">info@aone.no</span>
-              </a>
+              <MailLink
+                className="flex items-center gap-3 text-white group"
+                textClassName="text-sm font-bold group-hover:text-rose-500 transition-colors"
+                icon={
+                  <div className="w-8 h-8 rounded-full bg-slate-800 flex items-center justify-center border border-slate-700 group-hover:bg-rose-500 group-hover:border-rose-500 transition-all">
+                    <FaEnvelope className="text-xs text-slate-400 group-hover:text-white transition-colors" />
+                  </div>
+                }
+              />
               <a href="tel:40071654" className="flex items-center gap-3 text-white group">
                 <div className="w-8 h-8 rounded-full bg-slate-800 flex items-center justify-center border border-slate-700 group-hover:bg-rose-500 group-hover:border-rose-500 transition-all">
                   <FaPhone className="text-xs text-slate-400 group-hover:text-white transition-colors" />
