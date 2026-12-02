@@ -1408,3 +1408,30 @@ html.custom-cursor-active,
 html.custom-cursor-active * {
   cursor: none !important;
 }
+
+/* Modals/popups (cookie consent, accessibility settings, exit-intent,
+   booking nudge, the voice widget) render above the custom cursor's own
+   z-index -- the cookie consent library in particular uses the maximum
+   possible z-index (2147483647). Rather than chase that with an even
+   higher z-index on the cursor, just give the native cursor back while
+   the pointer is over any of them, so there's always something visible
+   to click with. */
+html.custom-cursor-active [role="dialog"],
+html.custom-cursor-active [role="dialog"] *,
+html.custom-cursor-active #cc-main,
+html.custom-cursor-active #cc-main * {
+  cursor: auto !important;
+}
+
+html.custom-cursor-active [role="dialog"] a,
+html.custom-cursor-active [role="dialog"] button,
+html.custom-cursor-active [role="dialog"] input,
+html.custom-cursor-active [role="dialog"] select,
+html.custom-cursor-active [role="dialog"] textarea,
+html.custom-cursor-active [role="dialog"] label,
+html.custom-cursor-active #cc-main a,
+html.custom-cursor-active #cc-main button,
+html.custom-cursor-active #cc-main input,
+html.custom-cursor-active #cc-main [role="switch"] {
+  cursor: pointer !important;
+}
