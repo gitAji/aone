@@ -36,17 +36,15 @@ export async function POST(request) {
         to: email,
         subject: `We got your quote request, ${name}`,
         html: `
-          <div style="font-family: sans-serif; padding: 24px; color: #0f172a;">
-            <p>Hi ${name},</p>
-            <p>Thanks for requesting a quote from Aone. Here's what you sent us:</p>
-            <ul>
-              <li><strong>Services:</strong> ${services ? services.join(', ') : 'N/A'}</li>
-              <li><strong>Budget:</strong> ${budget}</li>
-              <li><strong>Timeline:</strong> ${timeline}</li>
-            </ul>
-            <p>We review every request personally and will get back to you with pricing and next steps within 24 hours.</p>
-            <p>Talk soon,<br>The Aone Team</p>
-          </div>
+          <p>Hi ${name},</p>
+          <p>Thanks for requesting a quote from Aone. Here's what you sent us:</p>
+          <ul>
+            <li><strong>Services:</strong> ${services ? services.join(', ') : 'N/A'}</li>
+            <li><strong>Budget:</strong> ${budget}</li>
+            <li><strong>Timeline:</strong> ${timeline}</li>
+          </ul>
+          <p>We review every request personally and will get back to you with pricing and next steps within 24 hours.</p>
+          <p>Talk soon,<br>The Aone Team</p>
         `,
       });
     } catch (err) {

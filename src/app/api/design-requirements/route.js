@@ -73,11 +73,9 @@ export async function POST(request) {
         to: email,
         subject: `We got your design requirements, ${contactPerson}`,
         html: `
-          <div style="font-family: sans-serif; padding: 24px; color: #0f172a;">
-            <p>Hi ${contactPerson},</p>
-            <p>Thanks for sending over your design requirements${companyName ? ` for ${companyName}` : ''}. Our team will review everything${logoUrl ? ' including your logo' : ''} and get back to you shortly.</p>
-            <p>Talk soon,<br>The Aone Team</p>
-          </div>
+          <p>Hi ${contactPerson},</p>
+          <p>Thanks for sending over your design requirements${companyName ? ` for ${companyName}` : ''}. Our team will review everything${logoUrl ? ' including your logo' : ''} and get back to you shortly.</p>
+          <p>Talk soon,<br>The Aone Team</p>
         `,
       });
     } catch (err) {

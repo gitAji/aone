@@ -65,6 +65,7 @@ export async function POST(request) {
         to: email,
         subject: `Your Free SEO & GEO Audit Report for ${url}`,
         html: buildReportEmailHtml(report),
+        skipWrapper: true,
       });
     } catch (err) {
       console.error('Failed to email SEO audit report:', err);

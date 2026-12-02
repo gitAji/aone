@@ -33,15 +33,13 @@ export async function POST(request) {
         to: email,
         subject: `We got your support ticket: ${subject}`,
         html: `
-          <div style="font-family: sans-serif; padding: 24px; color: #0f172a;">
-            <p>Hi ${name},</p>
-            <p>We've received your support ticket and will get back to you as soon as possible.</p>
-            <ul>
-              <li><strong>Subject:</strong> ${subject}</li>
-              <li><strong>Priority:</strong> ${priority}</li>
-            </ul>
-            <p>Thanks for your patience,<br>The Aone Team</p>
-          </div>
+          <p>Hi ${name},</p>
+          <p>We've received your support ticket and will get back to you as soon as possible.</p>
+          <ul>
+            <li><strong>Subject:</strong> ${subject}</li>
+            <li><strong>Priority:</strong> ${priority}</li>
+          </ul>
+          <p>Thanks for your patience,<br>The Aone Team</p>
         `,
       });
     } catch (err) {
