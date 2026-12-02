@@ -4,6 +4,37 @@ import { translations } from '@/lib/translations';
 
 const LanguageContext = createContext();
 
+function readCookie(name) {
+    const match = document.cookie.match(new RegExp('(?:^|; )' + name + '=([^;]*)'));
+    return match ? decodeURIComponent(match[1]) : null;
+}
+
+// No saved language preference yet -- guess Norwegian vs English from
+// whatever location signal is available, cheapest/most reliable first:
+//   1. middleware.js's best-effort "geo-country" cookie, set from a CDN
+//      geo header (Cloudflare's cf-ipcountry, etc.) when one is present
+//   2. the browser's IANA time zone -- Europe/Oslo is Norway-only and
+//      needs no network call or permission prompt
+//   3. the browser/OS language setting, as a last resort
+// Falls through to English, per request, when nothing points to Norway.
+function detectLanguage() {
+    const geoCountry = readCookie('geo-country');
+    if (geoCountry) return geoCountry.toUpperCase() === 'NO' ? 'no' : 'en';
+
+    try {
+        if (Intl.DateTimeFormat().resolvedOptions().timeZone === 'Europe/Oslo') return 'no';
+    } catch {
+        // Intl unsupported/unavailable -- fall through to the next signal.
+    }
+
+    const browserLang = (navigator.language || '').toLowerCase();
+    if (browserLang.startsWith('nb') || browserLang.startsWith('nn') || browserLang.startsWith('no')) {
+        return 'no';
+    }
+
+    return 'en';
+}
+
 export const LanguageProvider = ({ children }) => {
     const [language, setLanguage] = useState('no');
 
@@ -12,7 +43,7 @@ export const LanguageProvider = ({ children }) => {
         if (savedLanguage && (savedLanguage === 'en' || savedLanguage === 'no')) {
             setLanguage(savedLanguage);
         } else {
-            setLanguage('no');
+            setLanguage(detectLanguage());
         }
     }, []);
 
