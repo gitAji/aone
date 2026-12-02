@@ -3,6 +3,15 @@ import React, { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { FaMicrophone, FaPhoneSlash, FaTimes } from "react-icons/fa";
 import { useLanguage } from "@/context/LanguageContext";
+// Imported statically (not via next/dynamic's usual lazy import()) so
+// starting a call is synchronous from the click handler. This whole
+// widget is already behind a next/dynamic boundary one level up
+// (LayoutClientWrapper.js), so it costs nothing extra on pages where
+// nobody opens it -- but a dynamic import() *inside* the click handler
+// broke mobile Safari/Chrome: by the time it resolved, the user-gesture
+// that getUserMedia/WebRTC audio need had already expired, so the call
+// never got mic access on mobile even though it worked on desktop.
+import Vapi from "@vapi-ai/web";
 
 // Eira -- Aone's voice sales/customer advisor, configured in the Vapi
 // dashboard (11labs voice, soniox transcription). This key is Vapi's
@@ -44,12 +53,11 @@ export default function VapiWidget() {
     };
   }, []);
 
-  const startCall = async () => {
+  const startCall = () => {
     setOpen(true);
     setStatus("connecting");
     setTranscript([]);
 
-    const { default: Vapi } = await import("@vapi-ai/web");
     const vapi = new Vapi(PUBLIC_KEY);
     vapiRef.current = vapi;
 

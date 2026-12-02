@@ -1,5 +1,5 @@
 import React from "react";
-import { FaEnvelope, FaPhone, FaArrowRight, FaMapMarkerAlt, FaCookieBite } from "react-icons/fa";
+import { FaEnvelope, FaPhone, FaArrowRight, FaMapMarkerAlt, FaCookieBite, FaUserCircle } from "react-icons/fa";
 import Link from "next/link";
 import MailLink from "./MailLink";
 import * as CookieConsent from "vanilla-cookieconsent";
@@ -172,10 +172,10 @@ const Footer = () => {
           </p>
 
           {/* Cookie preferences on the left, accessibility settings on the
-              right -- Client Portal moved out of this row entirely (still
-              reachable from the nav menu, see HamburgerMenu.js), and the
-              floating chat widgets were removed site-wide, so this is now
-              just the two controls that always belong in a footer. */}
+              right. Client Portal sits alongside them -- it was dropped
+              from this row in an earlier pass on the assumption it was
+              still reachable from the nav menu, but it wasn't linked
+              anywhere else, so it's back here. */}
           <div className="flex items-center gap-4">
             <div className="flex items-center gap-3">
               <button
@@ -188,6 +188,16 @@ const Footer = () => {
                 <FaCookieBite className="text-sm text-slate-400 group-hover:text-white transition-colors" />
               </button>
               <SettingsFab />
+              <a
+                href="https://crm.aone.no"
+                target="_blank"
+                rel="noopener noreferrer"
+                title={t('footer.clientPortal') || 'Client Portal'}
+                aria-label={t('footer.clientPortal') || 'Client Portal'}
+                className="w-9 h-9 rounded-full bg-slate-800 flex items-center justify-center border border-slate-700 hover:bg-rose-500 hover:border-rose-500 transition-all group"
+              >
+                <FaUserCircle className="text-sm text-slate-400 group-hover:text-white transition-colors" />
+              </a>
             </div>
 
             <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-slate-800 bg-slate-900 text-[11px] text-slate-400">

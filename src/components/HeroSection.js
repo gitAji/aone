@@ -135,8 +135,10 @@ const HeroSection = ({ isHomePage = false, title, subtitle }) => {
                 </AnimatePresence>
               </div>
 
-              {/* Subtitle */}
-              <p className="text-xl md:text-2xl text-slate-600 dark:text-slate-400 max-w-3xl mb-8 leading-relaxed font-medium">
+              {/* Subtitle -- smaller and tighter on mobile, where the full
+                  two-sentence copy at the desktop size wrapped to 4+ lines
+                  and crowded everything below it. */}
+              <p className="text-base sm:text-xl md:text-2xl text-slate-600 dark:text-slate-400 max-w-3xl mb-8 leading-snug sm:leading-relaxed font-medium px-2 sm:px-0">
                 {t('hero.subtitle')}
               </p>
 
@@ -180,7 +182,12 @@ const HeroSection = ({ isHomePage = false, title, subtitle }) => {
                 <span>Protected by <strong className="font-bold text-slate-700 dark:text-slate-300">Cloudflare</strong></span>
               </div>
 
-              <ProjectsShowcase />
+              {/* Rotating project pills -- hidden on mobile, where they
+                  pushed the hero past a comfortable scroll length on top
+                  of the subtitle, CTAs and trust line already there. */}
+              <div className="hidden sm:block">
+                <ProjectsShowcase />
+              </div>
             </>
           ) : (
             <>
