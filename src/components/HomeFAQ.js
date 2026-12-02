@@ -1,5 +1,7 @@
 "use client";
 import React, { useState } from "react";
+import Link from "next/link";
+import { FaArrowRight } from "react-icons/fa";
 import { useLanguage } from "@/context/LanguageContext";
 import { translations } from "@/lib/translations";
 
@@ -10,7 +12,8 @@ import { translations } from "@/lib/translations";
 const faqSchemaItems = translations.no.homeFaq.items;
 
 const HomeFAQ = () => {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
+  const isNo = language === "no";
   const [openIndex, setOpenIndex] = useState(0);
   const faq = t("homeFaq");
   const items = faq?.items || [];
@@ -37,17 +40,28 @@ const HomeFAQ = () => {
           }),
         }}
       />
-      <div className="container mx-auto px-6 max-w-3xl">
-        <header className="text-center mb-12">
-          <h2
-            id="home-faq-heading"
-            className="text-3xl md:text-4xl font-bold text-slate-900 dark:text-white mb-4 font-clash"
-          >
-            {faq?.title}
-          </h2>
-          <p className="text-slate-600 dark:text-slate-400">{faq?.subtitle}</p>
-        </header>
-        <div className="divide-y divide-slate-200 dark:divide-slate-800">
+      <div className="container mx-auto px-6 max-w-6xl">
+        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] gap-12 lg:gap-16">
+          {/* Left column -- sticky intro + a direct way out for anyone
+              whose question isn't answered below. */}
+          <header className="lg:sticky lg:top-32 lg:self-start text-center lg:text-left">
+            <h2
+              id="home-faq-heading"
+              className="text-3xl md:text-4xl font-bold text-slate-900 dark:text-white mb-4 font-clash"
+            >
+              {faq?.title}
+            </h2>
+            <p className="text-slate-600 dark:text-slate-400 mb-8">{faq?.subtitle}</p>
+            <Link
+              href="/contact"
+              className="group hidden lg:inline-flex items-center gap-2 text-sm font-bold text-rose-600 dark:text-rose-400 hover:gap-3 transition-all duration-300"
+            >
+              {isNo ? "Fortsatt spørsmål? Kontakt oss" : "Still have questions? Contact us"}
+              <FaArrowRight className="text-xs" />
+            </Link>
+          </header>
+
+          <div className="divide-y divide-slate-200 dark:divide-slate-800">
           {items.map((item, i) => {
             const isOpen = openIndex === i;
             return (
@@ -83,6 +97,15 @@ const HomeFAQ = () => {
               </div>
             );
           })}
+          </div>
+
+          <Link
+            href="/contact"
+            className="group inline-flex lg:hidden items-center justify-center gap-2 text-sm font-bold text-rose-600 dark:text-rose-400 -mt-4"
+          >
+            {isNo ? "Fortsatt spørsmål? Kontakt oss" : "Still have questions? Contact us"}
+            <FaArrowRight className="text-xs" />
+          </Link>
         </div>
       </div>
     </section>

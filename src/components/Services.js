@@ -1,3 +1,4 @@
+"use client";
 import React from "react";
 import {
   FaCode,
@@ -6,14 +7,24 @@ import {
   FaCameraRetro,
   FaVideo,
   FaShoppingBag,
+  FaArrowUp,
 } from "react-icons/fa";
+import { motion } from "framer-motion";
 
 import { useLanguage } from "@/context/LanguageContext";
 
 const ServiceCard = ({ href, icon: Icon, title, description, color, number }) => {
+  // Staggers each card's scroll-reveal by its own position (number is
+  // "01".."06") instead of needing a separate index prop at every call site.
+  const delay = number ? (parseInt(number, 10) - 1) * 0.08 : 0;
+
   return (
-    <a
+    <motion.a
       href={href}
+      initial={{ opacity: 0, y: 28 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.3 }}
+      transition={{ duration: 0.5, delay }}
       className="group relative rounded-3xl border border-slate-200/80 dark:border-white/10 transition-all duration-500 hover:shadow-[0_40px_80px_rgba(0,0,0,0.2)] hover:-translate-y-2 overflow-hidden block h-full bg-slate-100 dark:bg-slate-800"
     >
       {/* 2. Animated Gold Snake Border Layer */}
@@ -25,6 +36,12 @@ const ServiceCard = ({ href, icon: Icon, title, description, color, number }) =>
       <div className="relative z-20 bg-white dark:bg-slate-900 m-[3px] rounded-[21px] p-8 h-[calc(100%-6px)] overflow-hidden flex flex-col">
         {/* Subtle glow background */}
         <div className="absolute inset-0 bg-gradient-to-br from-amber-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+
+        {/* Corner "open" arrow -- slides in from off-screen on hover, a
+            common banner-style affordance that this card links somewhere. */}
+        <div className="absolute top-6 right-6 z-10 w-9 h-9 rounded-full bg-slate-900 dark:bg-white flex items-center justify-center translate-x-10 -translate-y-10 opacity-0 group-hover:translate-x-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500 ease-out">
+          <FaArrowUp className="text-xs text-white dark:text-slate-900 rotate-45" />
+        </div>
 
         <div className="relative z-10 flex flex-col h-full">
           {number && (
@@ -40,7 +57,7 @@ const ServiceCard = ({ href, icon: Icon, title, description, color, number }) =>
           <p className="text-slate-600 dark:text-white leading-relaxed font-medium flex-grow">{description}</p>
         </div>
       </div>
-    </a>
+    </motion.a>
   );
 };
 

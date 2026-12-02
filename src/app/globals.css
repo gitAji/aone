@@ -256,13 +256,18 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--border-color);
+  background: linear-gradient(180deg, #fb7185, #f59e0b);
   border-radius: 5px;
   border: 3px solid var(--background-color);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--secondary-color);
+  background: linear-gradient(180deg, #f43f5e, #d97706);
+}
+
+/* Firefox */
+html {
+  scrollbar-color: #fb7185 var(--background-color);
 }
 
 html {
@@ -1394,4 +1399,12 @@ html.a11y-stop-animations *::after {
 .group:hover .ghost-link-arrow,
 .group\/item:hover .ghost-link-arrow {
   transform: translate(3px, -3px);
+}
+
+/* Hides the native cursor only once CustomCursor.js has confirmed a fine
+   pointer (desktop with a mouse/trackpad) and mounted its own -- never
+   touch devices, and never before the replacement is actually drawn. */
+html.custom-cursor-active,
+html.custom-cursor-active * {
+  cursor: none !important;
 }

@@ -11,6 +11,7 @@ import { ThemeProvider } from "@/context/ThemeContext";
 import ExitIntentPopup from "@/components/ExitIntentPopup";
 import ChatWidget from "@/components/ChatWidget";
 import BookingNudge from "@/components/BookingNudge";
+import CustomCursor from "@/components/CustomCursor";
 
 const DynamicReferralPopup = dynamic(() =>
   import("@/components/ReferralPopup").then((mod) => mod.default)
@@ -98,6 +99,10 @@ export default function LayoutClientWrapper({ children }) {
             as Clarity/GTM elsewhere on this site. Also desktop-only
             (isDesktop) so its script never loads on mobile. */}
         {hasChatConsent && isDesktop && <DynamicTawkToMessenger />}
+        {/* Replaces the native pointer with a dot + trailing ring, desktop
+            only (checks for a fine pointer itself) -- a common "modern
+            agency site" touch. */}
+        <CustomCursor />
       </ThemeProvider>
     </LanguageProvider>
   );
