@@ -1,5 +1,5 @@
 import React from "react";
-import { FaEnvelope, FaPhone, FaArrowRight, FaMapMarkerAlt, FaCookieBite, FaUser } from "react-icons/fa";
+import { FaEnvelope, FaPhone, FaArrowRight, FaMapMarkerAlt, FaCookieBite } from "react-icons/fa";
 import Link from "next/link";
 import MailLink from "./MailLink";
 import * as CookieConsent from "vanilla-cookieconsent";
@@ -171,14 +171,13 @@ const Footer = () => {
             &copy; {new Date().getFullYear()} Aone. {t('footer.rights')}
           </p>
 
-          {/* Accessibility + cookie preference controls, plus Client Portal
-              (moved here from the header to free up space there) -- grouped
-              right next to the Cloudflare badge, one clearly labeled icon
-              button each, inline in the footer (never floating over the
-              page), so visitors can always find them regardless of page. */}
+          {/* Cookie preferences on the left, accessibility settings on the
+              right -- Client Portal moved out of this row entirely (still
+              reachable from the nav menu, see HamburgerMenu.js), and the
+              floating chat widgets were removed site-wide, so this is now
+              just the two controls that always belong in a footer. */}
           <div className="flex items-center gap-4">
             <div className="flex items-center gap-3">
-              <SettingsFab />
               <button
                 type="button"
                 onClick={() => CookieConsent.showPreferences()}
@@ -188,16 +187,7 @@ const Footer = () => {
               >
                 <FaCookieBite className="text-sm text-slate-400 group-hover:text-white transition-colors" />
               </button>
-              <a
-                href="https://crm.aone.no"
-                target="_blank"
-                rel="noopener noreferrer"
-                title={language === 'no' ? 'Kundeportal' : 'Client Portal'}
-                aria-label={language === 'no' ? 'Kundeportal' : 'Client Portal'}
-                className="w-9 h-9 rounded-full bg-slate-800 flex items-center justify-center border border-slate-700 hover:bg-rose-500 hover:border-rose-500 transition-all group"
-              >
-                <FaUser className="text-sm text-slate-400 group-hover:text-white transition-colors" />
-              </a>
+              <SettingsFab />
             </div>
 
             <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-slate-800 bg-slate-900 text-[11px] text-slate-400">
