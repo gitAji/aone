@@ -49,13 +49,11 @@ export async function POST(request) {
         to: email,
         subject: `You're booked with Ajee -- ${prettyDate} at ${time}`,
         html: `
-          <div style="font-family: sans-serif; padding: 24px; color: #0f172a;">
-            <p>Hi ${fullName},</p>
-            <p>Your free consultation with <strong>Ajee</strong>, our IT Consultant, is confirmed for:</p>
-            <p style="font-size: 18px; font-weight: bold; margin: 16px 0;">${prettyDate} at ${time}</p>
-            <p>We'll confirm the meeting link/call details by email within 24 hours. If anything about the time doesn't work, just reply to this email.</p>
-            <p>Talk soon,<br>The Aone Team</p>
-          </div>
+          <p>Hi ${fullName},</p>
+          <p>Your free consultation with <strong>Ajee</strong>, our IT Consultant, is confirmed for:</p>
+          <p style="font-size: 18px; font-weight: bold; margin: 16px 0;">${prettyDate} at ${time}</p>
+          <p>We'll confirm the meeting link/call details by email within 24 hours. If anything about the time doesn't work, just reply to this email.</p>
+          <p>Talk soon,<br>The Aone Team</p>
         `,
       });
     } catch (err) {

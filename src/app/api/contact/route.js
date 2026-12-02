@@ -32,11 +32,9 @@ export async function POST(request) {
         to: email,
         subject: `We got your message, ${name}`,
         html: `
-          <div style="font-family: sans-serif; padding: 24px; color: #0f172a;">
-            <p>Hi ${name},</p>
-            <p>Thanks for reaching out to Aone. We've received your message about "<strong>${subject}</strong>" and will get back to you as soon as possible.</p>
-            <p>Talk soon,<br>The Aone Team</p>
-          </div>
+          <p>Hi ${name},</p>
+          <p>Thanks for reaching out to Aone. We've received your message about "<strong>${subject}</strong>" and will get back to you as soon as possible.</p>
+          <p>Talk soon,<br>The Aone Team</p>
         `,
       });
     } catch (err) {

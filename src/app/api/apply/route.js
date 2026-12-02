@@ -31,11 +31,9 @@ export async function POST(request) {
         to: email,
         subject: `We got your application for ${role}`,
         html: `
-          <div style="font-family: sans-serif; padding: 24px; color: #0f172a;">
-            <p>Hi ${name},</p>
-            <p>Thanks for applying to the <strong>${role}</strong> position at Aone. We've received your application and will review it shortly -- if it's a good fit, we'll reach out to schedule a chat.</p>
-            <p>Good luck,<br>The Aone Team</p>
-          </div>
+          <p>Hi ${name},</p>
+          <p>Thanks for applying to the <strong>${role}</strong> position at Aone. We've received your application and will review it shortly -- if it's a good fit, we'll reach out to schedule a chat.</p>
+          <p>Good luck,<br>The Aone Team</p>
         `,
       });
     } catch (err) {

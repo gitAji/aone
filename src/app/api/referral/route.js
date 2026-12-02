@@ -38,12 +38,10 @@ export async function POST(request) {
         to: referrerEmail,
         subject: `Thanks for the referral, ${referrerName}!`,
         html: `
-          <div style="font-family: sans-serif; padding: 24px; color: #0f172a;">
-            <p>Hi ${referrerName},</p>
-            <p>Thanks for referring <strong>${referredName}</strong> to Aone! We'll reach out to them shortly.</p>
-            <p>We'll let you know once things move forward.</p>
-            <p>Thanks again,<br>The Aone Team</p>
-          </div>
+          <p>Hi ${referrerName},</p>
+          <p>Thanks for referring <strong>${referredName}</strong> to Aone! We'll reach out to them shortly.</p>
+          <p>We'll let you know once things move forward.</p>
+          <p>Thanks again,<br>The Aone Team</p>
         `,
       });
     } catch (err) {

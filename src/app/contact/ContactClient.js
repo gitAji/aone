@@ -59,7 +59,7 @@ const ContactPage = () => {
       {toast && <Toast message={toast.message} type={toast.type} onClose={() => setToast(null)} />}
       <HeroSection title={t('contact.title')} subtitle={t('contact.subtitle')} />
 
-      <section className="container mx-auto px-4 pb-16 pt-36">
+      <section className="container mx-auto px-4 pb-28 pt-36">
         <div className="flex flex-col lg:flex-row gap-12">
           {/* Contact Form */}
           <div className="lg:w-2/3 bg-white dark:bg-slate-900 p-8 rounded-lg shadow-lg border border-slate-100 dark:border-slate-800">

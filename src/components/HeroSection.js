@@ -99,7 +99,7 @@ const HeroSection = ({ isHomePage = false, title, subtitle }) => {
   }, [isHomePage, phrases.length]);
 
   return (
-    <section className={`relative flex items-center justify-center overflow-hidden ${isHomePage ? 'min-h-[100vh] pt-28 md:pt-40 pb-40' : 'min-h-[60vh] pt-32'} bg-slate-50 dark:bg-[#020617]`}>
+    <section className={`relative flex items-center justify-center overflow-hidden ${isHomePage ? 'min-h-[100vh] pt-40 md:pt-40 pb-40' : 'min-h-[60vh] pt-32'} bg-slate-50 dark:bg-[#020617]`}>
       
       {/* Refined Background Elements - Very subtle and professional */}
       <AnimatedGrid />

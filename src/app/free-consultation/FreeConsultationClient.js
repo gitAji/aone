@@ -95,7 +95,7 @@ const FreeConsultationClient = () => {
         title={t('consultation.title')}
         subtitle={t('consultation.subtitle')}
       />
-      <section className="container mx-auto px-4 pb-16 pt-36">
+      <section className="container mx-auto px-4 pb-28 pt-36">
         {toast && <Toast message={toast.message} type={toast.type} onClose={() => setToast(null)} />}
         <div className="max-w-xl mx-auto bg-white/95 dark:bg-slate-900/95 backdrop-blur-sm p-8 sm:p-10 rounded-3xl shadow-[0_20px_50px_rgba(0,0,0,0.1)] border border-gray-100 dark:border-slate-800">
           {/* Consultant intro -- persistent context above the wizard, not

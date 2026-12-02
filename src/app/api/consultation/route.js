@@ -43,11 +43,9 @@ export async function POST(request) {
         to: email,
         subject: `We got your consultation request, ${fullName}`,
         html: `
-          <div style="font-family: sans-serif; padding: 24px; color: #0f172a;">
-            <p>Hi ${fullName},</p>
-            <p>Thanks for requesting a free consultation with Aone. We'll reach out within 24 hours to schedule a time that works for you.</p>
-            <p>Talk soon,<br>The Aone Team</p>
-          </div>
+          <p>Hi ${fullName},</p>
+          <p>Thanks for requesting a free consultation with Aone. We'll reach out within 24 hours to schedule a time that works for you.</p>
+          <p>Talk soon,<br>The Aone Team</p>
         `,
       });
     } catch (err) {

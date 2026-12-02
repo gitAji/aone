@@ -26,6 +26,7 @@ export async function POST(request) {
         to: email,
         subject: `Your Full SEO Action Plan for ${report.url}`,
         html: buildReportEmailHtml(report, { tier: 'detailed' }),
+        skipWrapper: true,
       });
     } catch (err) {
       console.error('Failed to email detailed SEO action plan:', err);
