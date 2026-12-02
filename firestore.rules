@@ -46,6 +46,13 @@ service cloud.firestore {
       allow create: if true;
       allow read, update, delete: if false;
     }
+    // Was also missing -- the chat widget's offline fallback (name + email
+    // capture in src/app/api/chat/lead/route.js) has been hitting the
+    // default-deny rule below and failing with PERMISSION_DENIED.
+    match /chat_leads/{doc} {
+      allow create: if true;
+      allow read, update, delete: if false;
+    }
     // Orders contain customer PII (name, email, business org number, address)
     // and the financial record of what was charged. All reads and writes go
     // through server-side API routes using the Admin SDK (which bypasses
