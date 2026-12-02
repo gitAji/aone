@@ -42,7 +42,7 @@ const TECHS = [
 ];
 
 const TechCard = ({ name, icon: Icon, color, darkColor }) => (
-  <div className="flex items-center gap-3 shrink-0 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl px-6 py-4 mx-3">
+  <div className="flex items-center gap-3 shrink-0 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl px-6 py-4 mx-3">
     <Icon className="text-3xl dark:hidden" style={{ color }} />
     <Icon className="text-3xl hidden dark:block" style={{ color: darkColor || color }} />
     <span className="text-sm font-bold text-slate-700 dark:text-slate-200 whitespace-nowrap">{name}</span>
@@ -54,14 +54,21 @@ const TechStack = () => {
   const isNo = language === "no";
 
   return (
-    <section className="py-20 bg-slate-50 dark:bg-slate-950 overflow-hidden" aria-labelledby="tech-stack-heading">
-      <div className="container mx-auto px-4 text-center mb-12">
-        <p className="text-rose-600 dark:text-rose-400 text-xs font-bold uppercase tracking-widest mb-3">
-          {isNo ? "Teknologi" : "Technology"}
-        </p>
-        <h2 id="tech-stack-heading" className="text-3xl md:text-4xl font-bold text-slate-900 dark:text-white tracking-tight font-clash">
-          {isNo ? "Verktøyene vi bygger med" : "The tools we build with"}
-        </h2>
+    <section className="pb-16 bg-white dark:bg-slate-900 overflow-hidden" aria-labelledby="tech-stack-heading">
+      {/* Same "line - label - line" treatment as the client-logos strip
+          directly above (ClientLogos.js) -- reads as one continuous
+          trust/credibility block rather than a new section. */}
+      <div className="container mx-auto px-6">
+        <div className="flex items-center gap-4 mb-10 max-w-xl mx-auto">
+          <div className="flex-1 h-px bg-slate-200 dark:bg-slate-800" />
+          <h2
+            id="tech-stack-heading"
+            className="text-center text-xs font-bold uppercase tracking-[0.2em] text-slate-400 dark:text-slate-500 whitespace-nowrap"
+          >
+            {isNo ? "Teknologi" : "Technology"}
+          </h2>
+          <div className="flex-1 h-px bg-slate-200 dark:bg-slate-800" />
+        </div>
       </div>
 
       {/* Duplicated track, seamless -50% loop, pauses on hover */}

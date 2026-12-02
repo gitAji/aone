@@ -2,7 +2,7 @@
 import React, { useState, useEffect } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
-  FaAdjust, FaUniversalAccess,
+  FaUniversalAccess,
   FaTextHeight, FaEye, FaFont, FaLink, FaRunning, FaSyncAlt, FaTimes
 } from 'react-icons/fa';
 import { useLanguage } from '@/context/LanguageContext';
@@ -98,7 +98,7 @@ const SettingsFab = () => {
         aria-label={isNo ? 'Tilgjengelighetsinnstillinger' : 'Accessibility Settings'}
         className="w-9 h-9 rounded-full bg-slate-800 flex items-center justify-center border border-slate-700 hover:bg-rose-500 hover:border-rose-500 transition-all group"
       >
-        <FaAdjust className="text-sm text-slate-400 group-hover:text-white transition-colors" />
+        <FaUniversalAccess className="text-sm text-slate-400 group-hover:text-white transition-colors" />
       </button>
 
       <AnimatePresence>
