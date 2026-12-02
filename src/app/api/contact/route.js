@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import { db } from '@/lib/firebase';
 import { collection, addDoc, serverTimestamp } from 'firebase/firestore';
-import { sendAdminNotification } from '@/lib/mail';
+import { sendAdminNotification, sendClientEmail } from '@/lib/mail';
 
 export async function POST(request) {
   try {
@@ -12,30 +12,56 @@ export async function POST(request) {
       return NextResponse.json({ error: 'Name, Email, Subject, and Message are required.' }, { status: 400 });
     }
 
-    const docRef = await addDoc(collection(db, 'contact_messages'), {
-      full_name: name,
-      email,
-      subject,
-      message,
-      created_at: serverTimestamp(),
-    });
+    let messageId = null;
 
-    // Send Admin Notification
-    await sendAdminNotification({
-      subject: `New Contact Message: ${subject}`,
-      text: `
-        You have a new message from the contact form.
-        
-        Name: ${name}
-        Email: ${email}
-        Subject: ${subject}
-        Message: ${message}
-      `
-    });
+    try {
+      const docRef = await addDoc(collection(db, 'contact_messages'), {
+        full_name: name,
+        email,
+        subject,
+        message,
+        created_at: serverTimestamp(),
+      });
+      messageId = docRef.id;
+    } catch (err) {
+      console.error('Failed to save contact message (check Firestore rules are deployed for contact_messages):', err);
+    }
+
+    try {
+      await sendClientEmail({
+        to: email,
+        subject: `We got your message, ${name}`,
+        html: `
+          <div style="font-family: sans-serif; padding: 24px; color: #0f172a;">
+            <p>Hi ${name},</p>
+            <p>Thanks for reaching out to Aone. We've received your message about "<strong>${subject}</strong>" and will get back to you as soon as possible.</p>
+            <p>Talk soon,<br>The Aone Team</p>
+          </div>
+        `,
+      });
+    } catch (err) {
+      console.error('Failed to email contact confirmation to customer:', err);
+    }
+
+    try {
+      await sendAdminNotification({
+        subject: `New Contact Message: ${subject}`,
+        text: `
+          You have a new message from the contact form.
+
+          Name: ${name}
+          Email: ${email}
+          Subject: ${subject}
+          Message: ${message}
+        `
+      });
+    } catch (err) {
+      console.error('Failed to notify admin of contact message:', err);
+    }
 
     return NextResponse.json({
       message: 'Contact message sent successfully!',
-      id: docRef.id
+      id: messageId
     }, { status: 200 });
   } catch (error) {
     console.error('Error processing contact form:', error);
