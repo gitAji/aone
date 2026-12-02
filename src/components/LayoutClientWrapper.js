@@ -11,6 +11,8 @@ import ExitIntentPopup from "@/components/ExitIntentPopup";
 import BookingNudge from "@/components/BookingNudge";
 import CustomCursor from "@/components/CustomCursor";
 
+const DynamicVapiWidget = dynamic(() => import("@/components/VapiWidget"));
+
 const DynamicReferralPopup = dynamic(() =>
   import("@/components/ReferralPopup").then((mod) => mod.default)
 );
@@ -51,11 +53,12 @@ export default function LayoutClientWrapper({ children }) {
         {/* Dwell-time nudge toward booking a call with Ajee -- fires once
             per session after a visitor has stuck around a while. Works on
             mobile too (unlike the desktop-only ExitIntentPopup above),
-            since it isn't tied to a cursor-based signal. The chat widget
-            and Tawk.to (both floating chat bubbles) were removed per
-            request -- this nudge is now the only floating element besides
-            the cursor. */}
+            since it isn't tied to a cursor-based signal. */}
         <BookingNudge />
+        {/* Floating voice-call bubble -- talk to Eira, the Vapi-powered
+            sales/customer advisor. Replaces the old text ChatWidget and
+            Tawk.to bubble (both removed). */}
+        <DynamicVapiWidget />
         {/* Replaces the native pointer with a dot + trailing ring, desktop
             only (checks for a fine pointer itself) -- a common "modern
             agency site" touch. */}
