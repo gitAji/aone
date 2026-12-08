@@ -65,10 +65,9 @@ const HamburgerMenu = () => {
     { num: "02", name: t('nav.products'), href: '/products', desc: t('nav.desc.products') || "Pre-packaged software & ready-made templates" },
     { num: "03", name: t('nav.references'), href: '/references', desc: t('nav.desc.references') || "Explore our case studies and successful projects" },
     { num: "04", name: t('nav.about'), href: '/about', desc: t('nav.desc.about') || "Our story, team values, and mission statement" },
-    { num: "05", name: t('nav.blog'), href: '/blog', desc: t('nav.desc.blog') || "Insights, technology guides & industry news" },
-    { num: "06", name: t('nav.contact'), href: '/contact', desc: t('nav.desc.contact') || "Get in touch or schedule a virtual discovery call" },
-    { num: "07", name: t('requestQuote'), href: '/request-quote', desc: t('nav.desc.requestQuote') || "Tell us about your project and get a custom quote" },
-    { num: "08", name: t('freeSeoAuditCta'), href: '/free-seo-audit', desc: t('nav.desc.freeSeoAudit') || "A free, no-obligation report on your current website" },
+    { num: "05", name: t('nav.contact'), href: '/contact', desc: t('nav.desc.contact') || "Get in touch or schedule a virtual discovery call" },
+    { num: "06", name: t('requestQuote'), href: '/request-quote', desc: t('nav.desc.requestQuote') || "Tell us about your project and get a custom quote" },
+    { num: "07", name: t('freeSeoAuditCta'), href: '/free-seo-audit', desc: t('nav.desc.freeSeoAudit') || "A free, no-obligation report on your current website" },
   ];
 
   return (
