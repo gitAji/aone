@@ -29,7 +29,7 @@ export default function VapiWidget() {
   const isNo = language === "no";
 
   const [open, setOpen] = useState(false);
-  // 'idle' | 'connecting' | 'active'
+  // 'idle' | 'requesting-mic' | 'connecting' | 'active' | 'mic-denied'
   const [status, setStatus] = useState("idle");
   const [assistantSpeaking, setAssistantSpeaking] = useState(false);
   const [transcript, setTranscript] = useState([]);
@@ -38,6 +38,7 @@ export default function VapiWidget() {
   const t = {
     openLabel: isNo ? "Snakk med Eira" : "Talk to Eira",
     closeLabel: isNo ? "Lukk" : "Close",
+    requestingMic: isNo ? "Ber om mikrofontilgang..." : "Requesting microphone access...",
     connecting: isNo ? "Kobler til Eira..." : "Connecting to Eira...",
     listening: isNo ? "Eira lytter..." : "Eira is listening...",
     speaking: isNo ? "Eira snakker..." : "Eira is speaking...",
@@ -45,6 +46,9 @@ export default function VapiWidget() {
     intro: isNo
       ? "Klikk for å starte en stemmesamtale med Eira, vår AI-salgs- og kunderådgiver."
       : "Click to start a live voice conversation with Eira, our AI sales & customer advisor.",
+    micDenied: isNo
+      ? "Mikrofontilgang ble avvist. Tillat mikrofon for aone.no i nettleserinnstillingene dine og prøv igjen."
+      : "Microphone access was denied. Please allow microphone access for aone.no in your browser settings and try again.",
   };
 
   useEffect(() => {
@@ -53,10 +57,28 @@ export default function VapiWidget() {
     };
   }, []);
 
-  const startCall = () => {
+  const startCall = async () => {
     setOpen(true);
-    setStatus("connecting");
+    setStatus("requesting-mic");
     setTranscript([]);
+
+    // Explicitly request mic access ourselves, as the very first thing in
+    // this tap handler -- on mobile Safari/Chrome, that's what actually
+    // surfaces the native "Allow microphone?" permission prompt. Leaving
+    // this to happen implicitly, deeper inside the SDK's own call setup,
+    // is where it was silently never prompting on mobile. We only need
+    // the prompt here, not the stream itself (Vapi opens its own), so the
+    // tracks are stopped again immediately once permission is resolved.
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      stream.getTracks().forEach((track) => track.stop());
+    } catch (e) {
+      console.error("Microphone permission denied", e);
+      setStatus("mic-denied");
+      return;
+    }
+
+    setStatus("connecting");
 
     const vapi = new Vapi(PUBLIC_KEY);
     vapiRef.current = vapi;
@@ -145,13 +167,33 @@ export default function VapiWidget() {
               <div className="flex-1 min-w-0">
                 <p className="font-bold text-sm leading-tight">Eira</p>
                 <p className="text-[11px] text-slate-400 leading-tight truncate">
-                  {status === "connecting" ? t.connecting : assistantSpeaking ? t.speaking : status === "active" ? t.listening : t.openLabel}
+                  {status === "requesting-mic"
+                    ? t.requestingMic
+                    : status === "connecting"
+                    ? t.connecting
+                    : status === "mic-denied"
+                    ? t.openLabel
+                    : assistantSpeaking
+                    ? t.speaking
+                    : status === "active"
+                    ? t.listening
+                    : t.openLabel}
                 </p>
               </div>
             </div>
 
-            <div className="p-4 space-y-2 min-h-[120px] max-h-[320px] overflow-y-auto">
-              {transcript.length === 0 ? (
+            <div className="p-4 space-y-3 min-h-[120px] max-h-[320px] overflow-y-auto">
+              {status === "mic-denied" ? (
+                <>
+                  <p className="text-sm text-rose-500 dark:text-rose-400">{t.micDenied}</p>
+                  <button
+                    onClick={startCall}
+                    className="text-sm font-bold text-rose-600 dark:text-rose-400 hover:underline"
+                  >
+                    {isNo ? "Prøv igjen" : "Try again"}
+                  </button>
+                </>
+              ) : transcript.length === 0 ? (
                 <p className="text-sm text-slate-500 dark:text-slate-400">{t.intro}</p>
               ) : (
                 transcript.map((m, i) => (
