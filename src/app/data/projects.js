@@ -304,11 +304,11 @@ const projects = [
   },
   {
     id: "qfs-accountants",
-    title: { en: "QFS Accountants", no: "QFS Accountants" },
-    homeTitle: { en: "Accountant Website Redesign", no: "Redesign av regnskapsnettside" },
+    title: { en: "QFS Accountants (Current Site)", no: "QFS Accountants (dagens nettside)" },
+    homeTitle: { en: "Accountant Website Study", no: "Studie av regnskapsnettside" },
     description: {
-      en: "A redesign study for a UK accounting firm's website.",
-      no: "En redesign-studie for et britisk regnskapsfirmas nettside.",
+      en: "A documented study of a UK accounting firm's current website.",
+      no: "En dokumentert studie av et britisk regnskapsfirmas nåværende nettside.",
     },
     imageUrl: "/images/projects/QFS/hero-current-site.jpg",
     projectLink: "/references/qfs-accountants",
@@ -316,24 +316,89 @@ const projects = [
     location: { en: "Watford, United Kingdom", no: "Watford, Storbritannia" },
     overview: {
       description1: {
-        en: "We studied the current QFS Accountants website in detail -- every main page, its HMRC news feed, and its enquiry forms -- to scope a redesign. It's a fair, modern site already: clean typography, a working booking/enquiry flow, Google reviews on the homepage, and a genuinely useful \"Tax News & HMRC Updates\" section pulling in live guidance for visitors. The redesign below builds on that foundation rather than starting over.",
-        no: "Vi gikk grundig gjennom dagens QFS Accountants-nettside -- alle hovedsider, HMRC-nyhetsstrømmen og henvendelsesskjemaene -- for å planlegge et redesign. Det er allerede et solid, moderne nettsted: ren typografi, en fungerende booking-/henvendelsesflyt, Google-anmeldelser på forsiden, og en reelt nyttig \"Skatte- og HMRC-nyheter\"-seksjon som henter inn oppdatert veiledning til besøkende. Redesignet under bygger videre på dette grunnlaget i stedet for å starte på nytt.",
+        en: "This documents the current QFS Accountants website as it exists today -- not an Aone build. We walked through every main page (Home, About, Services, Who We Help, News, Resources, Contact) on both desktop and mobile to understand what's there before scoping any changes.",
+        no: "Dette dokumenterer QFS Accountants' nåværende nettside slik den er i dag -- ikke noe Aone har bygget. Vi gikk gjennom alle hovedsider (Forside, Om oss, Tjenester, Hvem vi hjelper, Nyheter, Ressurser, Kontakt) på både desktop og mobil for å forstå hva som er der før vi planla endringer.",
       },
       description2: {
-        en: "Where we'd focus a rebuild: turning each news item into its own indexable, shareable detail page (not just a card on the homepage); tightening Core Web Vitals and structured data so the site competes harder in search and in AI-assistant answers; and carrying the same clean design language through every page at every screen size, including the bits a quick audit tends to miss -- the map/consent interplay on the contact page, and animated content that should already be in the page before JavaScript runs.",
-        no: "Der vi ville satt inn støtet ved en ombygging: gjøre hver nyhetssak om til sin egen indekserbare, delbare detaljside (ikke bare et kort på forsiden); stramme opp Core Web Vitals og strukturert data slik at nettsiden konkurrerer bedre i søk og i svar fra AI-assistenter; og føre det samme rene designspråket gjennom hver side på alle skjermstørrelser -- inkludert detaljene en rask gjennomgang gjerne overser, som samspillet mellom kart og samtykke på kontaktsiden, og animert innhold som helst bør ligge i siden før JavaScript kjører.",
+        en: "It's a fair, modern site already: clean typography, a working booking/enquiry flow, Google reviews on the homepage, and a genuinely useful \"Tax News & HMRC Updates\" section pulling in live guidance for visitors. See the separate redesign concept card for the specific improvements we'd propose on top of this foundation.",
+        no: "Det er allerede et solid, moderne nettsted: ren typografi, en fungerende booking-/henvendelsesflyt, Google-anmeldelser på forsiden, og en reelt nyttig \"Skatte- og HMRC-nyheter\"-seksjon som henter inn oppdatert veiledning til besøkende. Se det separate redesign-kortet for de konkrete forbedringene vi ville foreslått på toppen av dette grunnlaget.",
       },
       imageUrl: "/images/projects/QFS/hero-current-site.jpg",
     },
     process: [
       {
-        title: { en: "Current-State Study", no: "Studie av dagens nettside" },
+        title: { en: "Homepage & Trust Signals", no: "Forside & tillitssignaler" },
         description: {
-          en: "A full walkthrough of the live site: homepage, About, Services, Who We Help, News, Resources and Contact, on both desktop and mobile. We looked at what already works well (clear fixed-fee messaging, HMRC-authorised-agent trust signals, a 5.0-star Google reviews block) and where a redesign earns its cost.",
-          no: "En full gjennomgang av den live nettsiden: forside, Om oss, Tjenester, Hvem vi hjelper, Nyheter, Ressurser og Kontakt, på både desktop og mobil. Vi så på hva som allerede fungerer godt (tydelig budskap om faste priser, tillitssignaler som HMRC-autorisert agent, en 5,0-stjerners Google-anmeldelsesblokk) og hvor et redesign faktisk er verdt kostnaden.",
+          en: "Clear fixed-fee messaging, HMRC-authorised-agent and Companies House ACSP badges, and a 5.0-star Google reviews block right on the homepage -- the trust-building basics are already in place.",
+          no: "Tydelig budskap om faste priser, HMRC-autorisert agent- og Companies House ACSP-merker, og en 5,0-stjerners Google-anmeldelsesblokk rett på forsiden -- de grunnleggende tillitselementene er allerede på plass.",
         },
         imageUrl: "/images/projects/QFS/hero-current-site.jpg",
       },
+      {
+        title: { en: "Live HMRC News Feed", no: "Direkte HMRC-nyhetsstrøm" },
+        description: {
+          en: "The homepage pulls live HMRC/tax guidance through a public API into neat \"Tax News & HMRC Updates\" cards -- a genuinely useful, low-maintenance way to keep the site current for visitors.",
+          no: "Forsiden henter inn direkte HMRC-/skatteveiledning via et offentlig API til oversiktlige \"Skatte- og HMRC-nyheter\"-kort -- en reelt nyttig, lite vedlikeholdskrevende måte å holde siden oppdatert for besøkende.",
+        },
+        imageUrl: "/images/projects/QFS/news-section.jpg",
+      },
+      {
+        title: { en: "Enquiry Form & Contact", no: "Henvendelsesskjema & kontakt" },
+        description: {
+          en: "A well-thought-out enquiry form (name, business type, service needed, preferred contact method) alongside the office address and a consent-gated Google Map on the Contact page.",
+          no: "Et gjennomtenkt henvendelsesskjema (navn, bedriftstype, ønsket tjeneste, foretrukket kontaktmetode) ved siden av kontoradressen og et samtykkebasert Google-kart på kontaktsiden.",
+        },
+        imageUrl: "/images/projects/QFS/contact-page.jpg",
+      },
+      {
+        title: { en: "Services Overview", no: "Tjenesteoversikt" },
+        description: {
+          en: "A clear grid of services (Year-End Accounts, Self-Assessment & Tax Returns, Corporation Tax, VAT, Bookkeeping, Payroll and more), each with its own \"Learn more\" link.",
+          no: "Et tydelig tjenesteoppsett (årsregnskap, selvangivelse, selskapsskatt, MVA, bokføring, lønn med mer), hver med sin egen \"Les mer\"-lenke.",
+        },
+        imageUrl: "/images/projects/QFS/services-section.jpg",
+      },
+    ],
+    features: [
+      { en: "Live HMRC/tax news feed via a public API, shown as update cards on the homepage.", no: "Direkte HMRC-/skattenyhetsstrøm via et offentlig API, vist som oppdateringskort på forsiden." },
+      { en: "Fixed-fee transparency and HMRC-authorised-agent / Companies House ACSP trust badges.", no: "Åpenhet om faste priser og tillitsmerker for HMRC-autorisert agent / Companies House ACSP." },
+      { en: "5.0-star Google reviews block on the homepage.", no: "5,0-stjerners Google-anmeldelsesblokk på forsiden." },
+      { en: "A detailed, well-structured enquiry form with multiple contact-method options.", no: "Et detaljert, godt strukturert henvendelsesskjema med flere kontaktmetode-alternativer." },
+      { en: "Clean, modern visual design and a clear services grid.", no: "Rent, moderne visuelt design og en tydelig tjenesteoversikt." },
+    ],
+    technologies: ["Not an Aone build -- documented as found"],
+    results: {
+      summary: {
+        en: "This card documents the live site as found, for reference against the separate redesign concept -- it isn't an Aone project and claims no results of our own.",
+        no: "Dette kortet dokumenterer den live siden slik den ble funnet, som referanse mot det separate redesign-konseptet -- det er ikke et Aone-prosjekt og hevder ingen egne resultater.",
+      },
+      imageUrl: "/images/projects/QFS/hero-current-site.jpg",
+    },
+  },
+  {
+    id: "qfs-accountants-redesign",
+    title: { en: "QFS Accountants -- Redesign Concept", no: "QFS Accountants -- redesignkonsept" },
+    homeTitle: { en: "Accountant Website Redesign", no: "Redesign av regnskapsnettside" },
+    description: {
+      en: "A redesign concept for a UK accounting firm's website.",
+      no: "Et redesignkonsept for et britisk regnskapsfirmas nettside.",
+    },
+    imageUrl: "/images/projects/QFS/seo-improvements-dummy.jpg",
+    projectLink: "/references/qfs-accountants-redesign",
+    featured: true,
+    location: { en: "Watford, United Kingdom", no: "Watford, Storbritannia" },
+    overview: {
+      description1: {
+        en: "Building on the current QFS Accountants website (see the separate \"Current Site\" card) rather than starting over -- it's already a fair, modern site with clean typography, a working enquiry flow, and a genuinely useful live HMRC news feed. This is where a redesign would focus its effort.",
+        no: "Bygger videre på QFS Accountants' nåværende nettside (se det separate \"dagens nettside\"-kortet) i stedet for å starte på nytt -- det er allerede et solid, moderne nettsted med ren typografi, en fungerende henvendelsesflyt, og en reelt nyttig direkte HMRC-nyhetsstrøm. Dette er der et redesign ville satt inn støtet.",
+      },
+      description2: {
+        en: "Where we'd focus a rebuild: turning each news item into its own indexable, shareable detail page (not just a card on the homepage); tightening Core Web Vitals and structured data so the site competes harder in search and in AI-assistant answers; and carrying the same clean design language through every page at every screen size, including the bits a quick audit tends to miss -- the map/consent interplay on the contact page, and animated content that should already be in the page before JavaScript runs.",
+        no: "Der vi ville satt inn støtet ved en ombygging: gjøre hver nyhetssak om til sin egen indekserbare, delbare detaljside (ikke bare et kort på forsiden); stramme opp Core Web Vitals og strukturert data slik at nettsiden konkurrerer bedre i søk og i svar fra AI-assistenter; og føre det samme rene designspråket gjennom hver side på alle skjermstørrelser -- inkludert detaljene en rask gjennomgang gjerne overser, som samspillet mellom kart og samtykke på kontaktsiden, og animert innhold som helst bør ligge i siden før JavaScript kjører.",
+      },
+      imageUrl: "/images/projects/QFS/seo-improvements-dummy.jpg",
+    },
+    process: [
       {
         title: { en: "News & Detail-Page Architecture", no: "Nyhets- og detaljsidearkitektur" },
         description: {
@@ -370,8 +435,8 @@ const projects = [
     technologies: ["Next.js", "React", "Public HMRC/Tax News API", "schema.org", "Core Web Vitals"],
     results: {
       summary: {
-        en: "This is a redesign study, not a shipped project -- the numbers on the speed/SEO graphic are illustrative, not measurements of the live site. What's real: the current site's genuine strengths (clean design, a working enquiry flow, live HMRC news) and the concrete gaps a rebuild would close -- real detail pages for every news item instead of homepage-only cards, structured data for search and AI assistants, and consistent performance across every page.",
-        no: "Dette er en redesign-studie, ikke et levert prosjekt -- tallene på hastighets-/SEO-grafikken er illustrative, ikke målinger av den live siden. Det som er reelt: dagens nettsides faktiske styrker (rent design, en fungerende henvendelsesflyt, live HMRC-nyheter) og de konkrete hullene en ombygging ville tettet -- ekte detaljsider for hver nyhetssak i stedet for kort kun på forsiden, strukturert data for søk og AI-assistenter, og jevn ytelse på tvers av alle sider.",
+        en: "This is a redesign concept, not a shipped project -- the numbers on the speed/SEO graphic are illustrative, not measurements of the live site. What's real: the current site's genuine strengths (see the \"Current Site\" card) and the concrete gaps a rebuild would close -- real detail pages for every news item instead of homepage-only cards, structured data for search and AI assistants, and consistent performance across every page.",
+        no: "Dette er et redesignkonsept, ikke et levert prosjekt -- tallene på hastighets-/SEO-grafikken er illustrative, ikke målinger av den live siden. Det som er reelt: dagens nettsides faktiske styrker (se \"dagens nettside\"-kortet) og de konkrete hullene en ombygging ville tettet -- ekte detaljsider for hver nyhetssak i stedet for kort kun på forsiden, strukturert data for søk og AI-assistenter, og jevn ytelse på tvers av alle sider.",
       },
       imageUrl: "/images/projects/QFS/seo-improvements-dummy.jpg",
     },
