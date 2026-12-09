@@ -145,6 +145,20 @@ const nextConfig = {
         destination: "/services/ai-solution",
         permanent: true,
       },
+      // The blog section was removed from the site. Any indexed/linked
+      // /blog or /blog/[slug] URL 301s here instead of 404ing, so search
+      // engines drop them from the index cleanly (following a redirect
+      // to a real page) rather than treating them as broken links.
+      {
+        source: "/blog",
+        destination: "/",
+        permanent: true,
+      },
+      {
+        source: "/blog/:path*",
+        destination: "/",
+        permanent: true,
+      },
       // Services were consolidated from 10 narrow pages into 5 (Web
       // Solution, AI Solution, Marketing, Photography, Videography) --
       // these preserve any existing inbound links/search rankings instead
