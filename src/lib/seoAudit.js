@@ -33,6 +33,7 @@ const FIXES = {
   faqSchema: 'Add FAQPage structured data to a page with common questions and direct answers -- this is one of the strongest signals for getting cited in AI-generated answers.',
   aiCrawlers: 'Remove the Disallow rules blocking AI crawlers in robots.txt (unless blocking them is intentional) -- otherwise tools like ChatGPT, Claude and Perplexity can\'t read your site to cite it.',
   llmsTxt: 'Add an llms.txt file at your domain root -- an emerging standard that gives AI assistants a clean, curated summary of your site, similar to how robots.txt and sitemap.xml work for search engines.',
+  noJsContent: 'Render your main content server-side (or pre-render/SSG it) instead of relying on client-side JavaScript to fill the page. Google, Bing and every AI crawler (GPTBot, ClaudeBot, PerplexityBot) fetch pages the same way this check does -- without running JavaScript -- so if your content only appears after the page runs its JS, none of them can read it.',
 };
 
 function check(id, label, status, detail, category = 'seo') {
@@ -44,7 +45,7 @@ function check(id, label, status, detail, category = 'seo') {
 // or cited by ChatGPT, Claude, Perplexity and similar AI-search tools --
 // a GEO (Generative Engine Optimization) concern distinct from classic SEO.
 const AI_BOTS = [
-  'GPTBot', 'ChatGPT-User', 'Google-Extended', 'Claude-Web', 'ClaudeBot',
+  'GPTBot', 'ChatGPT-User', 'OAI-SearchBot', 'Google-Extended', 'Claude-Web', 'ClaudeBot',
   'anthropic-ai', 'PerplexityBot', 'CCBot', 'Bytespider', 'Applebot-Extended',
 ];
 
@@ -236,6 +237,48 @@ export async function runOnPageAudit(targetUrl) {
     checks.push(check('h1', 'H1 heading', 'pass', 'Exactly one H1 heading found.'));
   }
 
+  // Google, Bing and every AI crawler (GPTBot, ClaudeBot, PerplexityBot,
+  // OAI-SearchBot) fetch pages exactly like this function just did -- a
+  // plain HTTP GET, no JavaScript execution. A client-rendered app that
+  // ships an empty <div id="root"> and fills it in after the bundle loads
+  // is invisible to all of them; this is the single biggest GEO killer and
+  // the one classic SEO tools (built around Lighthouse, which DOES run JS)
+  // typically miss entirely.
+  const bodyClone = $('body').clone();
+  bodyClone.find('script, style, noscript, template').remove();
+  const bodyWordCount = bodyClone.text().trim().split(/\s+/).filter(Boolean).length;
+  if (bodyWordCount < 30) {
+    checks.push(
+      check(
+        'noJsContent',
+        'Content visible without JavaScript',
+        'fail',
+        `Only ${bodyWordCount} word(s) of text found in the raw HTML -- this page likely renders its real content client-side, which search engines and AI crawlers can't see.`,
+        'geo'
+      )
+    );
+  } else if (bodyWordCount < 120) {
+    checks.push(
+      check(
+        'noJsContent',
+        'Content visible without JavaScript',
+        'warn',
+        `Only ${bodyWordCount} words of text found without running JavaScript -- check that your main content isn't being added client-side after load.`,
+        'geo'
+      )
+    );
+  } else {
+    checks.push(
+      check(
+        'noJsContent',
+        'Content visible without JavaScript',
+        'pass',
+        `${bodyWordCount} words of real content found without running JavaScript -- readable by every search engine and AI crawler.`,
+        'geo'
+      )
+    );
+  }
+
   const images = $('img');
   const missingAlt = images.filter((_, el) => !$(el).attr('alt')?.trim()).length;
   if (images.length === 0) {
@@ -414,24 +457,58 @@ function renderCheckRows(items, detailed) {
     .join('');
 }
 
-function renderCheckTable(title, items, detailed) {
+function renderCheckTable(title, items, detailed, checkLabel, statusLabel, detailLabel, fixLabel) {
   return `
     <h2 style="font-size:16px;color:#0f172a;margin:24px 0 12px;">${title}</h2>
     <table style="width:100%;border-collapse:collapse;font-size:14px;">
-      ${detailed ? `<thead><tr><th align="left" style="padding:0 12px 8px;font-size:11px;text-transform:uppercase;color:#94a3b8;">Check</th><th align="left" style="padding:0 12px 8px;font-size:11px;text-transform:uppercase;color:#94a3b8;">Status</th><th align="left" style="padding:0 12px 8px;font-size:11px;text-transform:uppercase;color:#94a3b8;">Detail</th><th align="left" style="padding:0 12px 8px;font-size:11px;text-transform:uppercase;color:#94a3b8;">How to fix it</th></tr></thead>` : ''}
+      ${detailed ? `<thead><tr><th align="left" style="padding:0 12px 8px;font-size:11px;text-transform:uppercase;color:#94a3b8;">${checkLabel}</th><th align="left" style="padding:0 12px 8px;font-size:11px;text-transform:uppercase;color:#94a3b8;">${statusLabel}</th><th align="left" style="padding:0 12px 8px;font-size:11px;text-transform:uppercase;color:#94a3b8;">${detailLabel}</th><th align="left" style="padding:0 12px 8px;font-size:11px;text-transform:uppercase;color:#94a3b8;">${fixLabel}</th></tr></thead>` : ''}
       <tbody>${renderCheckRows(items, detailed)}</tbody>
     </table>`;
 }
 
-export function buildReportEmailHtml(report, { tier = 'summary' } = {}) {
+// Static email chrome (headings, labels, CTA copy) in English and Norwegian.
+// The checks themselves (labels/details/fixes, generated in runOnPageAudit
+// above) stay English-only in both -- translating every dynamic audit
+// string is a larger follow-up, not scoped into this pass.
+const EMAIL_STRINGS = {
+  en: {
+    summaryTitle: 'Your Free SEO & GEO Audit Report',
+    detailedTitle: 'Your Full SEO & GEO Action Plan',
+    overallScore: 'Overall Score',
+    seoTableSummary: 'On-Page SEO Checks',
+    seoTableDetailed: 'Your Full Action Plan -- On-Page SEO',
+    geoTable: 'GEO / AI Search Readiness (ChatGPT, Claude, Perplexity)',
+    checkCol: 'Check', statusCol: 'Status', detailCol: 'Detail', fixCol: 'How to fix it',
+    perfTitle: 'Performance (mobile, via Google PageSpeed Insights)',
+    perfUnavailable: (reason) => `Performance data was unavailable for this scan${reason ? ` (${reason})` : ''}.`,
+    perfNote: "Live snapshot -- these can vary slightly between scans, same as Google's own PageSpeed Insights tool. The Overall Score above does not include them.",
+    ctaText: "Want help fixing what's flagged above? <a href=\"https://aone.no/request-quote\" style=\"color:#e11d48;font-weight:700;\">Request a free quote</a> and we'll take it from here.",
+  },
+  no: {
+    summaryTitle: 'Din gratis SEO- og GEO-revisjonsrapport',
+    detailedTitle: 'Din fullstendige SEO- og GEO-handlingsplan',
+    overallScore: 'Samlet score',
+    seoTableSummary: 'SEO-sjekker på siden',
+    seoTableDetailed: 'Din fullstendige handlingsplan -- SEO på siden',
+    geoTable: 'GEO / AI-søkeklarhet (ChatGPT, Claude, Perplexity)',
+    checkCol: 'Sjekk', statusCol: 'Status', detailCol: 'Detalj', fixCol: 'Slik fikser du det',
+    perfTitle: 'Ytelse (mobil, via Google PageSpeed Insights)',
+    perfUnavailable: (reason) => `Ytelsesdata var ikke tilgjengelig for denne skanningen${reason ? ` (${reason})` : ''}.`,
+    perfNote: 'Direkte øyeblikksbilde -- disse kan variere litt mellom skanninger, akkurat som Googles eget PageSpeed Insights-verktøy. Den samlede scoren over inkluderer ikke disse tallene.',
+    ctaText: 'Vil du ha hjelp til å fikse det som er markert over? <a href="https://aone.no/request-quote" style="color:#e11d48;font-weight:700;">Be om et gratis tilbud</a>, så tar vi det videre herfra.',
+  },
+};
+
+export function buildReportEmailHtml(report, { tier = 'summary', lang = 'en' } = {}) {
   const { url, overallScore, onPageChecks, performance } = report;
   const detailed = tier === 'detailed';
+  const s = EMAIL_STRINGS[lang] || EMAIL_STRINGS.en;
   const seoChecks = onPageChecks.filter((c) => c.category !== 'geo');
   const geoChecks = onPageChecks.filter((c) => c.category === 'geo');
 
   const perfSection = performance?.available
     ? `
-      <h2 style="font-size:16px;color:#0f172a;margin:28px 0 12px;">Performance (mobile, via Google PageSpeed Insights)</h2>
+      <h2 style="font-size:16px;color:#0f172a;margin:28px 0 12px;">${s.perfTitle}</h2>
       <p style="color:#475569;margin:0 0 12px;">
         Performance: <strong>${performance.scores.performance ?? 'N/A'}</strong> &middot;
         SEO: <strong>${performance.scores.seo ?? 'N/A'}</strong> &middot;
@@ -443,25 +520,21 @@ export function buildReportEmailHtml(report, { tier = 'summary' } = {}) {
         CLS: <strong>${performance.vitals.cls ?? 'N/A'}</strong> &middot;
         Total Blocking Time: <strong>${performance.vitals.tbt ?? 'N/A'}</strong>
       </p>
-      <p style="color:#94a3b8;font-size:11px;font-style:italic;margin:8px 0 0;">
-        Live snapshot -- these can vary slightly between scans, same as Google's own PageSpeed Insights tool. The Overall Score above does not include them.
-      </p>`
-    : `<p style="color:#94a3b8;font-style:italic;">Performance data was unavailable for this scan${performance?.reason ? ` (${performance.reason})` : ''}.</p>`;
+      <p style="color:#94a3b8;font-size:11px;font-style:italic;margin:8px 0 0;">${s.perfNote}</p>`
+    : `<p style="color:#94a3b8;font-style:italic;">${s.perfUnavailable(performance?.reason)}</p>`;
 
   return `
   <div style="font-family:Arial,Helvetica,sans-serif;max-width:640px;margin:0 auto;padding:24px;color:#0f172a;">
-    <h1 style="font-size:22px;margin:0 0 4px;">Your Free SEO &amp; GEO Audit Report</h1>
+    <h1 style="font-size:22px;margin:0 0 4px;">${detailed ? s.detailedTitle : s.summaryTitle}</h1>
     <p style="color:#475569;margin:0 0 24px;">${url}</p>
     <div style="background:#0f172a;color:#fff;border-radius:16px;padding:20px;text-align:center;margin-bottom:24px;">
-      <div style="font-size:12px;text-transform:uppercase;letter-spacing:2px;opacity:0.7;">Overall Score</div>
+      <div style="font-size:12px;text-transform:uppercase;letter-spacing:2px;opacity:0.7;">${s.overallScore}</div>
       <div style="font-size:40px;font-weight:900;">${overallScore ?? 'N/A'}<span style="font-size:18px;">/100</span></div>
     </div>
-    ${renderCheckTable(detailed ? 'Your Full Action Plan -- On-Page SEO' : 'On-Page SEO Checks', seoChecks, detailed)}
-    ${renderCheckTable('GEO / AI Search Readiness (ChatGPT, Claude, Perplexity)', geoChecks, detailed)}
+    ${renderCheckTable(detailed ? s.seoTableDetailed : s.seoTableSummary, seoChecks, detailed, s.checkCol, s.statusCol, s.detailCol, s.fixCol)}
+    ${renderCheckTable(s.geoTable, geoChecks, detailed, s.checkCol, s.statusCol, s.detailCol, s.fixCol)}
     ${perfSection}
-    <p style="margin-top:28px;color:#475569;font-size:13px;">
-      Want help fixing what's flagged above? <a href="https://aone.no/request-quote" style="color:#e11d48;font-weight:700;">Request a free quote</a> and we'll take it from here.
-    </p>
+    <p style="margin-top:28px;color:#475569;font-size:13px;">${s.ctaText}</p>
     ${detailed ? SEO_CARE_PITCH_HTML : ''}
   </div>`;
 }

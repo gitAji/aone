@@ -62,7 +62,7 @@ const ScoreGauge = ({ label, score }) => (
     </div>
 );
 
-const CheckRow = ({ item, unlocked }) => {
+const CheckRow = ({ item }) => {
     const meta = STATUS_META[item.status] || STATUS_META.warn;
     const Icon = meta.icon;
     const hasFix = item.status !== 'pass' && item.fix;
@@ -75,15 +75,12 @@ const CheckRow = ({ item, unlocked }) => {
                     <span className={`text-[10px] font-black uppercase tracking-widest ${meta.className}`}>{meta.label}</span>
                 </div>
                 <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 break-words">{item.detail}</p>
-                {hasFix && unlocked && (
-                    <p className="text-xs text-rose-600 dark:text-rose-400 mt-1.5 break-words">
-                        <span className="font-black uppercase tracking-widest text-[10px]">Fix: </span>
-                        {item.fix}
-                    </p>
-                )}
-                {hasFix && !unlocked && (
+                {/* The initial scan only ever shows what's flagged, not how to
+                    fix it -- the fix-by-fix action plan is sales-assisted (see
+                    the CTA below), not revealed here. */}
+                {hasFix && (
                     <p className="text-[11px] text-slate-400 italic mt-1.5">
-                        🔒 Unlock your full action plan to see exactly how to fix this.
+                        📩 Included in your full report &amp; strategy call.
                     </p>
                 )}
             </div>
@@ -93,27 +90,6 @@ const CheckRow = ({ item, unlocked }) => {
 
 const ReportView = ({ report, email, onReset }) => {
     const { overallScore, onPageChecks, performance, url } = report;
-    const [unlocked, setUnlocked] = useState(false);
-    const [unlocking, setUnlocking] = useState(false);
-    const issueCount = onPageChecks.filter((c) => c.status !== 'pass').length;
-
-    const handleUnlock = async () => {
-        if (unlocking || unlocked) return;
-        setUnlocking(true);
-        try {
-            await fetch('/api/seo-audit/unlock', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ email, report }),
-            });
-        } catch {
-            // Non-critical -- the fixes still unlock on-screen even if the
-            // follow-up email/notification request fails.
-        } finally {
-            setUnlocking(false);
-            setUnlocked(true);
-        }
-    };
 
     return (
         <div>
@@ -148,7 +124,7 @@ const ReportView = ({ report, email, onReset }) => {
             <h3 className="text-sm font-black uppercase tracking-widest text-slate-400 mb-2">On-Page SEO Checks</h3>
             <div className="max-h-80 overflow-y-auto rounded-2xl border border-slate-100 dark:border-slate-800 mb-6">
                 {onPageChecks.filter((item) => item.category !== 'geo').map((item) => (
-                    <CheckRow key={item.id} item={item} unlocked={unlocked} />
+                    <CheckRow key={item.id} item={item} />
                 ))}
             </div>
 
@@ -158,37 +134,26 @@ const ReportView = ({ report, email, onReset }) => {
             </h3>
             <div className="max-h-80 overflow-y-auto rounded-2xl border border-slate-100 dark:border-slate-800">
                 {onPageChecks.filter((item) => item.category === 'geo').map((item) => (
-                    <CheckRow key={item.id} item={item} unlocked={unlocked} />
+                    <CheckRow key={item.id} item={item} />
                 ))}
             </div>
 
-            {!unlocked && issueCount > 0 && (
-                <button
-                    onClick={handleUnlock}
-                    disabled={unlocking}
-                    className="w-full mt-4 flex items-center justify-center gap-2 bg-slate-900 dark:bg-white text-white dark:text-slate-950 font-black py-3.5 rounded-xl uppercase tracking-widest text-sm hover:opacity-90 transition-all disabled:opacity-60"
-                >
-                    {unlocking ? 'Unlocking...' : `Unlock My Full Action Plan (${issueCount} fixes)`}
-                </button>
-            )}
-            {unlocked && (
-                <p className="mt-4 text-xs text-green-600 dark:text-green-400 font-bold text-center flex items-center justify-center gap-1.5">
-                    <FaCheckCircle className="text-[10px]" /> Full action plan unlocked above -- and emailed to {email}.
-                </p>
-            )}
-
+            {/* The fix-by-fix action plan is sales-assisted, not self-serve --
+                this is the only path to it, for both the fixes above and a
+                full report + strategy call. */}
             <div className="mt-8 bg-gradient-to-br from-rose-500/10 to-amber-500/10 border border-rose-500/20 rounded-2xl p-6 text-center">
                 <h4 className="font-black text-slate-900 dark:text-white uppercase tracking-tight mb-1.5">
-                    Want this fixed for you?
+                    Get your full report &amp; a strategy call
                 </h4>
                 <p className="text-xs text-slate-500 dark:text-slate-400 mb-4">
-                    Our team can act on everything flagged above -- no obligation, free quote within 24 hours.
+                    This was just the initial scan. Talk to us and we&apos;ll send your full, fix-by-fix report and
+                    walk through a plan to improve your SEO and AI (GEO) visibility -- no obligation, free quote within 24 hours.
                 </p>
                 <Link
                     href="/request-quote"
                     className="inline-flex items-center justify-center gap-2 bg-gradient-to-r from-rose-500 to-amber-500 text-white font-black py-3.5 px-8 rounded-xl uppercase tracking-widest text-sm hover:scale-[1.02] active:scale-[0.98] transition-all shadow-lg shadow-rose-500/25"
                 >
-                    Request a Free Quote
+                    Get My Full Report &amp; Book a Call
                     <FaArrowRight className="text-xs" />
                 </Link>
             </div>
@@ -211,7 +176,7 @@ const ReportView = ({ report, email, onReset }) => {
             </div>
 
             <p className="text-xs text-slate-500 dark:text-slate-400 mt-6 text-center">
-                We&apos;ve also emailed a copy of this report to <strong>{email}</strong>.
+                We&apos;ve also emailed a copy of this initial report to <strong>{email}</strong>.
             </p>
             <button
                 onClick={onReset}
@@ -228,6 +193,7 @@ const FreeSeoAuditClient = () => {
     const [urlValue, setUrlValue] = useState('');
     const [urlError, setUrlError] = useState('');
     const [emailValue, setEmailValue] = useState('');
+    const [reportLang, setReportLang] = useState('en');
     const [submitError, setSubmitError] = useState('');
     const [report, setReport] = useState(null);
     const [messageIndex, setMessageIndex] = useState(0);
@@ -256,7 +222,7 @@ const FreeSeoAuditClient = () => {
             const res = await fetch('/api/seo-audit', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ url: normalized, email: emailValue }),
+                body: JSON.stringify({ url: normalized, email: emailValue, lang: reportLang }),
             });
             const data = await res.json().catch(() => ({}));
             if (!res.ok) {
@@ -305,7 +271,7 @@ const FreeSeoAuditClient = () => {
                                 {
                                     icon: <FaRobot className="text-2xl text-rose-500" />,
                                     title: "GEO / AI Search Readiness",
-                                    desc: "Whether ChatGPT, Claude and Perplexity can actually read and cite your site -- AI crawler access, structured data, FAQ schema & llms.txt."
+                                    desc: "Whether ChatGPT, Claude and Perplexity can actually read and cite your site -- robots.txt access for GPTBot, OAI-SearchBot, PerplexityBot & ClaudeBot, structured data, FAQ schema, llms.txt, and whether your content is even visible without running JavaScript."
                                 },
                                 {
                                     icon: <FaChartBar className="text-2xl text-rose-500" />,
@@ -392,6 +358,32 @@ const FreeSeoAuditClient = () => {
                                                 placeholder="you@company.com"
                                                 className="w-full bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 rounded-xl px-5 py-4 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-rose-500/50 transition-all font-medium"
                                             />
+                                        </div>
+                                        <div>
+                                            <label className="block text-xs font-black uppercase tracking-widest text-slate-400 mb-2">Report Language</label>
+                                            <div className="grid grid-cols-2 gap-3">
+                                                {[
+                                                    { value: 'en', label: 'English' },
+                                                    { value: 'no', label: 'Norsk' },
+                                                ].map((opt) => (
+                                                    <button
+                                                        key={opt.value}
+                                                        type="button"
+                                                        onClick={() => setReportLang(opt.value)}
+                                                        aria-pressed={reportLang === opt.value}
+                                                        className={`py-3 rounded-xl font-black uppercase tracking-widest text-sm border transition-all ${
+                                                            reportLang === opt.value
+                                                                ? 'bg-slate-900 dark:bg-white text-white dark:text-slate-950 border-slate-900 dark:border-white'
+                                                                : 'bg-slate-50 dark:bg-slate-800/50 text-slate-500 dark:text-slate-400 border-slate-200 dark:border-slate-700 hover:border-rose-500'
+                                                        }`}
+                                                    >
+                                                        {opt.label}
+                                                    </button>
+                                                ))}
+                                            </div>
+                                            <p className="mt-2 text-[11px] text-slate-400 font-medium">
+                                                Which language should we send your report in?
+                                            </p>
                                         </div>
                                         {submitError && (
                                             <p className="text-xs text-rose-500 font-bold flex items-center gap-1.5">

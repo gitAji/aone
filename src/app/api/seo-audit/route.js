@@ -11,7 +11,8 @@ export const maxDuration = 60;
 
 export async function POST(request) {
   try {
-    const { url, email } = await request.json();
+    const { url, email, lang } = await request.json();
+    const reportLang = lang === 'no' ? 'no' : 'en';
 
     if (!url || !email) {
       return NextResponse.json({ error: 'Website URL and email are required.' }, { status: 400 });
@@ -33,6 +34,7 @@ export async function POST(request) {
     const report = {
       url,
       email,
+      lang: reportLang,
       overallScore,
       onPageChecks,
       performance,
@@ -60,21 +62,31 @@ export async function POST(request) {
       console.error('Failed to save SEO audit report (check Firestore rules are deployed for seo_audit_requests):', err);
     }
 
+    // The visitor only ever gets the brief, summary-tier report (initial-
+    // state insights, no fix-by-fix detail) in the language they asked for
+    // -- the full action plan is sales-assisted, not self-serve (see the
+    // "Get your full report" CTA in the report's email and on-page view).
     try {
       await sendClientEmail({
         to: email,
-        subject: `Your Free SEO & GEO Audit Report for ${url}`,
-        html: buildReportEmailHtml(report),
+        subject: reportLang === 'no' ? `Din gratis SEO- og GEO-rapport for ${url}` : `Your Free SEO & GEO Audit Report for ${url}`,
+        html: buildReportEmailHtml(report, { tier: 'summary', lang: reportLang }),
         skipWrapper: true,
       });
     } catch (err) {
       console.error('Failed to email SEO audit report:', err);
     }
 
+    // The site admin (ADMIN_EMAIL, e.g. info@aone.no) gets the complete
+    // fix-by-fix report for every scan, not just a one-line notification --
+    // so a real person can follow up with the fixes already in hand. Always
+    // sent in English regardless of the visitor's chosen report language,
+    // since this copy is for Aone's own team.
     try {
       await sendAdminNotification({
-        subject: `SEO Audit completed: ${url}`,
-        text: `A free SEO audit completed for ${url} (requested by ${email}). Overall score: ${overallScore ?? 'N/A'}.`,
+        subject: `SEO Audit completed: ${url} (score: ${overallScore ?? 'N/A'})`,
+        text: `A free SEO audit completed for ${url} (requested by ${email}, report sent in ${reportLang}). Overall score: ${overallScore ?? 'N/A'}. Full fix-by-fix report below.`,
+        html: `<p style="font-family:sans-serif;">Requested by <strong>${email}</strong> &middot; report language: ${reportLang} &middot; <a href="mailto:${email}">reply to lead</a></p>${buildReportEmailHtml(report, { tier: 'detailed', lang: 'en' })}`,
       });
     } catch (err) {
       console.error('Failed to notify admin:', err);
