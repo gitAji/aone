@@ -1,4 +1,5 @@
 import * as cheerio from 'cheerio';
+import { renderEmailHeader, renderEmailFooter } from '@/lib/mail';
 
 const FETCH_TIMEOUT_MS = 9000;
 const SUPPORT_FETCH_TIMEOUT_MS = 5000;
@@ -483,6 +484,10 @@ const EMAIL_STRINGS = {
     perfUnavailable: (reason) => `Performance data was unavailable for this scan${reason ? ` (${reason})` : ''}.`,
     perfNote: "Live snapshot -- these can vary slightly between scans, same as Google's own PageSpeed Insights tool. The Overall Score above does not include them.",
     ctaText: "Want help fixing what's flagged above? <a href=\"https://aone.no/request-quote\" style=\"color:#e11d48;font-weight:700;\">Request a free quote</a> and we'll take it from here.",
+    glimpseIntro: (attention, total) =>
+      `We checked <strong>${total}</strong> on-page SEO and AI-readiness (GEO) signals for your site. <strong>${attention}</strong> of them need attention.`,
+    glimpseNote: "This is a glimpse of your results, not the full report -- we're keeping the fix-by-fix detail for a quick call, so we can walk you through what matters most for your site specifically.",
+    ctaButtonLabel: 'Get My Full Report & Book a Call',
   },
   no: {
     summaryTitle: 'Din gratis SEO- og GEO-revisjonsrapport',
@@ -496,13 +501,64 @@ const EMAIL_STRINGS = {
     perfUnavailable: (reason) => `Ytelsesdata var ikke tilgjengelig for denne skanningen${reason ? ` (${reason})` : ''}.`,
     perfNote: 'Direkte øyeblikksbilde -- disse kan variere litt mellom skanninger, akkurat som Googles eget PageSpeed Insights-verktøy. Den samlede scoren over inkluderer ikke disse tallene.',
     ctaText: 'Vil du ha hjelp til å fikse det som er markert over? <a href="https://aone.no/request-quote" style="color:#e11d48;font-weight:700;">Be om et gratis tilbud</a>, så tar vi det videre herfra.',
+    glimpseIntro: (attention, total) =>
+      `Vi sjekket <strong>${total}</strong> SEO- og AI-klarhets (GEO) signaler på siden din. <strong>${attention}</strong> av dem trenger oppmerksomhet.`,
+    glimpseNote: 'Dette er et glimt av resultatene dine, ikke den fulle rapporten -- vi holder tilbake den detaljerte handlingsplanen til en kort samtale, slik at vi kan gå gjennom det som betyr mest for akkurat din nettside.',
+    ctaButtonLabel: 'Få min fulle rapport & book et møte',
   },
 };
 
-export function buildReportEmailHtml(report, { tier = 'summary', lang = 'en' } = {}) {
+const CTA_BUTTON_HTML = (label) => `
+  <div style="text-align:center;margin-top:24px;">
+    <a href="https://aone.no/request-quote" style="display:inline-block;background:linear-gradient(135deg,#e11d48,#f59e0b);color:#fff;font-weight:700;font-size:14px;padding:14px 28px;border-radius:999px;text-decoration:none;">
+      ${label}
+    </a>
+  </div>`;
+
+// The customer's email is deliberately a *glimpse*, not the full report --
+// a full fix-by-fix breakdown (even without the explicit "how to fix it"
+// column) tells a technical visitor everything they need to go fix it
+// themselves, which defeats the point of a lead-generating free audit.
+// Score + a one-line summary + a CTA to talk to us is the whole point.
+// This returns bare inner content (no header/footer/outer container) --
+// the caller wraps it the same way every other client email is wrapped,
+// via sendClientEmail's shared branded template.
+function buildSummaryReportHtml(report, s) {
   const { url, overallScore, onPageChecks, performance } = report;
-  const detailed = tier === 'detailed';
-  const s = EMAIL_STRINGS[lang] || EMAIL_STRINGS.en;
+  const attentionCount = onPageChecks.filter((c) => c.status !== 'pass').length;
+
+  const perfSection = performance?.available
+    ? `
+      <h2 style="font-size:16px;color:#0f172a;margin:24px 0 10px;">${s.perfTitle}</h2>
+      <p style="color:#475569;margin:0;">
+        Performance: <strong>${performance.scores.performance ?? 'N/A'}</strong> &middot;
+        SEO: <strong>${performance.scores.seo ?? 'N/A'}</strong> &middot;
+        Accessibility: <strong>${performance.scores.accessibility ?? 'N/A'}</strong> &middot;
+        Best Practices: <strong>${performance.scores.bestPractices ?? 'N/A'}</strong>
+      </p>
+      <p style="color:#94a3b8;font-size:11px;font-style:italic;margin:8px 0 0;">${s.perfNote}</p>`
+    : `<p style="color:#94a3b8;font-style:italic;">${s.perfUnavailable(performance?.reason)}</p>`;
+
+  return `
+    <h1 style="font-size:20px;margin:0 0 4px;">${s.summaryTitle}</h1>
+    <p style="color:#475569;margin:0 0 20px;word-break:break-all;">${url}</p>
+    <div style="background:#0f172a;color:#fff;border-radius:16px;padding:20px;text-align:center;margin-bottom:20px;">
+      <div style="font-size:12px;text-transform:uppercase;letter-spacing:2px;opacity:0.7;">${s.overallScore}</div>
+      <div style="font-size:40px;font-weight:900;">${overallScore ?? 'N/A'}<span style="font-size:18px;">/100</span></div>
+    </div>
+    <p style="color:#0f172a;font-size:14px;margin:0 0 8px;">${s.glimpseIntro(attentionCount, onPageChecks.length)}</p>
+    <p style="color:#94a3b8;font-size:12px;font-style:italic;margin:0 0 16px;">${s.glimpseNote}</p>
+    ${perfSection}
+    ${CTA_BUTTON_HTML(s.ctaButtonLabel)}
+  `;
+}
+
+// The admin's email is the full fix-by-fix report, every time -- it needs
+// its own header/footer (the same shared ones every other email uses)
+// because, unlike the customer's summary, it's sent un-wrapped at a wider
+// width to fit its tables.
+function buildDetailedReportHtml(report, s) {
+  const { url, overallScore, onPageChecks, performance } = report;
   const seoChecks = onPageChecks.filter((c) => c.category !== 'geo');
   const geoChecks = onPageChecks.filter((c) => c.category === 'geo');
 
@@ -524,17 +580,26 @@ export function buildReportEmailHtml(report, { tier = 'summary', lang = 'en' } =
     : `<p style="color:#94a3b8;font-style:italic;">${s.perfUnavailable(performance?.reason)}</p>`;
 
   return `
-  <div style="font-family:Arial,Helvetica,sans-serif;max-width:640px;margin:0 auto;padding:24px;color:#0f172a;">
-    <h1 style="font-size:22px;margin:0 0 4px;">${detailed ? s.detailedTitle : s.summaryTitle}</h1>
-    <p style="color:#475569;margin:0 0 24px;">${url}</p>
-    <div style="background:#0f172a;color:#fff;border-radius:16px;padding:20px;text-align:center;margin-bottom:24px;">
-      <div style="font-size:12px;text-transform:uppercase;letter-spacing:2px;opacity:0.7;">${s.overallScore}</div>
-      <div style="font-size:40px;font-weight:900;">${overallScore ?? 'N/A'}<span style="font-size:18px;">/100</span></div>
+  <div style="font-family:Arial,Helvetica,sans-serif;max-width:800px;margin:0 auto;border:1px solid #e2e8f0;border-radius:12px;overflow:hidden;">
+    ${renderEmailHeader()}
+    <div style="padding:24px;color:#0f172a;">
+      <h1 style="font-size:22px;margin:0 0 4px;">${s.detailedTitle}</h1>
+      <p style="color:#475569;margin:0 0 24px;word-break:break-all;">${url}</p>
+      <div style="background:#0f172a;color:#fff;border-radius:16px;padding:20px;text-align:center;margin-bottom:24px;">
+        <div style="font-size:12px;text-transform:uppercase;letter-spacing:2px;opacity:0.7;">${s.overallScore}</div>
+        <div style="font-size:40px;font-weight:900;">${overallScore ?? 'N/A'}<span style="font-size:18px;">/100</span></div>
+      </div>
+      ${renderCheckTable(s.seoTableDetailed, seoChecks, true, s.checkCol, s.statusCol, s.detailCol, s.fixCol)}
+      ${renderCheckTable(s.geoTable, geoChecks, true, s.checkCol, s.statusCol, s.detailCol, s.fixCol)}
+      ${perfSection}
+      <p style="margin-top:28px;color:#475569;font-size:13px;">${s.ctaText}</p>
+      ${SEO_CARE_PITCH_HTML}
     </div>
-    ${renderCheckTable(detailed ? s.seoTableDetailed : s.seoTableSummary, seoChecks, detailed, s.checkCol, s.statusCol, s.detailCol, s.fixCol)}
-    ${renderCheckTable(s.geoTable, geoChecks, detailed, s.checkCol, s.statusCol, s.detailCol, s.fixCol)}
-    ${perfSection}
-    <p style="margin-top:28px;color:#475569;font-size:13px;">${s.ctaText}</p>
-    ${detailed ? SEO_CARE_PITCH_HTML : ''}
+    ${renderEmailFooter()}
   </div>`;
+}
+
+export function buildReportEmailHtml(report, { tier = 'summary', lang = 'en' } = {}) {
+  const s = EMAIL_STRINGS[lang] || EMAIL_STRINGS.en;
+  return tier === 'detailed' ? buildDetailedReportHtml(report, s) : buildSummaryReportHtml(report, s);
 }

@@ -13,26 +13,47 @@ const transporter = nodemailer.createTransport({
 // domain regardless of where the sending code runs.
 const SITE_URL = 'https://aone.no';
 
-// Wraps a client-facing email's body in a consistent branded header
-// (logo) and footer (website + phone), so every confirmation email looks
-// like it's actually from Aone instead of a bare, unbranded message.
+// Shared header/footer building blocks -- every email the site sends
+// (client-facing or admin-facing, narrow or wide) uses these same two
+// pieces, so the branding (logo top and bottom, contact details, site
+// address) is identical everywhere instead of drifting per email type.
+// Exported so other templates that can't use the standard 600px
+// wrapClientEmailHtml (e.g. a wide, table-heavy report) can still render
+// the exact same header/footer around their own wider container.
+export function renderEmailHeader() {
+    return `
+      <div style="background: #0f172a; padding: 20px 24px; text-align: center;">
+        <img src="${SITE_URL}/images/logo.png" alt="Aone" height="56" style="height: 56px; width: auto;" />
+      </div>`;
+}
+
+export function renderEmailFooter() {
+    return `
+      <div style="background: #f8fafc; padding: 24px; text-align: center; border-top: 1px solid #e2e8f0;">
+        <img src="${SITE_URL}/images/logo.png" alt="Aone" height="28" style="height: 28px; width: auto; margin-bottom: 10px; opacity: 0.75;" />
+        <p style="margin: 0 0 4px; font-size: 12px; color: #64748b;">Aone — Webdesign &amp; AI-byrå i Bergen</p>
+        <p style="margin: 0 0 8px; font-size: 12px; color: #94a3b8;">Bergen, Norway</p>
+        <p style="margin: 0; font-size: 12px;">
+          <a href="${SITE_URL}" style="color: #e11d48; text-decoration: none; font-weight: bold;">aone.no</a>
+          <span style="color: #cbd5e1;">&nbsp;&middot;&nbsp;</span>
+          <a href="mailto:info@aone.no" style="color: #e11d48; text-decoration: none; font-weight: bold;">info@aone.no</a>
+          <span style="color: #cbd5e1;">&nbsp;&middot;&nbsp;</span>
+          <a href="tel:40071654" style="color: #e11d48; text-decoration: none; font-weight: bold;">400 71 654</a>
+        </p>
+      </div>`;
+}
+
+// Wraps a client-facing email's body in the shared branded header/footer,
+// so every confirmation email looks like it's actually from Aone instead
+// of a bare, unbranded message.
 function wrapClientEmailHtml(innerHtml) {
     return `
       <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; border: 1px solid #e2e8f0; border-radius: 12px; overflow: hidden;">
-        <div style="background: #0f172a; padding: 20px 24px; text-align: center;">
-          <img src="${SITE_URL}/images/logo.png" alt="Aone" height="56" style="height: 56px; width: auto;" />
-        </div>
+        ${renderEmailHeader()}
         <div style="padding: 28px 24px; color: #0f172a; background: #ffffff; line-height: 1.6;">
           ${innerHtml}
         </div>
-        <div style="background: #f8fafc; padding: 20px 24px; text-align: center; border-top: 1px solid #e2e8f0;">
-          <p style="margin: 0 0 6px; font-size: 12px; color: #64748b;">Aone — Webdesign &amp; AI-byrå i Bergen</p>
-          <p style="margin: 0; font-size: 12px;">
-            <a href="${SITE_URL}" style="color: #e11d48; text-decoration: none; font-weight: bold;">aone.no</a>
-            <span style="color: #cbd5e1;">&nbsp;&middot;&nbsp;</span>
-            <a href="tel:40071654" style="color: #e11d48; text-decoration: none; font-weight: bold;">400 71 654</a>
-          </p>
-        </div>
+        ${renderEmailFooter()}
       </div>
     `;
 }
@@ -55,7 +76,13 @@ export async function sendAdminNotification({ subject, text, html }) {
         to: adminEmail,
         subject: `[Aone Form] ${subject}`,
         text,
-        html: html || `<div style="font-family: sans-serif; padding: 20px;">${text.replace(/\n/g, '<br>')}</div>`,
+        html:
+            html ||
+            `<div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; border: 1px solid #e2e8f0; border-radius: 12px; overflow: hidden;">
+              ${renderEmailHeader()}
+              <div style="padding: 24px; color: #0f172a; background: #ffffff; line-height: 1.6;">${text.replace(/\n/g, '<br>')}</div>
+              ${renderEmailFooter()}
+            </div>`,
     };
 
     try {
