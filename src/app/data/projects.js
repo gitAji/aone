@@ -383,7 +383,7 @@ const projects = [
       en: "A redesign concept for a UK accounting firm's website.",
       no: "Et redesignkonsept for et britisk regnskapsfirmas nettside.",
     },
-    imageUrl: "/images/projects/QFS/seo-improvements-dummy.jpg",
+    imageUrl: "/images/projects/QFS/hero-current-site.jpg",
     projectLink: "/references/qfs-accountants-redesign",
     featured: true,
     location: { en: "Watford, United Kingdom", no: "Watford, Storbritannia" },
@@ -396,9 +396,25 @@ const projects = [
         en: "Where we'd focus a rebuild: turning each news item into its own indexable, shareable detail page (not just a card on the homepage); tightening Core Web Vitals and structured data so the site competes harder in search and in AI-assistant answers; and carrying the same clean design language through every page at every screen size, including the bits a quick audit tends to miss -- the map/consent interplay on the contact page, and animated content that should already be in the page before JavaScript runs.",
         no: "Der vi ville satt inn støtet ved en ombygging: gjøre hver nyhetssak om til sin egen indekserbare, delbare detaljside (ikke bare et kort på forsiden); stramme opp Core Web Vitals og strukturert data slik at nettsiden konkurrerer bedre i søk og i svar fra AI-assistenter; og føre det samme rene designspråket gjennom hver side på alle skjermstørrelser -- inkludert detaljene en rask gjennomgang gjerne overser, som samspillet mellom kart og samtykke på kontaktsiden, og animert innhold som helst bør ligge i siden før JavaScript kjører.",
       },
-      imageUrl: "/images/projects/QFS/seo-improvements-dummy.jpg",
+      imageUrl: "/images/projects/QFS/hero-current-site.jpg",
     },
     process: [
+      {
+        title: { en: "Starting Point: The Current Site", no: "Utgangspunkt: dagens nettside" },
+        description: {
+          en: "The real homepage, exactly as it exists today -- clean typography, clear fixed-fee messaging, and HMRC-authorised-agent trust badges. This redesign builds on it, it doesn't replace it wholesale (see the separate \"Current Site\" card for the full walkthrough).",
+          no: "Den virkelige forsiden, nøyaktig slik den er i dag -- ren typografi, tydelig budskap om faste priser, og tillitsmerker for HMRC-autorisert agent. Dette redesignet bygger videre på den, det erstatter den ikke i sin helhet (se det separate \"dagens nettside\"-kortet for den fulle gjennomgangen).",
+        },
+        imageUrl: "/images/projects/QFS/hero-current-site.jpg",
+      },
+      {
+        title: { en: "Services, As They Stand Today", no: "Tjenester, slik de står i dag" },
+        description: {
+          en: "The current services grid -- Year-End Accounts, Self-Assessment, Corporation Tax, VAT, Bookkeeping, Payroll and more -- already clear and well organized. The redesign keeps this structure and carries it through to every screen size consistently.",
+          no: "Dagens tjenesteoversikt -- årsregnskap, selvangivelse, selskapsskatt, MVA, bokføring, lønn med mer -- allerede tydelig og godt organisert. Redesignet beholder denne strukturen og fører den konsekvent gjennom på alle skjermstørrelser.",
+        },
+        imageUrl: "/images/projects/QFS/services-section.jpg",
+      },
       {
         title: { en: "News & Detail-Page Architecture", no: "Nyhets- og detaljsidearkitektur" },
         description: {

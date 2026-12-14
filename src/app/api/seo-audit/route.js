@@ -71,7 +71,6 @@ export async function POST(request) {
         to: email,
         subject: reportLang === 'no' ? `Din gratis SEO- og GEO-rapport for ${url}` : `Your Free SEO & GEO Audit Report for ${url}`,
         html: buildReportEmailHtml(report, { tier: 'summary', lang: reportLang }),
-        skipWrapper: true,
       });
     } catch (err) {
       console.error('Failed to email SEO audit report:', err);
@@ -83,10 +82,12 @@ export async function POST(request) {
     // sent in English regardless of the visitor's chosen report language,
     // since this copy is for Aone's own team.
     try {
+      const detailedHtml = buildReportEmailHtml(report, { tier: 'detailed', lang: 'en' });
+      const leadLineHtml = `<p style="font-family:Arial,sans-serif;max-width:800px;margin:0 auto 12px;font-size:13px;color:#475569;">Requested by <strong>${email}</strong> &middot; report language: ${reportLang} &middot; <a href="mailto:${email}" style="color:#e11d48;font-weight:700;">reply to lead</a></p>`;
       await sendAdminNotification({
         subject: `SEO Audit completed: ${url} (score: ${overallScore ?? 'N/A'})`,
         text: `A free SEO audit completed for ${url} (requested by ${email}, report sent in ${reportLang}). Overall score: ${overallScore ?? 'N/A'}. Full fix-by-fix report below.`,
-        html: `<p style="font-family:sans-serif;">Requested by <strong>${email}</strong> &middot; report language: ${reportLang} &middot; <a href="mailto:${email}">reply to lead</a></p>${buildReportEmailHtml(report, { tier: 'detailed', lang: 'en' })}`,
+        html: `${leadLineHtml}${detailedHtml}`,
       });
     } catch (err) {
       console.error('Failed to notify admin:', err);
