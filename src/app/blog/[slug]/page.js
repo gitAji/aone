@@ -55,6 +55,7 @@ export default async function BlogPostPage({ params }) {
   const bilingual = {
     slug: article.slug,
     cover: article.cover,
+    author: article.author,
     publishedDate: article.publishedDate,
     title: { en: article.title, no: no?.title || article.title },
     excerpt: { en: article.excerpt, no: no?.excerpt || article.excerpt },
@@ -69,7 +70,7 @@ export default async function BlogPostPage({ params }) {
     image: article.cover?.url || 'https://aone.no/images/og-image.jpg',
     datePublished: article.publishedDate,
     dateModified: article.updatedAt,
-    author: { '@id': 'https://aone.no/#organization' },
+    author: { '@type': 'Person', name: article.author },
     publisher: { '@id': 'https://aone.no/#organization' },
     mainEntityOfPage: { '@type': 'WebPage', '@id': `https://aone.no/blog/${slug}` },
   };

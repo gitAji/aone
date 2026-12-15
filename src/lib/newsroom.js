@@ -75,6 +75,7 @@ function normalizeArticle(raw) {
     excerpt: plainTextExcerpt(raw),
     contentHtml: sanitizeContentHtml(raw.content),
     cover: resolveCoverImage(raw),
+    author: raw.author?.name || "Aone",
     publishedDate: raw.publishedDate || raw.publishedAt,
     updatedAt: raw.updatedAt,
   };

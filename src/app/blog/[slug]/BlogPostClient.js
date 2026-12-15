@@ -9,12 +9,14 @@ import MailLink from "@/components/MailLink";
 const STRINGS = {
   en: {
     back: "← Back to Blog",
+    by: "By",
     ctaTitle: "Need help with this?",
     ctaBody: "Aone builds websites, AI automation and IT solutions for businesses in Bergen and across Norway. Get in touch and we'll walk you through it.",
     ctaButton: "Contact us",
   },
   no: {
     back: "← Tilbake til Blogg",
+    by: "Av",
     ctaTitle: "Trenger du hjelp med dette?",
     ctaBody: "Aone bygger nettsider, AI-automatisering og IT-løsninger for bedrifter i Bergen og i hele Norge. Ta kontakt, så går vi gjennom det sammen.",
     ctaButton: "Ta kontakt",
@@ -39,69 +41,79 @@ const BlogPostClient = ({ article }) => {
   const s = STRINGS[language] || STRINGS.en;
 
   return (
-    <article className="bg-white dark:bg-slate-950 min-h-screen py-16">
+    // Page backdrop stays theme-aware (dark in dark mode, like the rest of
+    // the site); the article itself is a fixed white "paper" sheet floating
+    // on it regardless of theme -- a deliberate reading-mode exception, like
+    // an e-reader or print view, for maximum contrast on long-form text.
+    // Uses the dedicated .blog-paper-* classes (not Tailwind's bg-white/
+    // text-slate-900) because globals.css has blanket ".dark .bg-white"
+    // etc. overrides that repaint those utilities dark site-wide -- this
+    // card needs to stay white even when .dark is set on <html>.
+    <article className="bg-gray-100 dark:bg-slate-950 min-h-screen pt-32 pb-20">
       <div className="container mx-auto px-4 max-w-3xl">
-        <Link href="/blog" className="text-blue-600 dark:text-rose-400 font-medium hover:underline mb-8 inline-block">
+        <Link href="/blog" className="text-slate-600 dark:text-rose-400 font-medium hover:underline mb-6 inline-block">
           {s.back}
         </Link>
 
-        {/* Heading block, visually separated from the body below by its
-            own spacing + a divider, rather than running straight into
-            the first paragraph. */}
-        <header className="mb-10">
-          <h1 className="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white leading-tight mb-3">
-            {article.title[language]}
-          </h1>
-          {article.publishedDate && (
-            <p className="text-sm text-slate-500 dark:text-slate-400">
-              {formatDate(article.publishedDate, language)}
-            </p>
+        <div className="blog-paper">
+          {article.cover && (
+            <div className="relative w-full h-64 md:h-96">
+              <Image
+                src={article.cover.url}
+                alt={article.cover.alt || article.title[language]}
+                fill
+                className="object-cover"
+                sizes="100vw"
+                priority
+              />
+            </div>
           )}
-        </header>
 
-        {article.cover && (
-          <div className="relative w-full h-72 md:h-96 rounded-lg overflow-hidden mb-10">
-            <Image
-              src={article.cover.url}
-              alt={article.cover.alt || article.title[language]}
-              fill
-              className="object-cover"
-              sizes="100vw"
-              priority
-            />
+          <div className="blog-paper-body">
+            {/* Heading block, visually separated from the body below by
+                its own spacing + a divider, rather than running straight
+                into the first paragraph. */}
+            <header className="blog-paper-header">
+              <h1 className="blog-paper-title">{article.title[language]}</h1>
+              <p className="blog-paper-meta">
+                {article.author && `${s.by} ${article.author}`}
+                {article.author && article.publishedDate && " · "}
+                {formatDate(article.publishedDate, language)}
+              </p>
+            </header>
+
+            <div className="blog-paper-divider">
+              <div
+                className="blog-content"
+                dangerouslySetInnerHTML={{ __html: article.contentHtml[language] }}
+              />
+            </div>
+
+            {/* End-of-article contact card -- a reader who finishes an IT
+                article is a warm lead; give them an immediate, visible way
+                to reach Aone instead of relying only on the global footer. */}
+            <div className="blog-paper-cta">
+              <h2 className="blog-paper-cta-title">{s.ctaTitle}</h2>
+              <p className="blog-paper-cta-body">{s.ctaBody}</p>
+              <div className="flex flex-wrap items-center gap-6 mb-6">
+                <MailLink
+                  className="blog-paper-contact-link group"
+                  textClassName="text-sm font-bold group-hover:text-rose-500 transition-colors"
+                  icon={<FaEnvelope className="text-rose-500" />}
+                />
+                <a href="tel:40071654" className="blog-paper-contact-link group">
+                  <FaPhone className="text-rose-500" />
+                  <span className="text-sm font-bold group-hover:text-rose-500 transition-colors">400 71 654</span>
+                </a>
+              </div>
+              <Link
+                href="/contact"
+                className="inline-flex items-center justify-center rounded-full bg-gradient-to-r from-rose-500 to-orange-500 text-white font-bold text-sm px-6 py-3 hover:opacity-90 transition-opacity"
+              >
+                {s.ctaButton}
+              </Link>
+            </div>
           </div>
-        )}
-
-        <div className="border-t border-slate-200 dark:border-slate-800 pt-10">
-          <div
-            className="blog-content"
-            dangerouslySetInnerHTML={{ __html: article.contentHtml[language] }}
-          />
-        </div>
-
-        {/* End-of-article contact card -- a reader who finishes an IT
-            article is a warm lead; give them an immediate, visible way
-            to reach Aone instead of relying only on the global footer. */}
-        <div className="mt-14 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 p-8">
-          <h2 className="text-xl font-bold text-gray-900 dark:text-white mb-2">{s.ctaTitle}</h2>
-          <p className="text-slate-600 dark:text-slate-400 mb-6">{s.ctaBody}</p>
-          <div className="flex flex-wrap items-center gap-6 mb-6">
-            <MailLink
-              className="flex items-center gap-2 text-gray-900 dark:text-white group"
-              textClassName="text-sm font-bold group-hover:text-rose-500 transition-colors"
-              icon={<FaEnvelope className="text-rose-500" />}
-            />
-            <a href="tel:40071654" className="flex items-center gap-2 text-gray-900 dark:text-white group">
-              <FaPhone className="text-rose-500" />
-              <span className="text-sm font-bold group-hover:text-rose-500 transition-colors">400 71 654</span>
-            </a>
-          </div>
-          <Link
-            href="/contact"
-            className="inline-flex items-center justify-center rounded-full bg-gradient-to-r from-rose-500 to-orange-500 text-white font-bold text-sm px-6 py-3 hover:opacity-90 transition-opacity"
-          >
-            {s.ctaButton}
-          </Link>
         </div>
       </div>
     </article>
