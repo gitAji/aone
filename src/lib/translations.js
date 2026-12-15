@@ -55,6 +55,14 @@ export const translations = {
                     q: "Do you work with businesses outside Bergen?",
                     a: "Yes. We're based in Bergen and proud of it, but we build for clients across Norway and internationally.",
                 },
+                {
+                    q: "Do you build online stores (ecommerce/Shopify) as well?",
+                    a: "Yes -- alongside custom business sites we build ecommerce stores and Shopify/WooCommerce solutions for local retailers in Bergen moving online, as well as WordPress and Webflow builds for clients who want to manage content themselves.",
+                },
+                {
+                    q: "What should I look for in the best web design agency in Bergen?",
+                    a: "Look for a local web design agency that shows real client results, offers both design and ongoing support, and can build a website for your business tailored to your industry -- not a generic template. We're happy to walk you through our own process and past projects.",
+                },
             ],
         },
         hero: {
@@ -590,6 +598,14 @@ export const translations = {
                 {
                     q: "Jobber dere med bedrifter utenfor Bergen?",
                     a: "Ja. Vi er basert i Bergen og stolte av det, men bygger for kunder i hele Norge og internasjonalt.",
+                },
+                {
+                    q: "Bygger dere nettbutikk og Shopify-løsninger også?",
+                    a: "Ja -- i tillegg til bedriftssider bygger vi nettbutikker og Shopify/WooCommerce-løsninger for lokale butikker i Bergen som skal satse digitalt, samt WordPress- og Webflow-løsninger for kunder som vil redigere innholdet selv.",
+                },
+                {
+                    q: "Hva bør jeg se etter i det beste webdesign-byrået i Bergen?",
+                    a: "Se etter et webbyrå i Bergen med dokumenterte resultater, som tilbyr både design og løpende support, og som kan lage en nettside til bedrift skreddersydd for din bransje -- ikke en generisk mal. Vi viser gjerne vår prosess og tidligere prosjekter.",
                 },
             ],
         },
