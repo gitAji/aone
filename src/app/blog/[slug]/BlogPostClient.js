@@ -2,13 +2,13 @@
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { FaEnvelope, FaPhone } from "react-icons/fa";
+import { FaEnvelope, FaPhone, FaArrowLeft } from "react-icons/fa";
 import { useLanguage } from "@/context/LanguageContext";
 import MailLink from "@/components/MailLink";
 
 const STRINGS = {
   en: {
-    back: "← Back to Blog",
+    back: "Back to Blog",
     by: "By",
     ctaTitle: "Need help with this?",
     ctaBody: "Aone builds websites, AI automation and IT solutions for businesses in Bergen and across Norway. Get in touch and we'll walk you through it.",
@@ -18,7 +18,7 @@ const STRINGS = {
     sideCtaButton: "Get my free audit",
   },
   no: {
-    back: "← Tilbake til Blogg",
+    back: "Tilbake til Blogg",
     by: "Av",
     ctaTitle: "Trenger du hjelp med dette?",
     ctaBody: "Aone bygger nettsider, AI-automatisering og IT-løsninger for bedrifter i Bergen og i hele Norge. Ta kontakt, så går vi gjennom det sammen.",
@@ -55,9 +55,21 @@ const BlogPostClient = ({ article }) => {
     // text-slate-900) because globals.css has blanket ".dark .bg-white"
     // etc. overrides that repaint those utilities dark site-wide -- this
     // card needs to stay white even when .dark is set on <html>.
-    <article className="bg-gray-100 dark:bg-slate-950 min-h-screen pt-32 pb-20">
-      <div className="container mx-auto px-4 max-w-5xl">
-        <Link href="/blog" className="text-slate-600 dark:text-rose-400 font-medium hover:underline mb-6 inline-block">
+    // pt-44: the header's logo renders at 120px tall on md+ screens (vs. 56px
+    // on mobile), making the fixed header itself ~157px tall there -- a
+    // smaller top padding left only a few px of real clearance in testing.
+    <article className="bg-gray-100 dark:bg-slate-950 min-h-screen pt-44 pb-20">
+      <div className="container mx-auto px-4 max-w-6xl">
+        {/* A real button (padding, border, background) rather than a bare
+            text link sitting right under the fixed header -- bigger hit
+            target, and extra top margin (pt-44 on the page, mb-8 here)
+            gives real breathing room below the header instead of relying
+            on padding alone being exactly right. */}
+        <Link
+          href="/blog"
+          className="inline-flex items-center gap-2 rounded-full border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-5 py-2.5 text-sm font-semibold text-slate-700 dark:text-slate-200 shadow-sm hover:border-rose-400 hover:text-rose-500 dark:hover:text-rose-400 transition-colors mb-8"
+        >
+          <FaArrowLeft className="text-xs" />
           {s.back}
         </Link>
 
@@ -68,16 +80,19 @@ const BlogPostClient = ({ article }) => {
         <div className="lg:grid lg:grid-cols-[1fr_320px] lg:gap-8 lg:items-start">
           <div className="blog-paper">
             {article.cover && (
-              <div className="relative w-full h-64 md:h-96">
-                <Image
-                  src={article.cover.url}
-                  alt={article.cover.alt || article.title[language]}
-                  fill
-                  className="object-cover"
-                  sizes="100vw"
-                  priority
-                />
-              </div>
+              // Shows the whole cover image at its own aspect ratio --
+              // no fixed-height crop box (the previous h-64/h-96 + fill +
+              // object-cover combination cropped the top/bottom off of
+              // images that weren't exactly that shape).
+              <Image
+                src={article.cover.url}
+                alt={article.cover.alt || article.title[language]}
+                width={article.cover.width}
+                height={article.cover.height}
+                className="w-full h-auto"
+                sizes="(max-width: 1024px) 100vw, 800px"
+                priority
+              />
             )}
 
             <div className="blog-paper-body">
