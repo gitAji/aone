@@ -132,8 +132,8 @@ const locations = [
       no: "Webdesign og AI-automatisering for London og britiske bedrifter | Aone",
     },
     metaDescription: {
-      en: "Aone has delivered website and branding projects for UK businesses, including firms in the London area -- fully remote, fixed-fee, with a 1-hour time difference.",
-      no: "Aone har levert nettside- og merkevareprosjekter for britiske bedrifter, inkludert firmaer i London-området -- helt eksternt, til fast pris, med kun 1 times tidsforskjell.",
+      en: "Aone delivers website and branding projects for UK businesses in the London area -- fully remote, fixed-fee, with just a 1-hour time difference.",
+      no: "Aone leverer nettside- og merkevareprosjekter for britiske bedrifter i London-området -- fullt eksternt, til fast pris, med kun 1 times tidsforskjell.",
     },
     heroTitle: {
       en: "Web Design & AI for London & UK Businesses",

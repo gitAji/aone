@@ -1,4 +1,4 @@
-import { notFound } from 'next/navigation';
+import { permanentRedirect } from 'next/navigation';
 import { getItArticleBySlug } from '@/lib/newsroom';
 import { translateArticleToNorwegian } from '@/lib/newsroomTranslate';
 import BlogPostClient from './BlogPostClient';
@@ -44,7 +44,11 @@ export default async function BlogPostPage({ params }) {
   const article = await getItArticleBySlug(slug);
 
   if (!article) {
-    notFound();
+    // Legacy slugs from the old (pre-Strapi) blog, and any other unmatched
+    // slug, 301 to the blog index instead of 404ing -- the old blog's
+    // catch-all redirect used to send these to the homepage; now that
+    // /blog is a real content hub, the index is the better landing spot.
+    permanentRedirect('/blog');
   }
 
   const no = await translateArticleToNorwegian(article);

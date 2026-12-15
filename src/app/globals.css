@@ -1441,7 +1441,8 @@ html.custom-cursor-active #cc-main [role="switch"] {
    installed, so this is hand-rolled rather than Tailwind's `prose`. */
 .blog-content {
   color: var(--tw-prose-body, #334155);
-  line-height: 1.75;
+  font-size: 1.0625rem;
+  line-height: 1.8;
 }
 .dark .blog-content {
   color: #cbd5e1;

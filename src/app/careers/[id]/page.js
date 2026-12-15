@@ -1,6 +1,7 @@
 import { vacancies } from "@/app/data/vacancies";
 import VacancyDetailClient from "./VacancyDetailClient";
 import { notFound } from "next/navigation";
+import { truncateMetaDescription } from "@/lib/projectText";
 
 export async function generateMetadata({ params }) {
   const { id } = await params;
@@ -18,7 +19,7 @@ export async function generateMetadata({ params }) {
 
   return {
     title: `${title} | Aone Careers`,
-    description: `Join Aone as a ${title} in ${location}. ${summary.slice(0, 100)}...`,
+    description: truncateMetaDescription(`Join Aone as a ${title} in ${location}. ${summary}`),
   };
 }
 
