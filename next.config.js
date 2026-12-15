@@ -68,6 +68,13 @@ const nextConfig = {
         port: "",
         pathname: "/**",
       },
+      {
+        // Cover images for /blog articles, served by the newsroom Strapi CMS.
+        protocol: "https",
+        hostname: "newsroom-94y7.onrender.com",
+        port: "",
+        pathname: "/**",
+      },
     ],
   },
   async headers() {
@@ -143,20 +150,6 @@ const nextConfig = {
       {
         source: "/ai-chat",
         destination: "/services/ai-solution",
-        permanent: true,
-      },
-      // The blog section was removed from the site. Any indexed/linked
-      // /blog or /blog/[slug] URL 301s here instead of 404ing, so search
-      // engines drop them from the index cleanly (following a redirect
-      // to a real page) rather than treating them as broken links.
-      {
-        source: "/blog",
-        destination: "/",
-        permanent: true,
-      },
-      {
-        source: "/blog/:path*",
-        destination: "/",
         permanent: true,
       },
       // Services were consolidated from 10 narrow pages into 5 (Web

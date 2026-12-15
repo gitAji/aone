@@ -2,6 +2,7 @@ import projects from "@/app/data/projects";
 import products from "@/app/data/products";
 import locations from "@/app/data/locations";
 import { vacancies } from "@/app/data/vacancies";
+import { getItArticles } from "@/lib/newsroom";
 
 export default async function sitemap() {
   const baseUrl = "https://aone.no";
@@ -34,6 +35,7 @@ export default async function sitemap() {
     "/terms-and-conditions",
     "/accessibility-statement",
     "/cookie-policy",
+    "/blog",
   ];
 
   const projectPages = projects.map((project) => project.projectLink);
@@ -56,5 +58,16 @@ export default async function sitemap() {
     priority: page === "/" ? 1.0 : 0.8,
   }));
 
-  return staticUrls;
+  // Fetched from the external newsroom CMS -- if it's unreachable at build
+  // time, getItArticles already returns an empty list rather than throwing,
+  // so the sitemap still generates (just without blog post entries).
+  const { articles } = await getItArticles({ pageSize: 100 });
+  const blogUrls = articles.map((article) => ({
+    url: `${baseUrl}/blog/${article.slug}`,
+    lastModified: article.updatedAt ? new Date(article.updatedAt) : new Date(),
+    changeFrequency: "monthly",
+    priority: 0.6,
+  }));
+
+  return [...staticUrls, ...blogUrls];
 }
