@@ -1,7 +1,7 @@
 import { notFound } from 'next/navigation';
 import projects from "@/app/data/projects";
 import ProjectDetailClient from "./ProjectDetailClient";
-import { tr } from "@/lib/projectText";
+import { tr, truncateMetaDescription } from "@/lib/projectText";
 import { toOgImageUrl } from "@/lib/ogImage";
 
 // Metadata/JSON-LD generation runs server-side with no client language
@@ -23,7 +23,7 @@ export async function generateMetadata({ params }) {
   }
 
   const title = tr(project.title, SSR_LANG);
-  const description = tr(project.overview?.description1, SSR_LANG) || tr(project.description, SSR_LANG);
+  const description = truncateMetaDescription(tr(project.overview?.description1, SSR_LANG) || tr(project.description, SSR_LANG));
   const url = `https://aone.no/references/${slug}`;
 
   return {

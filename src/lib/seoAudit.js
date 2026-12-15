@@ -35,6 +35,9 @@ const FIXES = {
   aiCrawlers: 'Remove the Disallow rules blocking AI crawlers in robots.txt (unless blocking them is intentional) -- otherwise tools like ChatGPT, Claude and Perplexity can\'t read your site to cite it.',
   llmsTxt: 'Add an llms.txt file at your domain root -- an emerging standard that gives AI assistants a clean, curated summary of your site, similar to how robots.txt and sitemap.xml work for search engines.',
   noJsContent: 'Render your main content server-side (or pre-render/SSG it) instead of relying on client-side JavaScript to fill the page. Google, Bing and every AI crawler (GPTBot, ClaudeBot, PerplexityBot) fetch pages the same way this check does -- without running JavaScript -- so if your content only appears after the page runs its JS, none of them can read it.',
+  brokenAssets: 'Fix or remove the broken image/script references -- a 404\'d JS file can break page functionality, and both lower how much search engines trust the page.',
+  serverResponseTime: 'Reduce server response time: enable full-page caching or a CDN for HTML, optimize slow database queries, and review hosting capacity. Aim for under 0.8s (Google\'s "good" threshold).',
+  articleFreshness: 'Add Article/BlogPosting structured data with a dateModified field, and update that date whenever this page\'s content meaningfully changes -- search engines and AI tools use it to judge how current a long-form page is.',
 };
 
 function check(id, label, status, detail, category = 'seo') {
@@ -173,6 +176,39 @@ async function checkBrokenLinks($, origin) {
     : [check('brokenLinks', 'Internal links', 'warn', `${brokenCount} of ${sample.length} sampled internal links returned an error.`)];
 }
 
+// Samples a handful of same-origin <img>/<script> src URLs and HEAD-checks
+// them -- catches the "broken image" / "broken JavaScript file" findings a
+// tool like Ahrefs Site Audit reports, which a plain markup check (e.g. the
+// imageAlt check above) can't see since a missing alt attribute and a 404'd
+// src are unrelated problems.
+async function checkBrokenAssets($, origin) {
+  const urls = new Set();
+  $('img[src], script[src]').each((_, el) => {
+    const src = $(el).attr('src');
+    if (!src) return;
+    try {
+      const abs = new URL(src, origin);
+      if (abs.origin === origin) urls.add(abs.href);
+    } catch {
+      // ignore malformed src values (data:, blob:, etc.)
+    }
+  });
+
+  const sample = Array.from(urls).slice(0, MAX_LINKS_TO_CHECK);
+  if (sample.length === 0) {
+    return [check('brokenAssets', 'Image & script files', 'pass', 'No local image or script files found to check.')];
+  }
+
+  const results = await Promise.allSettled(
+    sample.map((url) => fetchWithTimeout(url, { method: 'HEAD' }, LINK_CHECK_TIMEOUT_MS))
+  );
+  const brokenCount = results.filter((r) => r.status === 'rejected' || (r.value && r.value.status >= 400)).length;
+
+  return brokenCount === 0
+    ? [check('brokenAssets', 'Image & script files', 'pass', `Checked ${sample.length} image/script file(s), no issues found.`)]
+    : [check('brokenAssets', 'Image & script files', 'fail', `${brokenCount} of ${sample.length} sampled image/script files returned an error.`)];
+}
+
 export async function runOnPageAudit(targetUrl) {
   const checks = [];
   const urlObj = new URL(targetUrl);
@@ -185,6 +221,7 @@ export async function runOnPageAudit(targetUrl) {
   );
 
   let html;
+  const fetchStartedAt = Date.now();
   try {
     const res = await fetchWithTimeout(targetUrl, {
       headers: { 'User-Agent': 'Mozilla/5.0 (compatible; AoneSEOAudit/1.0; +https://aone.no)' },
@@ -193,6 +230,15 @@ export async function runOnPageAudit(targetUrl) {
     html = await res.text();
   } catch (err) {
     throw new Error(`Could not fetch the website (${err.message || 'unknown error'}). Please double-check the URL.`);
+  }
+  const responseTimeMs = Date.now() - fetchStartedAt;
+
+  if (responseTimeMs < 800) {
+    checks.push(check('serverResponseTime', 'Server response time', 'pass', `${responseTimeMs}ms to first byte -- within Google's "good" threshold (under 800ms).`));
+  } else if (responseTimeMs < 1800) {
+    checks.push(check('serverResponseTime', 'Server response time', 'warn', `${responseTimeMs}ms to first byte -- above Google's "good" threshold (800ms), still under the 1800ms minimum bar.`));
+  } else {
+    checks.push(check('serverResponseTime', 'Server response time', 'fail', `${responseTimeMs}ms to first byte -- above Google's 1800ms minimum bar. Enable caching/a CDN or check hosting capacity.`));
   }
 
   const $ = cheerio.load(html);
@@ -364,12 +410,41 @@ export async function runOnPageAudit(targetUrl) {
       : check('faqSchema', 'FAQ / Q&A structured data', 'warn', 'No FAQPage or Question schema found.', 'geo')
   );
 
-  const [supportChecks, brokenLinkChecks] = await Promise.all([
+  // Only relevant to long-form, article-like pages -- a contact form or
+  // pricing table has no "freshness" signal to give, and flagging every
+  // short page for missing Article schema would just be noise.
+  if (bodyWordCount >= 400) {
+    let hasFreshArticleSchema = false;
+    jsonLdBlocks.each((_, el) => {
+      try {
+        const data = JSON.parse($(el).contents().text());
+        const nodes = Array.isArray(data) ? data : [data, ...(data['@graph'] || [])];
+        if (nodes.some((node) => {
+          const type = node?.['@type'];
+          const types = Array.isArray(type) ? type : [type];
+          const isArticle = types.includes('Article') || types.includes('NewsArticle') || types.includes('BlogPosting');
+          return isArticle && Boolean(node.dateModified);
+        })) {
+          hasFreshArticleSchema = true;
+        }
+      } catch {
+        // malformed JSON-LD -- ignore
+      }
+    });
+    checks.push(
+      hasFreshArticleSchema
+        ? check('articleFreshness', 'Article freshness (dateModified)', 'pass', 'Article/NewsArticle/BlogPosting schema with a dateModified field was found.', 'geo')
+        : check('articleFreshness', 'Article freshness (dateModified)', 'warn', 'No Article/NewsArticle/BlogPosting schema with a dateModified field found on this long-form page.', 'geo')
+    );
+  }
+
+  const [supportChecks, brokenLinkChecks, brokenAssetChecks] = await Promise.all([
     checkRobotsAndSitemap(origin),
     checkBrokenLinks($, origin),
+    checkBrokenAssets($, origin),
   ]);
 
-  return [...checks, ...supportChecks, ...brokenLinkChecks];
+  return [...checks, ...supportChecks, ...brokenLinkChecks, ...brokenAssetChecks];
 }
 
 export async function runPageSpeedAudit(targetUrl) {

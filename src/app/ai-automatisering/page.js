@@ -2,7 +2,7 @@ import AiAutomationClient from './AiAutomationClient';
 
 export const metadata = {
   title: "AI Automatisering for Bedrifter | Spar Tid og Øk Effektiviteten | Aone",
-  description: "AI-automatisering som tar seg av repeterende arbeid, kvalifiserer leads og kobler sammen verktøyene dine -- slik at teamet bruker tiden på det som faktisk gir vekst.",
+  description: "AI-automatisering som tar seg av repeterende arbeid, kvalifiserer leads og kobler sammen verktøyene dine -- for et team som bruker tiden på vekst.",
   keywords: "AI automatisering, AI automatisering bedrift, AI chatbot bedrift, AI agenter, automatisering av arbeidsprosesser, AI kundeservice, CRM automatisering, AI integrasjon",
   alternates: { canonical: "https://aone.no/ai-automatisering" },
   openGraph: {
@@ -51,10 +51,25 @@ const serviceJsonLd = {
   url: 'https://aone.no/ai-automatisering',
 };
 
+// Bump dateModified whenever this page's content is meaningfully edited.
+const articleJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: 'AI Automatisering for Bedrifter',
+  description: 'AI-automatisering som tar seg av repeterende arbeid, kvalifiserer leads og kobler sammen verktøyene dine.',
+  image: 'https://aone.no/images/og-image.jpg',
+  datePublished: '2026-01-01',
+  dateModified: '2026-12-15',
+  author: { '@id': 'https://aone.no/#organization' },
+  publisher: { '@id': 'https://aone.no/#organization' },
+  mainEntityOfPage: { '@type': 'WebPage', '@id': 'https://aone.no/ai-automatisering' },
+};
+
 export default function Page() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
       <AiAutomationClient />
     </>

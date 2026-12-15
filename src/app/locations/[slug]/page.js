@@ -2,7 +2,7 @@ import { notFound } from 'next/navigation';
 import locations from "@/app/data/locations";
 import projects from "@/app/data/projects";
 import LocationClient from "./LocationClient";
-import { tr } from "@/lib/projectText";
+import { tr, truncateMetaDescription } from "@/lib/projectText";
 
 // Matches the site's SSR default (<html lang="no">) -- see
 // references/[slug]/page.js for the same convention.
@@ -21,7 +21,7 @@ export async function generateMetadata({ params }) {
   }
 
   const title = tr(location.metaTitle, SSR_LANG);
-  const description = tr(location.metaDescription, SSR_LANG);
+  const description = truncateMetaDescription(tr(location.metaDescription, SSR_LANG));
   const url = `https://aone.no/locations/${slug}`;
 
   return {
