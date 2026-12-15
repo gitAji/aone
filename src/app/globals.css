@@ -1436,16 +1436,86 @@ html.custom-cursor-active #cc-main [role="switch"] {
   cursor: pointer !important;
 }
 
+/* The /blog/[slug] "paper" card -- dedicated classes, not Tailwind's
+   bg-white/text-slate-900/border-slate-200 utilities, because this file
+   has blanket ".dark .bg-white { ... !important }" -style overrides
+   further up (search "Dark Mode Utilitiy Overrides") that repaint those
+   exact utility classes dark whenever a .dark ancestor is present. This
+   card is deliberately a fixed white "paper" sheet regardless of site
+   theme (like an e-reader/print view), so it has to live outside that
+   system entirely rather than fight it. */
+.blog-paper {
+  background-color: #ffffff;
+  border-radius: 1rem;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 20px 25px -5px rgba(15, 23, 42, 0.1), 0 8px 10px -6px rgba(15, 23, 42, 0.1);
+  overflow: hidden;
+}
+.blog-paper-body {
+  padding: 2rem;
+}
+@media (min-width: 768px) {
+  .blog-paper-body {
+    padding: 3.5rem;
+  }
+}
+.blog-paper-header {
+  margin-bottom: 2.5rem;
+}
+.blog-paper-title {
+  font-size: 1.875rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: #0f172a;
+  margin-bottom: 0.75rem;
+}
+@media (min-width: 768px) {
+  .blog-paper-title {
+    font-size: 2.25rem;
+  }
+}
+.blog-paper-meta {
+  font-size: 0.875rem;
+  color: #64748b;
+}
+.blog-paper-divider {
+  border-top: 1px solid #e2e8f0;
+  padding-top: 2.5rem;
+}
+.blog-paper-cta {
+  margin-top: 3.5rem;
+  border-radius: 0.75rem;
+  border: 1px solid #e2e8f0;
+  background-color: #f8fafc;
+  padding: 2rem;
+}
+.blog-paper-cta-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 0.5rem;
+}
+.blog-paper-cta-body {
+  color: #475569;
+  margin-bottom: 1.5rem;
+}
+.blog-paper-contact-link {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #0f172a;
+}
+
 /* Styling for raw WYSIWYG HTML from the newsroom CMS, rendered via
    dangerouslySetInnerHTML in /blog/[slug] -- no typography plugin
-   installed, so this is hand-rolled rather than Tailwind's `prose`. */
+   installed, so this is hand-rolled rather than Tailwind's `prose`.
+   Colors are fixed (not dark-mode aware): the article body always sits on
+   a white "paper" card by design, even when the rest of the site is in
+   dark mode, so text stays dark-on-white for readability either way. */
 .blog-content {
-  color: var(--tw-prose-body, #334155);
+  color: #334155;
   font-size: 1.0625rem;
   line-height: 1.8;
-}
-.dark .blog-content {
-  color: #cbd5e1;
 }
 .blog-content p {
   margin-bottom: 1.25em;
@@ -1457,18 +1527,12 @@ html.custom-cursor-active #cc-main [role="switch"] {
   margin-bottom: 0.75em;
   color: #0f172a;
 }
-.dark .blog-content h2 {
-  color: #f8fafc;
-}
 .blog-content h3 {
   font-size: 1.25rem;
   font-weight: 700;
   margin-top: 1.5em;
   margin-bottom: 0.5em;
   color: #0f172a;
-}
-.dark .blog-content h3 {
-  color: #f8fafc;
 }
 .blog-content a {
   color: #e11d48;
