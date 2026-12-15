@@ -13,6 +13,9 @@ const STRINGS = {
     ctaTitle: "Need help with this?",
     ctaBody: "Aone builds websites, AI automation and IT solutions for businesses in Bergen and across Norway. Get in touch and we'll walk you through it.",
     ctaButton: "Contact us",
+    sideCtaTitle: "Free SEO & GEO Audit",
+    sideCtaBody: "See where your site stands today -- score, quick wins, and what to fix first. No obligation.",
+    sideCtaButton: "Get my free audit",
   },
   no: {
     back: "← Tilbake til Blogg",
@@ -20,6 +23,9 @@ const STRINGS = {
     ctaTitle: "Trenger du hjelp med dette?",
     ctaBody: "Aone bygger nettsider, AI-automatisering og IT-løsninger for bedrifter i Bergen og i hele Norge. Ta kontakt, så går vi gjennom det sammen.",
     ctaButton: "Ta kontakt",
+    sideCtaTitle: "Gratis SEO- og GEO-sjekk",
+    sideCtaBody: "Se hvor nettsiden din står i dag -- score, raske gevinster og hva som bør fikses først. Helt uforpliktende.",
+    sideCtaButton: "Få min gratis sjekk",
   },
 };
 
@@ -50,70 +56,100 @@ const BlogPostClient = ({ article }) => {
     // etc. overrides that repaint those utilities dark site-wide -- this
     // card needs to stay white even when .dark is set on <html>.
     <article className="bg-gray-100 dark:bg-slate-950 min-h-screen pt-32 pb-20">
-      <div className="container mx-auto px-4 max-w-3xl">
+      <div className="container mx-auto px-4 max-w-5xl">
         <Link href="/blog" className="text-slate-600 dark:text-rose-400 font-medium hover:underline mb-6 inline-block">
           {s.back}
         </Link>
 
-        <div className="blog-paper">
-          {article.cover && (
-            <div className="relative w-full h-64 md:h-96">
-              <Image
-                src={article.cover.url}
-                alt={article.cover.alt || article.title[language]}
-                fill
-                className="object-cover"
-                sizes="100vw"
-                priority
-              />
-            </div>
-          )}
-
-          <div className="blog-paper-body">
-            {/* Heading block, visually separated from the body below by
-                its own spacing + a divider, rather than running straight
-                into the first paragraph. */}
-            <header className="blog-paper-header">
-              <h1 className="blog-paper-title">{article.title[language]}</h1>
-              <p className="blog-paper-meta">
-                {article.author && `${s.by} ${article.author}`}
-                {article.author && article.publishedDate && " · "}
-                {formatDate(article.publishedDate, language)}
-              </p>
-            </header>
-
-            <div className="blog-paper-divider">
-              <div
-                className="blog-content"
-                dangerouslySetInnerHTML={{ __html: article.contentHtml[language] }}
-              />
-            </div>
-
-            {/* End-of-article contact card -- a reader who finishes an IT
-                article is a warm lead; give them an immediate, visible way
-                to reach Aone instead of relying only on the global footer. */}
-            <div className="blog-paper-cta">
-              <h2 className="blog-paper-cta-title">{s.ctaTitle}</h2>
-              <p className="blog-paper-cta-body">{s.ctaBody}</p>
-              <div className="flex flex-wrap items-center gap-6 mb-6">
-                <MailLink
-                  className="blog-paper-contact-link group"
-                  textClassName="text-sm font-bold group-hover:text-rose-500 transition-colors"
-                  icon={<FaEnvelope className="text-rose-500" />}
+        {/* Two columns on large screens: the article on the left, a
+            persistent (sticky) CTA alongside it on the right. On mobile/
+            tablet the side CTA isn't shown -- the end-of-article CTA
+            below the content covers that case there. */}
+        <div className="lg:grid lg:grid-cols-[1fr_320px] lg:gap-8 lg:items-start">
+          <div className="blog-paper">
+            {article.cover && (
+              <div className="relative w-full h-64 md:h-96">
+                <Image
+                  src={article.cover.url}
+                  alt={article.cover.alt || article.title[language]}
+                  fill
+                  className="object-cover"
+                  sizes="100vw"
+                  priority
                 />
-                <a href="tel:40071654" className="blog-paper-contact-link group">
-                  <FaPhone className="text-rose-500" />
-                  <span className="text-sm font-bold group-hover:text-rose-500 transition-colors">400 71 654</span>
-                </a>
               </div>
-              <Link
-                href="/contact"
-                className="inline-flex items-center justify-center rounded-full bg-gradient-to-r from-rose-500 to-orange-500 text-white font-bold text-sm px-6 py-3 hover:opacity-90 transition-opacity"
-              >
-                {s.ctaButton}
-              </Link>
+            )}
+
+            <div className="blog-paper-body">
+              {/* Heading block, visually separated from the body below by
+                  its own spacing + a divider, rather than running straight
+                  into the first paragraph. */}
+              <header className="blog-paper-header">
+                <h1 className="blog-paper-title">{article.title[language]}</h1>
+                <p className="blog-paper-meta">
+                  {article.author && `${s.by} ${article.author}`}
+                  {article.author && article.publishedDate && " · "}
+                  {formatDate(article.publishedDate, language)}
+                </p>
+              </header>
+
+              <div className="blog-paper-divider">
+                <div
+                  className="blog-content"
+                  dangerouslySetInnerHTML={{ __html: article.contentHtml[language] }}
+                />
+              </div>
+
+              {/* End-of-article contact card -- a reader who finishes an IT
+                  article is a warm lead; give them an immediate, visible way
+                  to reach Aone instead of relying only on the global footer. */}
+              <div className="blog-paper-cta">
+                <h2 className="blog-paper-cta-title">{s.ctaTitle}</h2>
+                <p className="blog-paper-cta-body">{s.ctaBody}</p>
+                <div className="flex flex-wrap items-center gap-6 mb-6">
+                  <MailLink
+                    className="blog-paper-contact-link group"
+                    textClassName="text-sm font-bold group-hover:text-rose-500 transition-colors"
+                    icon={<FaEnvelope className="text-rose-500" />}
+                  />
+                  <a href="tel:40071654" className="blog-paper-contact-link group">
+                    <FaPhone className="text-rose-500" />
+                    <span className="text-sm font-bold group-hover:text-rose-500 transition-colors">400 71 654</span>
+                  </a>
+                </div>
+                <Link
+                  href="/contact"
+                  className="inline-flex items-center justify-center rounded-full bg-gradient-to-r from-rose-500 to-orange-500 text-white font-bold text-sm px-6 py-3 hover:opacity-90 transition-opacity"
+                >
+                  {s.ctaButton}
+                </Link>
+              </div>
             </div>
           </div>
+
+          <aside className="hidden lg:block sticky top-32">
+            <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 shadow-lg shadow-slate-900/10">
+              <h2 className="text-lg font-bold text-slate-900 dark:text-white mb-2">{s.sideCtaTitle}</h2>
+              <p className="text-sm text-slate-600 dark:text-slate-400 mb-5">{s.sideCtaBody}</p>
+              <Link
+                href="/free-seo-audit"
+                className="block text-center rounded-full bg-gradient-to-r from-rose-500 to-orange-500 text-white font-bold text-sm px-6 py-3 hover:opacity-90 transition-opacity mb-4"
+              >
+                {s.sideCtaButton}
+              </Link>
+              <div className="flex flex-col gap-3 pt-4 border-t border-slate-200 dark:border-slate-800">
+                <MailLink
+                  className="flex items-center gap-2 text-slate-700 dark:text-slate-300 group"
+                  textClassName="text-sm font-semibold group-hover:text-rose-500 transition-colors"
+                  icon={<FaEnvelope className="text-rose-500 text-sm" />}
+                />
+                <a href="tel:40071654" className="flex items-center gap-2 text-slate-700 dark:text-slate-300 group">
+                  <FaPhone className="text-rose-500 text-sm" />
+                  <span className="text-sm font-semibold group-hover:text-rose-500 transition-colors">400 71 654</span>
+                </a>
+              </div>
+            </div>
+          </aside>
         </div>
       </div>
     </article>

@@ -1563,3 +1563,16 @@ html.custom-cursor-active #cc-main [role="switch"] {
   font-style: italic;
   color: #64748b;
 }
+.blog-content strong {
+  font-weight: 700;
+  color: #0f172a;
+}
+.blog-content code {
+  background-color: #f1f5f9;
+  border-radius: 0.25rem;
+  padding: 0.15em 0.4em;
+  font-size: 0.9em;
+}
+.blog-content li {
+  margin-bottom: 0.5em;
+}

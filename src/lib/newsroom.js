@@ -2,6 +2,7 @@
 // community news CMS) -- we only pull the "IT" category from it for the
 // site's /blog section. See getItArticles/getItArticleBySlug.
 import * as cheerio from 'cheerio';
+import { marked } from 'marked';
 
 const NEWSROOM_BASE_URL = 'https://newsroom-94y7.onrender.com';
 // The "IT" category's numeric id in Strapi (Settings > Content Manager >
@@ -40,12 +41,18 @@ function resolveCoverImage(article) {
   };
 }
 
-// Strapi content is raw WYSIWYG HTML -- strip <script> tags before it's
-// ever rendered via dangerouslySetInnerHTML. This is Aone's own editorial
-// CMS (not public-submitted content), so this is a safety net, not the
-// only line of defense.
-function sanitizeContentHtml(html) {
-  if (!html) return '';
+// IT-category articles are written as Markdown (headings, **bold**, "- "
+// lists, blank-line paragraphs); the older Tamil-newsroom articles this
+// backend also holds are raw WYSIWYG HTML instead. marked() passes HTML it
+// doesn't recognize as Markdown straight through unescaped, so running
+// every article through it is safe either way and turns real Markdown
+// into actual <p>/<h2>/<ul> tags instead of one run-on paragraph.
+// Strip <script> tags and on*-attributes afterwards -- this is Aone's own
+// editorial CMS (not public-submitted content), so this is a safety net,
+// not the only line of defense.
+function sanitizeContentHtml(markdownOrHtml) {
+  if (!markdownOrHtml) return '';
+  const html = marked.parse(markdownOrHtml, { breaks: true });
   const $ = cheerio.load(html, null, false);
   $('script').remove();
   $('*').each((_, el) => {
@@ -57,23 +64,27 @@ function sanitizeContentHtml(html) {
   return $.html();
 }
 
-function plainTextExcerpt(article, maxLen = 160) {
+// Derives the plain-text excerpt from the already-rendered HTML (not the
+// raw Markdown source), so "## " / "**" / "- " syntax never leaks into a
+// meta description or a card's preview text.
+function plainTextExcerpt(article, contentHtml, maxLen = 160) {
   if (article.excerpt && !article.excerpt.startsWith('http')) {
     return article.excerpt.length > maxLen ? `${article.excerpt.slice(0, maxLen - 1)}…` : article.excerpt;
   }
-  const text = cheerio.load(article.content || '', null, false).text().trim().replace(/\s+/g, ' ');
+  const text = cheerio.load(contentHtml || '', null, false).text().trim().replace(/\s+/g, ' ');
   if (!text) return '';
   return text.length > maxLen ? `${text.slice(0, maxLen - 1)}…` : text;
 }
 
 function normalizeArticle(raw) {
+  const contentHtml = sanitizeContentHtml(raw.content);
   return {
     id: raw.id,
     documentId: raw.documentId,
     slug: raw.slug,
     title: raw.title,
-    excerpt: plainTextExcerpt(raw),
-    contentHtml: sanitizeContentHtml(raw.content),
+    excerpt: plainTextExcerpt(raw, contentHtml),
+    contentHtml,
     cover: resolveCoverImage(raw),
     author: raw.author?.name || "Aone",
     publishedDate: raw.publishedDate || raw.publishedAt,
