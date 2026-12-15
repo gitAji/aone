@@ -3,14 +3,18 @@
 // stores one language per article (no i18n locales set up there), so there
 // is no "Norwegian version" to fetch; this generates one.
 import { GoogleGenerativeAI } from '@google/generative-ai';
-import { unstable_cache } from 'next/cache';
 
 const MODEL_NAME = 'gemini-2.0-flash';
-// Re-translate only when the article itself changes (cache key includes
-// updatedAt) -- otherwise reuse the cached Norwegian version for a week.
-const TRANSLATION_CACHE_SECONDS = 60 * 60 * 24 * 7;
 
-async function translateArticleToNorwegianUncached(article) {
+// Returns { title, excerpt, contentHtml } in Norwegian, or null if
+// translation isn't available (caller falls back to the English original
+// rather than show a broken page). Not wrapped in unstable_cache -- it
+// silently never invoked the wrapped function in this Next.js version, so
+// translations just went English-only with no error. The /blog/[slug]
+// page's own fetches already set `next: { revalidate: BLOG_REVALIDATE_SECONDS }`,
+// which puts the whole rendered page under Next's normal ISR caching, so
+// this still only runs once per article per revalidate window in practice.
+export async function translateArticleToNorwegian(article) {
   const apiKey = process.env.GOOGLE_API_KEY;
   if (!apiKey) {
     console.error('GOOGLE_API_KEY not configured -- cannot translate blog article, falling back to English.');
@@ -42,20 +46,4 @@ ${article.contentHtml}`;
     console.error('Blog article translation failed, falling back to English:', err);
     return null;
   }
-}
-
-const cachedTranslate = unstable_cache(
-  translateArticleToNorwegianUncached,
-  ['blog-article-no-translation'],
-  { revalidate: TRANSLATION_CACHE_SECONDS }
-);
-
-// Returns { title, excerpt, contentHtml } in Norwegian, or null if
-// translation isn't available (caller should fall back to the English
-// original rather than show a broken page). unstable_cache keys on the
-// serialized `article` argument itself, so an edited article (different
-// updatedAt/content) naturally gets a fresh translation instead of a stale
-// cached one.
-export async function translateArticleToNorwegian(article) {
-  return cachedTranslate(article);
 }
