@@ -9,9 +9,8 @@ import { FaEnvelope, FaPhone, FaExternalLinkAlt, FaChevronDown } from "react-ico
 import ThemeToggle from "./ThemeToggle";
 import MailLink from "./MailLink";
 
-const HamburgerMenu = () => {
+const HamburgerMenu = ({ isOpen, onOpenChange }) => {
   const { language, changeLanguage, t } = useLanguage();
-  const [isOpen, setIsOpen] = useState(false);
   // Language switcher is a dropdown (current flag + the other option
   // revealed on click) instead of both flags shown side by side at all
   // times -- same information, a narrower header pill.
@@ -36,7 +35,7 @@ const HamburgerMenu = () => {
   }, [langOpen]);
 
   const toggleMenu = () => {
-    setIsOpen(!isOpen);
+    onOpenChange(!isOpen);
   };
 
   useEffect(() => {
