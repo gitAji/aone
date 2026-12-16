@@ -9,6 +9,7 @@ import MailLink from "@/components/MailLink";
 const STRINGS = {
   en: {
     back: "Back to Blog",
+    related: "More from the blog",
     by: "By",
     ctaTitle: "Need help with this?",
     ctaBody: "Aone builds websites, AI automation and IT solutions for businesses in Bergen and across Norway. Get in touch and we'll walk you through it.",
@@ -19,6 +20,7 @@ const STRINGS = {
   },
   no: {
     back: "Tilbake til Blogg",
+    related: "Mer fra bloggen",
     by: "Av",
     ctaTitle: "Trenger du hjelp med dette?",
     ctaBody: "Aone bygger nettsider, AI-automatisering og IT-løsninger for bedrifter i Bergen og i hele Norge. Ta kontakt, så går vi gjennom det sammen.",
@@ -42,7 +44,7 @@ function formatDate(isoDate, lang) {
   }
 }
 
-const BlogPostClient = ({ article }) => {
+const BlogPostClient = ({ article, relatedArticles = [] }) => {
   const { language } = useLanguage();
   const s = STRINGS[language] || STRINGS.en;
 
@@ -166,6 +168,43 @@ const BlogPostClient = ({ article }) => {
             </div>
           </aside>
         </div>
+
+        {/* Cross-links each post to a few others -- previously every
+            article only linked back to /blog, leaving each post with just
+            one inbound internal link (an Ahrefs audit flagged this). */}
+        {relatedArticles.length > 0 && (
+          <div className="mt-14">
+            <h2 className="text-xl font-bold text-slate-900 dark:text-white mb-6">{s.related}</h2>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
+              {relatedArticles.map((related) => (
+                <Link
+                  key={related.slug}
+                  href={`/blog/${related.slug}`}
+                  className="group block bg-white dark:bg-slate-900 rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md transition-shadow"
+                >
+                  <div className="relative w-full h-32">
+                    {related.cover ? (
+                      <Image
+                        src={related.cover.url}
+                        alt={related.cover.alt || related.title}
+                        fill
+                        className="object-cover"
+                        sizes="(max-width: 640px) 100vw, 33vw"
+                      />
+                    ) : (
+                      <div className="w-full h-full bg-gradient-to-br from-blue-600 to-slate-900 flex items-center justify-center">
+                        <span className="text-white/90 font-bold text-2xl">IT</span>
+                      </div>
+                    )}
+                  </div>
+                  <p className="p-4 text-sm font-semibold text-slate-800 dark:text-slate-200 group-hover:text-rose-500 transition-colors">
+                    {related.title}
+                  </p>
+                </Link>
+              ))}
+            </div>
+          </div>
+        )}
       </div>
     </article>
   );

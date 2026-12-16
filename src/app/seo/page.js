@@ -1,7 +1,7 @@
 import SeoClient from './SeoClient';
 
 export const metadata = {
-  title: "SEO Byrå Norge | Søkemotoroptimalisering som Gir Flere Kunder | Aone",
+  title: "SEO Byrå Norge | Flere Kunder med Søkemotoroptimalisering",
   description: "SEO-byrå for norske bedrifter -- teknisk SEO, søkeordsstrategi, innhold og lokal SEO bygget for å gi flere kvalifiserte henvendelser, ikke bare mer trafikk.",
   keywords: "SEO byrå, SEO byrå Bergen, SEO Norge, søkemotoroptimalisering, teknisk SEO, lokal SEO, SEO konsulent, SEO for bedrifter, Google synlighet, SEO priser",
   alternates: { canonical: "https://aone.no/seo" },

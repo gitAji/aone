@@ -217,20 +217,6 @@ export default function RootLayout({ children }) {
                       "Branding",
                       "UI/UX Design",
                       "Accessibility"
-                    ],
-                    "accessibilityFeature": [
-                      "alternativeText",
-                      "highContrastDisplay",
-                      "resizeText",
-                      "structuralNavigation"
-                    ],
-                    "serviceType": [
-                      "AI-Native Web Design & Development",
-                      "WordPress & CMS Website Development",
-                      "Search Engine Optimization (SEO) & Generative Engine Optimization (GEO)",
-                      "Digital Branding & Identity Design",
-                      "Custom Business Workflows & Automations",
-                      "UI/UX & Accessibility Consulting"
                     ]
                   },
                   {
@@ -240,6 +226,14 @@ export default function RootLayout({ children }) {
                     "image": "https://aone.no/images/logo.png",
                     "url": "https://aone.no",
                     "telephone": "+4740071654",
+                    "serviceType": [
+                      "AI-Native Web Design & Development",
+                      "WordPress & CMS Website Development",
+                      "Search Engine Optimization (SEO) & Generative Engine Optimization (GEO)",
+                      "Digital Branding & Identity Design",
+                      "Custom Business Workflows & Automations",
+                      "UI/UX & Accessibility Consulting"
+                    ],
                     "address": {
                       "@type": "PostalAddress",
                       "addressLocality": "Bergen",

@@ -1,7 +1,7 @@
 import AiAutomationClient from './AiAutomationClient';
 
 export const metadata = {
-  title: "AI Automatisering for Bedrifter | Spar Tid og Øk Effektiviteten | Aone",
+  title: "AI-Automatisering for Bedrifter | Spar Tid | Aone",
   description: "AI-automatisering som tar seg av repeterende arbeid, kvalifiserer leads og kobler sammen verktøyene dine -- for et team som bruker tiden på vekst.",
   keywords: "AI automatisering, AI automatisering bedrift, AI chatbot bedrift, AI agenter, automatisering av arbeidsprosesser, AI kundeservice, CRM automatisering, AI integrasjon",
   alternates: { canonical: "https://aone.no/ai-automatisering" },
