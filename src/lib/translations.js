@@ -21,6 +21,7 @@ export const translations = {
         },
         requestQuote: "Request Quote",
         freeSeoAuditCta: "Free SEO Audit",
+        callUs: "Call Us",
         aiSearch: {
             eyebrow: "GEO / AI Search",
             title: "Get Found When People Ask AI",
@@ -565,6 +566,7 @@ export const translations = {
         },
         requestQuote: "Få et tilbud",
         freeSeoAuditCta: "Gratis SEO-sjekk",
+        callUs: "Ring oss",
         aiSearch: {
             eyebrow: "GEO / AI-søk",
             title: "Bli funnet når folk spør AI",
