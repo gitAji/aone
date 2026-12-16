@@ -8,4 +8,15 @@ Disallow: /client-login
 Disallow: /admin
 Disallow: /api/
 
+# OAI-SearchBot powers ChatGPT's live search/citation feature -- allowed so
+# this site can be found and cited in ChatGPT answers. GPTBot is OpenAI's
+# separate model-training crawler -- disallowed so site content isn't
+# harvested for training data. This split (citable, not trainable) is a
+# deliberate choice, not an oversight.
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: GPTBot
+Disallow: /
+
 Sitemap: https://aone.no/sitemap.xml

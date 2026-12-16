@@ -1,3 +1,4 @@
+import products from '@/app/data/products';
 import ProductsClient from './ProductsClient';
 
 export const metadata = {
@@ -21,5 +22,29 @@ export const metadata = {
 };
 
 export default function Page() {
-  return <ProductsClient />;
+  const itemListJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: 'Aone SaaS Products',
+    url: 'https://aone.no/products',
+    itemListElement: products.map((product, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      url: `https://aone.no${product.projectLink}`,
+      item: {
+        '@type': 'Product',
+        name: product.title,
+        description: product.description,
+        url: `https://aone.no${product.projectLink}`,
+        image: product.imageUrl,
+      },
+    })),
+  };
+
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListJsonLd) }} />
+      <ProductsClient />
+    </>
+  );
 }
