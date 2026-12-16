@@ -3,6 +3,7 @@ import React from "react";
 import Link from "next/link";
 import Image from "next/image";
 import HeroSection from "@/components/HeroSection";
+import CTASection from "@/components/CTA";
 import { useLanguage } from "@/context/LanguageContext";
 
 const STRINGS = {
@@ -88,6 +89,11 @@ const BlogClient = ({ articles }) => {
           )}
         </div>
       </section>
+
+      {/* The blog exists for SEO/GEO reach, not as the destination -- a
+          reader who came for the IT news should still see a clear path to
+          becoming an inquiry, same closing CTA as the rest of the site. */}
+      <CTASection />
     </div>
   );
 };

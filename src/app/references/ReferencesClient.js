@@ -1,6 +1,7 @@
 "use client";
 import React from "react";
 import HeroSection from "@/components/HeroSection";
+import CTASection from "@/components/CTA";
 import Link from "next/link";
 import Image from "next/image";
 import { FaMapMarkerAlt } from "react-icons/fa";
@@ -61,6 +62,12 @@ const ReferencesPage = () => {
           </div>
         </div>
       </section>
+
+      {/* These case studies are proof, not the destination -- a visitor who
+          just read through them is primed to convert, so don't let the
+          page end without a clear next step (the same closing CTA used on
+          the homepage/location pages). */}
+      <CTASection />
     </div>
   );
 };
