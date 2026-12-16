@@ -179,9 +179,19 @@ export default function RootLayout({ children }) {
                       "@type": "ImageObject",
                       "url": "https://aone.no/images/logo.png"
                     },
+                    "image": "https://aone.no/images/logo.png",
+                    "email": "info@aone.no",
+                    "address": {
+                      "@type": "PostalAddress",
+                      "addressLocality": "Bergen",
+                      "addressRegion": "Vestland",
+                      "postalCode": "5003",
+                      "addressCountry": "NO"
+                    },
                     "contactPoint": {
                       "@type": "ContactPoint",
                       "telephone": "+47-40071654",
+                      "email": "info@aone.no",
                       "contactType": "Customer Service",
                       "areaServed": "NO",
                       "availableLanguage": ["English", "Norwegian"]

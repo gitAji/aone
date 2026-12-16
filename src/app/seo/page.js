@@ -51,10 +51,25 @@ const serviceJsonLd = {
   url: 'https://aone.no/seo',
 };
 
+// Bump dateModified whenever this page's content is meaningfully edited.
+const articleJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: 'SEO Byrå Norge',
+  description: 'SEO-byrå for norske bedrifter -- teknisk SEO, søkeordsstrategi, innhold og lokal SEO.',
+  image: 'https://aone.no/images/og-image.jpg',
+  datePublished: '2026-01-01',
+  dateModified: '2026-12-16',
+  author: { '@id': 'https://aone.no/#organization' },
+  publisher: { '@id': 'https://aone.no/#organization' },
+  mainEntityOfPage: { '@type': 'WebPage', '@id': 'https://aone.no/seo' },
+};
+
 export default function Page() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
       <SeoClient />
     </>
