@@ -9,7 +9,11 @@ const NEWSROOM_BASE_URL = 'https://newsroom-94y7.onrender.com';
 // Category). Filtering by id rather than slug because the category's slug
 // is currently just "category" (a placeholder left over from creating it).
 const IT_CATEGORY_ID = 18;
-const FETCH_TIMEOUT_MS = 8000;
+// The newsroom backend runs on Render's free tier, which sleeps after ~15
+// minutes idle and can take 30-50s to cold-start on the next request. A
+// short timeout here would mistake that wake-up delay for "no articles" and
+// cache an empty result for the next BLOG_REVALIDATE_SECONDS.
+const FETCH_TIMEOUT_MS = 30000;
 // How long a listing/article fetch is cached before Next.js re-fetches it --
 // new articles published in Strapi show up on the site within this window.
 export const BLOG_REVALIDATE_SECONDS = 1800;
@@ -21,6 +25,23 @@ async function fetchWithTimeout(url, timeoutMs = FETCH_TIMEOUT_MS) {
     return await fetch(url, { signal: controller.signal, next: { revalidate: BLOG_REVALIDATE_SECONDS } });
   } finally {
     clearTimeout(timer);
+  }
+}
+
+// One retry after a cold-start-sized failure (timeout, network error, bad
+// status) -- the free-tier backend is often simply still waking up from
+// sleep or recovering from an OOM restart, and a second attempt a couple
+// seconds later succeeds far more often than not.
+async function fetchJsonWithRetry(url) {
+  for (let attempt = 1; attempt <= 2; attempt += 1) {
+    try {
+      const res = await fetchWithTimeout(url);
+      if (!res.ok) throw new Error(`Newsroom API responded with HTTP ${res.status}`);
+      return await res.json();
+    } catch (err) {
+      if (attempt === 2) throw err;
+      await new Promise((resolve) => setTimeout(resolve, 3000));
+    }
   }
 }
 
@@ -102,9 +123,7 @@ export async function getItArticles({ page = 1, pageSize = 12 } = {}) {
   });
 
   try {
-    const res = await fetchWithTimeout(`${NEWSROOM_BASE_URL}/api/articles?${params.toString()}`);
-    if (!res.ok) throw new Error(`Newsroom API responded with HTTP ${res.status}`);
-    const json = await res.json();
+    const json = await fetchJsonWithRetry(`${NEWSROOM_BASE_URL}/api/articles?${params.toString()}`);
     return {
       articles: (json.data || []).map(normalizeArticle),
       pagination: json.meta?.pagination || { page: 1, pageCount: 1, total: 0 },
@@ -123,9 +142,7 @@ export async function getItArticleBySlug(slug) {
   });
 
   try {
-    const res = await fetchWithTimeout(`${NEWSROOM_BASE_URL}/api/articles?${params.toString()}`);
-    if (!res.ok) throw new Error(`Newsroom API responded with HTTP ${res.status}`);
-    const json = await res.json();
+    const json = await fetchJsonWithRetry(`${NEWSROOM_BASE_URL}/api/articles?${params.toString()}`);
     const raw = json.data?.[0];
     return raw ? normalizeArticle(raw) : null;
   } catch (err) {
