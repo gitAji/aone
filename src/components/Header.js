@@ -57,16 +57,16 @@ const Header = () => {
             visible in the header itself on every page, not one tap deeper
             inside the hamburger menu (Request Quote/Free SEO Audit still
             also live there as a backup, see HamburgerMenu.js). Icon-only
-            call button on narrow screens to avoid crowding; full button
-            with the number from md: up. */}
+            at every breakpoint -- the number itself is one tap away via
+            tel:, so showing it in the header would just be clutter. */}
         <div className="flex items-center gap-2 sm:gap-3 pointer-events-auto">
           <a
             href="tel:40071654"
             aria-label={t('callUs') || 'Call Us'}
-            className="flex items-center gap-2 h-10 px-3 md:px-4 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm transition-colors shadow-md shrink-0"
+            title={t('callUs') || 'Call Us'}
+            className="flex items-center justify-center w-10 h-10 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white transition-colors shadow-md shrink-0"
           >
-            <FaPhoneAlt className="text-xs" />
-            <span className="hidden md:inline">400 71 654</span>
+            <FaPhoneAlt className="text-sm" />
           </a>
           <Link
             href="/request-quote"
