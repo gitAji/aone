@@ -289,6 +289,27 @@ const nextConfig = {
         destination: "/blog",
         permanent: true,
       },
+      // Specific posts from the old (pre-Strapi) blog, repeatedly flagged
+      // by Ahrefs as 404s. /blog/[slug] already 301s any unmatched slug to
+      // /blog, but that only runs after a database lookup confirms no
+      // article matches -- these exact legacy slugs are redirected here
+      // instead, at the routing layer, so they resolve immediately and
+      // unambiguously without depending on that fallback.
+      {
+        source: "/blog/240",
+        destination: "/blog",
+        permanent: true,
+      },
+      {
+        source: "/blog/how-to-identify-error-types-in-javascript",
+        destination: "/blog",
+        permanent: true,
+      },
+      {
+        source: "/blog/are-you-writing-effective-javascript-code",
+        destination: "/blog",
+        permanent: true,
+      },
     ];
   },
 };
