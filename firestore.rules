@@ -61,7 +61,21 @@ service cloud.firestore {
     match /orders/{doc} {
       allow read, write: if false;
     }
-    
+    // Newsletter subscribers need a de-dup lookup by email (has this
+    // address already subscribed?) before writing, which the client SDK
+    // can't do under a create-only/no-read rule -- so every write and read
+    // here goes through /api/newsletter/* using the Admin SDK instead,
+    // same as orders above.
+    match /newsletter_subscribers/{doc} {
+      allow read, write: if false;
+    }
+    // Tracks which blog post slugs have already triggered a "new post"
+    // email to subscribers, so a re-run of the notify job never double-sends.
+    // Admin-SDK-only, same reasoning as newsletter_subscribers above.
+    match /newsletter_notified_posts/{doc} {
+      allow read, write: if false;
+    }
+
     // Default deny
     match /{document=**} {
       allow read, write: if false;

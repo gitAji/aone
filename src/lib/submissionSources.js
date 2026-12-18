@@ -71,6 +71,15 @@ const SOURCES = [
     // orders writes createdAt as an ISO string, not a Firestore Timestamp.
     createdAtField: 'createdAt',
   },
+  {
+    collection: 'newsletter_subscribers',
+    type: 'newsletter_subscriber',
+    label: 'Newsletter Subscriber',
+    map: (d) => ({ name: d.email, email: d.email, summary: `${d.status || 'active'} -- ${d.source || 'blog'}` }),
+    // newsletter_subscribers writes created_at as an ISO string, not a
+    // Firestore Timestamp (see src/app/api/newsletter/subscribe/route.js).
+    createdAtField: 'created_at',
+  },
 ];
 
 export function getAllSources() {

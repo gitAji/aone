@@ -4,6 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import HeroSection from "@/components/HeroSection";
 import CTASection from "@/components/CTA";
+import NewsletterSignup from "@/components/NewsletterSignup";
 import { useLanguage } from "@/context/LanguageContext";
 
 const STRINGS = {
@@ -89,6 +90,8 @@ const BlogClient = ({ articles }) => {
           )}
         </div>
       </section>
+
+      <NewsletterSignup source="blog" />
 
       {/* The blog exists for SEO/GEO reach, not as the destination -- a
           reader who came for the IT news should still see a clear path to
