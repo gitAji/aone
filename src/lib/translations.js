@@ -74,11 +74,9 @@ export const translations = {
             trustStats: "15+ years of experience · 200+ happy clients · 250+ projects delivered",
             riskReversal: "No obligation — we respond within 24 hours.",
             phrases: [
-                "Web Design & |AI Solutions in Bergen.",
-                "Leading |Web Designers in Bergen.",
-                "Your Digital |Design Partner.",
-                "Smart |Digital Solutions for Growth.",
-                "Scale with |Automation.",
+                "We |Simplify.",
+                "We |Streamline.",
+                "We Create |Advantages with Technology.",
             ]
         },
         services: {
@@ -619,11 +617,9 @@ export const translations = {
             trustStats: "15+ års erfaring · 200+ fornøyde kunder · 250+ leverte prosjekter",
             riskReversal: "Ingen forpliktelser — vi svarer innen 24 timer.",
             phrases: [
-                "Webdesign i |Bergen som konverterer.",
-                "Ledende |webdesignere i Bergen.",
-                "Din digitale |designpartner.",
-                "Smarte |AI-løsninger for vekst.",
-                "Skaler med |Automasjon.",
+                "Vi |Forenkler.",
+                "Vi |Effektiviserer.",
+                "Vi Skaper |Fortrinn med Teknologi.",
             ]
         },
         services: {

@@ -1,17 +1,17 @@
 "use client";
 import React from "react";
-import {
-  FaCode,
-  FaChartLine,
-  FaRobot,
-  FaCameraRetro,
-  FaVideo,
-  FaShoppingBag,
-  FaArrowUp,
-} from "react-icons/fa";
+import { FaArrowUp } from "react-icons/fa";
 import { motion } from "framer-motion";
 
 import { useLanguage } from "@/context/LanguageContext";
+import {
+  WebCodeIcon,
+  AutomationLayersIcon,
+  GrowthChartIcon,
+  ShoppingBagIcon,
+  CameraLensIcon,
+  VideoCameraIcon,
+} from "@/components/icons/ServiceIcons";
 
 const ServiceCard = ({ href, icon: Icon, title, description, color, number }) => {
   // Staggers each card's scroll-reveal by its own position (number is
@@ -83,7 +83,7 @@ const ServicesSection = () => {
   <ServiceCard
     number="01"
     href="/services/web-solution"
-    icon={FaCode}
+    icon={WebCodeIcon}
     title={t('services.webSolution.title')}
     description={t('services.webSolution.description')}
     color="text-rose-500"
@@ -93,7 +93,7 @@ const ServicesSection = () => {
   <ServiceCard
     number="02"
     href="/services/ai-solution"
-    icon={FaRobot}
+    icon={AutomationLayersIcon}
     title={t('services.aiSolution.title')}
     description={t('services.aiSolution.description')}
     color="text-rose-500"
@@ -103,7 +103,7 @@ const ServicesSection = () => {
   <ServiceCard
     number="03"
     href="/services/marketing"
-    icon={FaChartLine}
+    icon={GrowthChartIcon}
     title={t('services.marketing.title') || "Marketing"}
     description={t('services.marketing.description') || "Data-driven marketing, SEO, and GEO that fuel sustainable growth."}
     color="text-rose-500"
@@ -113,7 +113,7 @@ const ServicesSection = () => {
   <ServiceCard
     number="04"
     href="/services/online-store"
-    icon={FaShoppingBag}
+    icon={ShoppingBagIcon}
     title={t('services.onlineStore.title') || "Online Store"}
     description={t('services.onlineStore.description') || "Shopify and WooCommerce solutions for online businesses and dropshipping."}
     color="text-rose-500"
@@ -123,7 +123,7 @@ const ServicesSection = () => {
   <ServiceCard
     number="05"
     href="/services/photography"
-    icon={FaCameraRetro}
+    icon={CameraLensIcon}
     title={t('services.photo.title') || "Photography"}
     description={t('services.photo.description') || "Professional photography that tells your unique story."}
     color="text-rose-500"
@@ -133,7 +133,7 @@ const ServicesSection = () => {
   <ServiceCard
     number="06"
     href="/services/videography"
-    icon={FaVideo}
+    icon={VideoCameraIcon}
     title={t('services.video.title') || "Videography"}
     description={t('services.video.description') || "Compelling video content designed for high engagement."}
     color="text-rose-500"

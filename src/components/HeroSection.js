@@ -8,30 +8,20 @@ import { FaArrowRight, FaChevronDown, FaShieldAlt } from "react-icons/fa";
 import AnimatedGrid from "./AnimatedGrid";
 import ProjectsShowcase from "./ProjectsShowcase";
 
-// Helper to highlight the marked character (preceded by |)
+// Renders the marked word (preceded by |) in a single, solid, muted accent
+// color -- no gradient, no spring/bounce -- a quiet underline of emphasis
+// rather than a flashy highlight, in keeping with a calmer, Scandinavian-
+// style hero (plain type, one restrained accent, no motion on the text).
 const HighlightedText = ({ text }) => {
   if (!text) return null;
 
   const parts = text.split('|');
   if (parts.length > 1) {
-    const before = parts[0];
-    const after = parts[1];
-    const highlightedChar = after.charAt(0);
-    const rest = after.substring(1);
-
+    const [before, after] = parts;
     return (
       <>
         {before}
-        <motion.span
-          key={highlightedChar + before.length}
-          initial={{ opacity: 0, scale: 0.4, rotate: -10 }}
-          animate={{ opacity: 1, scale: 1, rotate: 0 }}
-          transition={{ type: "spring", stiffness: 420, damping: 14, mass: 0.6 }}
-          className="inline-block text-transparent bg-clip-text bg-gradient-to-r from-rose-500 to-orange-400"
-        >
-          {highlightedChar}
-        </motion.span>
-        {rest}
+        <span className="text-rose-500 dark:text-rose-400">{after}</span>
       </>
     );
   }
@@ -39,47 +29,14 @@ const HighlightedText = ({ text }) => {
   return <>{text}</>;
 };
 
-const TypewriterTitle = ({ text, delay = 50 }) => {
-  const [displayText, setDisplayText] = useState("");
-  const [isDone, setIsDone] = useState(false);
-
-  useEffect(() => {
-    setDisplayText("");
-    setIsDone(false);
-    let i = 0;
-    const interval = setInterval(() => {
-      if (i < text.length) {
-        // Skip the pipe character conceptually but keep it for highlight logic later
-        // Actually, we should strip the pipe for the typing but keep track of where it was
-        // Optimization: Type the underlying string, then apply highlight.
-        setDisplayText(text.slice(0, i + 1));
-        i++;
-      } else {
-        clearInterval(interval);
-        setIsDone(true);
-      }
-    }, delay);
-    return () => clearInterval(interval);
-  }, [text, delay]);
-
-  return (
-    <h1 className="text-3xl md:text-4xl lg:text-5xl font-black tracking-tighter leading-[1.1] min-h-[1.2em] bg-clip-text text-transparent bg-gradient-to-r from-rose-500 via-rose-400 to-amber-500 drop-shadow-sm font-satoshi">
-      {/* The real heading text, present in the server-rendered HTML
-          immediately -- search engines and screen readers get this
-          right away instead of an empty H1 that only fills in once the
-          typewriter effect finishes typing it out client-side. */}
-      <span className="sr-only">{text.replace('|', '')}</span>
-      <span aria-hidden="true">
-        <HighlightedText text={displayText} />
-        <motion.span
-          animate={{ opacity: [0, 1, 0] }}
-          transition={{ duration: 0.8, repeat: Infinity }}
-          className="inline-block w-[3px] h-8 md:h-11 bg-rose-500 ml-1 align-middle rounded-full"
-        />
-      </span>
-    </h1>
-  );
-};
+// A single, calm crossfade between phrases -- no letter-by-letter typing
+// effect and no blinking cursor, so the heading reads as plain, settled
+// text rather than something still "animating in".
+const Title = ({ text }) => (
+  <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight leading-[1.15] text-slate-900 dark:text-white font-satoshi">
+    <HighlightedText text={text} />
+  </h1>
+);
 
 const HeroSection = ({ isHomePage = false, title, subtitle }) => {
   const { t, language } = useLanguage();
@@ -101,13 +58,13 @@ const HeroSection = ({ isHomePage = false, title, subtitle }) => {
   return (
     <section className={`relative flex items-center justify-center overflow-hidden ${isHomePage ? 'min-h-[100vh] pt-40 md:pt-40 pb-40' : 'min-h-[60vh] pt-32'} bg-slate-50 dark:bg-[#020617]`}>
       
-      {/* Refined Background Elements - Very subtle and professional */}
+      {/* Calm, mostly-neutral backdrop -- the AnimatedGrid's quiet dotted
+          network plus a single soft, barely-there warm-gray wash (no
+          saturated multi-color gradient blobs), closer to a plain
+          Scandinavian canvas than a "color bomb". */}
       <AnimatedGrid />
-      {/* Dynamic Color Bomb Background (vibrant in light mode, subtle in dark) */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden select-none">
-        <div className="absolute -top-[15%] -left-[10%] w-[55vw] h-[55vw] max-w-[600px] rounded-full bg-gradient-to-tr from-rose-400/25 to-amber-300/20 blur-[100px] dark:from-rose-500/10 dark:to-transparent animate-orb-float-1" />
-        <div className="absolute -bottom-[15%] -right-[10%] w-[50vw] h-[50vw] max-w-[550px] rounded-full bg-gradient-to-br from-indigo-400/20 to-purple-300/15 blur-[110px] dark:from-slate-500/5 dark:to-transparent animate-orb-float-2" />
-        <div className="absolute top-[20%] right-[15%] w-[45vw] h-[45vw] max-w-[450px] rounded-full bg-gradient-to-tr from-cyan-400/15 to-emerald-300/10 blur-[90px] dark:from-indigo-500/5 dark:to-transparent animate-orb-float-3" />
+        <div className="absolute -top-[10%] left-1/2 -translate-x-1/2 w-[60vw] h-[60vw] max-w-[700px] rounded-full bg-slate-300/20 dark:bg-slate-700/10 blur-[120px]" />
       </div>
 
       <div className="container mx-auto px-6 relative z-10 w-full max-w-5xl flex justify-center items-center text-center">
@@ -120,7 +77,8 @@ const HeroSection = ({ isHomePage = false, title, subtitle }) => {
           {isHomePage ? (
             <>
 
-              {/* Typewriter Title */}
+              {/* Plain crossfade between phrases -- no typing effect, no
+                  blinking cursor. */}
               <div className="h-20 md:h-28 flex items-center justify-center mb-6">
                 <AnimatePresence mode="wait">
                   <motion.div
@@ -128,9 +86,9 @@ const HeroSection = ({ isHomePage = false, title, subtitle }) => {
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
                     exit={{ opacity: 0 }}
-                    transition={{ duration: 0.3 }}
+                    transition={{ duration: 0.4 }}
                   >
-                    <TypewriterTitle text={phrases[index] || ""} />
+                    <Title text={phrases[index] || ""} />
                   </motion.div>
                 </AnimatePresence>
               </div>
@@ -142,17 +100,19 @@ const HeroSection = ({ isHomePage = false, title, subtitle }) => {
                 {t('hero.subtitle')}
               </p>
 
-              {/* Apple-style pairing: one solid, quiet primary button plus
-                  a plain text link with a chevron -- no gradients, no
-                  shine/shimmer, no hover-expanding segments. Bigger than
-                  the original (px-10/py-5/text-lg vs the old px-8/py-4/
-                  text-base) per request, but otherwise deliberately plain. */}
+              {/* Primary CTA: solid, no gradient/shimmer, but given one
+                  deliberately squared corner (instead of a plain full
+                  pill) so it has its own silhouette -- a small, quiet
+                  "designed" detail rather than a generic rounded button --
+                  plus the arrow nudging out on hover as its only motion.
+                  Paired with the same plain text link as before. */}
               <div className="flex flex-col sm:flex-row items-center justify-center gap-5 sm:gap-8 w-full sm:w-auto">
                 <Link
                   href="/request-quote"
-                  className="w-full sm:w-auto px-10 py-5 bg-slate-900 dark:bg-white text-white dark:text-slate-900 rounded-full font-semibold text-lg tracking-tight hover:opacity-90 active:opacity-80 transition-opacity duration-200 flex items-center justify-center"
+                  className="group/cta w-full sm:w-auto px-10 py-5 bg-slate-900 dark:bg-white text-white dark:text-slate-900 rounded-2xl rounded-bl-md font-semibold text-lg tracking-tight hover:opacity-90 active:opacity-80 transition-opacity duration-200 flex items-center justify-center gap-2.5"
                 >
                   {t('requestQuote') || "Get Free Quote"}
+                  <FaArrowRight className="text-base transition-transform duration-300 group-hover/cta:translate-x-1" />
                 </Link>
                 <Link
                   href="/pricing"
@@ -176,7 +136,7 @@ const HeroSection = ({ isHomePage = false, title, subtitle }) => {
               </p>
 
               <div className="mt-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-[11px] text-slate-600 dark:text-slate-400">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#f38020" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
                 </svg>
                 <span>Protected by <strong className="font-bold text-slate-700 dark:text-slate-300">Cloudflare</strong></span>
@@ -191,12 +151,13 @@ const HeroSection = ({ isHomePage = false, title, subtitle }) => {
             </>
           ) : (
             <>
-              {/* Inner Page Layout */}
+              {/* Inner Page Layout -- plain solid heading, matching the
+                  homepage hero's calmer treatment (no gradient fill). */}
               <motion.h1
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6 }}
-                className="text-3xl md:text-4xl lg:text-5xl font-black tracking-tighter leading-tight bg-clip-text text-transparent bg-gradient-to-r from-rose-500 via-rose-400 to-amber-500 uppercase drop-shadow-sm font-satoshi mb-6 break-words"
+                className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight leading-tight text-slate-900 dark:text-white font-satoshi mb-6 break-words"
               >
                 {title}
               </motion.h1>
