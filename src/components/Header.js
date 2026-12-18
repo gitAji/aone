@@ -1,7 +1,6 @@
 'use client';
 import React, { useState, useEffect, useCallback } from 'react';
 import Link from 'next/link';
-import { FaPhoneAlt } from 'react-icons/fa';
 import Logo from './Logo';
 import HamburgerMenu from './HamburgerMenu';
 import { useLanguage } from '@/context/LanguageContext';
@@ -52,22 +51,11 @@ const Header = () => {
           <Logo responsive />
         </div>
 
-        {/* The site's whole purpose is conversion (a call, an inquiry, a
-            quote request) -- the call button and primary CTA need to be
-            visible in the header itself on every page, not one tap deeper
-            inside the hamburger menu (Request Quote/Free SEO Audit still
-            also live there as a backup, see HamburgerMenu.js). Icon-only
-            at every breakpoint -- the number itself is one tap away via
-            tel:, so showing it in the header would just be clutter. */}
+        {/* Request Quote stays visible in the header itself on every page
+            (Request Quote/Free SEO Audit also live in the hamburger menu
+            as a backup, see HamburgerMenu.js); the call button that used
+            to sit here was removed per request. */}
         <div className="flex items-center gap-2 sm:gap-3 pointer-events-auto">
-          <a
-            href="tel:40071654"
-            aria-label={t('callUs') || 'Call Us'}
-            title={t('callUs') || 'Call Us'}
-            className="flex items-center justify-center w-10 h-10 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white transition-colors shadow-md shrink-0"
-          >
-            <FaPhoneAlt className="text-sm" />
-          </a>
           <Link
             href="/request-quote"
             className="hidden lg:flex items-center h-10 px-4 rounded-full bg-slate-900 dark:bg-white text-white dark:text-slate-900 font-semibold text-sm hover:opacity-90 transition-opacity shrink-0"
