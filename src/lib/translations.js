@@ -21,7 +21,6 @@ export const translations = {
         },
         requestQuote: "Request Quote",
         freeSeoAuditCta: "Free SEO Audit",
-        callUs: "Call Us",
         aiSearch: {
             eyebrow: "GEO / AI Search",
             title: "Get Found When People Ask AI",
@@ -71,7 +70,6 @@ export const translations = {
             inspire: "2026.",
             subtitle: "From AI chatbots to lightning-fast websites, we create digital experiences that drive real business results for Norwegian and international clients.",
             cta: "Get a Quote",
-            trustStats: "15+ years of experience · 200+ happy clients · 250+ projects delivered",
             riskReversal: "No obligation — we respond within 24 hours.",
             phrases: [
                 "We |Simplify.",
@@ -564,7 +562,6 @@ export const translations = {
         },
         requestQuote: "Få et tilbud",
         freeSeoAuditCta: "Gratis SEO-sjekk",
-        callUs: "Ring oss",
         aiSearch: {
             eyebrow: "GEO / AI-søk",
             title: "Bli funnet når folk spør AI",
@@ -614,7 +611,6 @@ export const translations = {
             inspire: "2026.",
             subtitle: "Fra AI-chatbots til lynraske nettsteder, vi skaper digitale opplevelser som gir ekte forretningsresultater for bedrifter i Bergen og resten av Norge.",
             cta: "Få et tilbud",
-            trustStats: "15+ års erfaring · 200+ fornøyde kunder · 250+ leverte prosjekter",
             riskReversal: "Ingen forpliktelser — vi svarer innen 24 timer.",
             phrases: [
                 "Vi |Forenkler.",

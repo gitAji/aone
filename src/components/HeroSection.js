@@ -6,12 +6,10 @@ import { usePathname } from 'next/navigation';
 import { useLanguage } from "@/context/LanguageContext";
 import { FaArrowRight, FaChevronDown, FaShieldAlt } from "react-icons/fa";
 import AnimatedGrid from "./AnimatedGrid";
-import ProjectsShowcase from "./ProjectsShowcase";
 
-// Renders the marked word (preceded by |) in a single, solid, muted accent
-// color -- no gradient, no spring/bounce -- a quiet underline of emphasis
-// rather than a flashy highlight, in keeping with a calmer, Scandinavian-
-// style hero (plain type, one restrained accent, no motion on the text).
+// Renders the marked word (preceded by |) in a light pastel accent color --
+// "We" (the part before the marker) stays the heading's plain dark color,
+// unchanged; only the rest gets the soft accent tint.
 const HighlightedText = ({ text }) => {
   if (!text) return null;
 
@@ -21,7 +19,7 @@ const HighlightedText = ({ text }) => {
     return (
       <>
         {before}
-        <span className="text-rose-500 dark:text-rose-400">{after}</span>
+        <span className="text-rose-300 dark:text-rose-300">{after}</span>
       </>
     );
   }
@@ -131,22 +129,11 @@ const HeroSection = ({ isHomePage = false, title, subtitle }) => {
                 <FaShieldAlt className="text-rose-500 text-xs shrink-0" />
                 {t('hero.riskReversal')}
               </p>
-              <p className="mt-2 text-xs font-bold uppercase tracking-widest text-slate-400 dark:text-slate-600">
-                {t('hero.trustStats')}
-              </p>
-
               <div className="mt-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-[11px] text-slate-600 dark:text-slate-400">
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
                 </svg>
                 <span>Protected by <strong className="font-bold text-slate-700 dark:text-slate-300">Cloudflare</strong></span>
-              </div>
-
-              {/* Rotating project pills -- hidden on mobile, where they
-                  pushed the hero past a comfortable scroll length on top
-                  of the subtitle, CTAs and trust line already there. */}
-              <div className="hidden sm:block">
-                <ProjectsShowcase />
               </div>
             </>
           ) : (
