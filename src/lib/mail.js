@@ -114,3 +114,68 @@ export async function sendClientEmail({ to, subject, html, skipWrapper = false }
         return { success: false, error };
     }
 }
+
+const NEWSLETTER_STRINGS = {
+    en: {
+        welcomeSubject: 'You\'re subscribed to the Aone blog',
+        welcomeBody: (unsubscribeUrl) => `
+          <p>Thanks for subscribing!</p>
+          <p>You'll get an email whenever we publish new IT news and insights on the Aone blog.</p>
+          <p style="font-size: 12px; color: #94a3b8; margin-top: 24px;">
+            Didn't ask for this? <a href="${unsubscribeUrl}" style="color: #64748b;">Unsubscribe</a>.
+          </p>
+        `,
+        newPostSubject: (title) => `New on the Aone blog: ${title}`,
+        newPostBody: (article, readMoreUrl, unsubscribeUrl) => `
+          <p>We just published a new article:</p>
+          <h2 style="margin: 16px 0 8px; font-size: 20px;">${article.title}</h2>
+          <p style="color: #475569;">${article.excerpt || ''}</p>
+          <p style="margin-top: 20px;">
+            <a href="${readMoreUrl}" style="display: inline-block; padding: 10px 20px; background: #0f172a; color: #ffffff; border-radius: 999px; text-decoration: none; font-weight: bold;">Read it →</a>
+          </p>
+          <p style="font-size: 12px; color: #94a3b8; margin-top: 24px;">
+            <a href="${unsubscribeUrl}" style="color: #64748b;">Unsubscribe</a> from these emails.
+          </p>
+        `,
+    },
+    no: {
+        welcomeSubject: 'Du abonnerer på Aone-bloggen',
+        welcomeBody: (unsubscribeUrl) => `
+          <p>Takk for at du abonnerte!</p>
+          <p>Du får en e-post hver gang vi publiserer nye IT-nyheter og innsikt på Aone-bloggen.</p>
+          <p style="font-size: 12px; color: #94a3b8; margin-top: 24px;">
+            Ba du ikke om dette? <a href="${unsubscribeUrl}" style="color: #64748b;">Meld deg av</a>.
+          </p>
+        `,
+        newPostSubject: (title) => `Nytt på Aone-bloggen: ${title}`,
+        newPostBody: (article, readMoreUrl, unsubscribeUrl) => `
+          <p>Vi har akkurat publisert en ny artikkel:</p>
+          <h2 style="margin: 16px 0 8px; font-size: 20px;">${article.title}</h2>
+          <p style="color: #475569;">${article.excerpt || ''}</p>
+          <p style="margin-top: 20px;">
+            <a href="${readMoreUrl}" style="display: inline-block; padding: 10px 20px; background: #0f172a; color: #ffffff; border-radius: 999px; text-decoration: none; font-weight: bold;">Les den →</a>
+          </p>
+          <p style="font-size: 12px; color: #94a3b8; margin-top: 24px;">
+            <a href="${unsubscribeUrl}" style="color: #64748b;">Meld deg av</a> disse e-postene.
+          </p>
+        `,
+    },
+};
+
+export async function sendNewsletterWelcomeEmail({ to, language, unsubscribeUrl }) {
+    const s = NEWSLETTER_STRINGS[language] || NEWSLETTER_STRINGS.en;
+    return sendClientEmail({
+        to,
+        subject: s.welcomeSubject,
+        html: s.welcomeBody(unsubscribeUrl),
+    });
+}
+
+export async function sendNewPostNotificationEmail({ to, language, article, readMoreUrl, unsubscribeUrl }) {
+    const s = NEWSLETTER_STRINGS[language] || NEWSLETTER_STRINGS.en;
+    return sendClientEmail({
+        to,
+        subject: s.newPostSubject(article.title),
+        html: s.newPostBody(article, readMoreUrl, unsubscribeUrl),
+    });
+}
