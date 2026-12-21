@@ -187,7 +187,7 @@ export default function PricingPage() {
                 {/* Add-ons Section */}
                 <div className="max-w-5xl mx-auto">
                     <div className="text-center mb-16">
-                        <h2 className="text-3xl md:text-5xl font-black mb-4 tracking-tighter uppercase inline-block bg-clip-text text-transparent bg-gradient-to-r from-rose-500 to-amber-500">
+                        <h2 className="text-3xl md:text-5xl font-black mb-4 tracking-tighter uppercase inline-block bg-clip-text text-transparent bg-gradient-to-r from-rose-400 to-amber-300">
                             Power Up Your Solution
                         </h2>
                         <p className="text-slate-500 dark:text-slate-400 font-medium">

@@ -35,7 +35,7 @@ const ServiceCard = ({ href, icon: Icon, title, description, color, number }) =>
       {/* 3. Card Body - Inner mask with 3px gap to show the gold line */}
       <div className="relative z-20 bg-white dark:bg-slate-900 m-[3px] rounded-[21px] p-8 h-[calc(100%-6px)] overflow-hidden flex flex-col">
         {/* Subtle glow background */}
-        <div className="absolute inset-0 bg-gradient-to-br from-amber-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+        <div className="absolute inset-0 bg-gradient-to-br from-amber-300/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
 
         {/* Corner "open" arrow -- slides in from off-screen on hover, a
             common banner-style affordance that this card links somewhere. */}

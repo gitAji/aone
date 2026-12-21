@@ -48,7 +48,7 @@ const pitchProjects = [
     name: "Burgers",
     url: "https://burgers.aone.no/",
     tagline: "Restaurant / fast food site template",
-    gradient: "from-amber-500 to-orange-700",
+    gradient: "from-amber-300 to-orange-300",
     imageUrl: null,
   },
 ];

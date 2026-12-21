@@ -23,7 +23,7 @@ const CTASection = () => {
       {/* Animated orbs */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
         <div className="absolute -top-40 -left-40 w-[600px] h-[600px] rounded-full bg-rose-600/15 blur-[120px] animate-pulse" />
-        <div className="absolute -bottom-40 -right-40 w-[500px] h-[500px] rounded-full bg-amber-500/10 blur-[100px] animate-pulse [animation-delay:2s]" />
+        <div className="absolute -bottom-40 -right-40 w-[500px] h-[500px] rounded-full bg-amber-300/10 blur-[100px] animate-pulse [animation-delay:2s]" />
       </div>
 
       {/* Grid overlay */}
@@ -62,7 +62,7 @@ const CTASection = () => {
           className="font-clash text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight text-white leading-[1.05] mb-6 max-w-4xl mx-auto"
         >
           {t('cta.title') || "Ready to"}{" "}
-          <span className="bg-gradient-to-r from-rose-400 via-amber-400 to-rose-400 bg-clip-text text-transparent bg-[length:200%_auto] animate-[shimmer_3s_linear_infinite]">
+          <span className="bg-gradient-to-r from-rose-300 via-amber-200 to-rose-300 bg-clip-text text-transparent bg-[length:200%_auto] animate-[shimmer_3s_linear_infinite]">
             {t('cta.titleHighlight') || "Scale?"}
           </span>
         </motion.h2>
@@ -119,7 +119,7 @@ const CTASection = () => {
           {trust.map(({ icon: Icon, stat, label }) => (
             <div key={label} className="flex flex-col items-center gap-1">
               <div className="flex items-center gap-1.5 text-white mb-1">
-                <Icon className="text-amber-400 text-xs" />
+                <Icon className="text-amber-300 text-xs" />
                 <span className="text-2xl font-bold font-clash">{stat}</span>
               </div>
               <span className="text-slate-600 text-[10px] font-semibold tracking-[0.2em] uppercase">{label}</span>

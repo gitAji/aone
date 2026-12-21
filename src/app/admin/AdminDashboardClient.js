@@ -47,7 +47,7 @@ const AdminDashboardClient = ({ username }) => {
           {sections.map((s, i) => {
             const card = (
               <div className={`bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 rounded-3xl p-6 sm:p-8 h-full ${s.href ? 'hover:border-rose-500/50 hover:-translate-y-1 hover:shadow-xl hover:shadow-rose-500/5 transition-all duration-300' : ''}`}>
-                <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-rose-500/10 to-amber-500/10 text-rose-500 flex items-center justify-center text-xl mb-4">
+                <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-rose-400/10 to-amber-300/10 text-rose-500 flex items-center justify-center text-xl mb-4">
                   {s.icon}
                 </div>
                 <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-2">{s.title}</h3>
@@ -55,7 +55,7 @@ const AdminDashboardClient = ({ username }) => {
                 {s.href ? (
                   <span className="inline-block px-3 py-1 rounded-full bg-rose-500/10 text-rose-500 text-[10px] font-black uppercase tracking-widest">View All →</span>
                 ) : (
-                  <span className="inline-block px-3 py-1 rounded-full bg-amber-500/10 text-amber-600 dark:text-amber-400 text-[10px] font-black uppercase tracking-widest">Coming soon</span>
+                  <span className="inline-block px-3 py-1 rounded-full bg-amber-300/10 text-amber-600 dark:text-amber-300 text-[10px] font-black uppercase tracking-widest">Coming soon</span>
                 )}
               </div>
             );
