@@ -1,14 +1,25 @@
 // Client for the Strapi "newsroom" backend (a general Tamil-language
-// community news CMS) -- we only pull the "IT" category from it for the
-// site's /blog section. See getItArticles/getItArticleBySlug.
+// community news CMS) -- we only pull the IT-related categories from it
+// for the site's /blog section. See getItArticles/getItArticleBySlug.
 import * as cheerio from 'cheerio';
 import { marked } from 'marked';
 
 const NEWSROOM_BASE_URL = 'https://newsroom-94y7.onrender.com';
-// The "IT" category's numeric id in Strapi (Settings > Content Manager >
-// Category). Filtering by id rather than slug because the category's slug
-// is currently just "category" (a placeholder left over from creating it).
-const IT_CATEGORY_ID = 18;
+// The "IT"-type categories' numeric ids in Strapi (Settings > Content
+// Manager > Category). Filtering by id rather than slug because the
+// original category's slug is just "category" (a placeholder left over
+// from creating it). There are now two: 18 ("IT", the original) and 19
+// ("IT news", added later) -- some articles are tagged with only one of
+// the two, so both must be included or newer articles silently stop
+// showing up on the site (found via a live-data check: "the-future-
+// with-ai-2014" was tagged only with 19 and was being missed entirely).
+const IT_CATEGORY_IDS = [18, 19];
+
+function categoryFilterParams(params) {
+  IT_CATEGORY_IDS.forEach((id, i) => {
+    params.set(`filters[categories][id][$in][${i}]`, String(id));
+  });
+}
 // The newsroom backend runs on Render's free tier, which sleeps after ~15
 // minutes idle and can take 30-50s to cold-start on the next request. A
 // short timeout here would mistake that wake-up delay for "no articles" and
@@ -115,12 +126,12 @@ function normalizeArticle(raw) {
 
 export async function getItArticles({ page = 1, pageSize = 12 } = {}) {
   const params = new URLSearchParams({
-    'filters[categories][id][$eq]': String(IT_CATEGORY_ID),
     'sort': 'publishedDate:desc',
     'pagination[page]': String(page),
     'pagination[pageSize]': String(pageSize),
     'populate': '*',
   });
+  categoryFilterParams(params);
 
   try {
     const json = await fetchJsonWithRetry(`${NEWSROOM_BASE_URL}/api/articles?${params.toString()}`);
@@ -136,10 +147,10 @@ export async function getItArticles({ page = 1, pageSize = 12 } = {}) {
 
 export async function getItArticleBySlug(slug) {
   const params = new URLSearchParams({
-    'filters[categories][id][$eq]': String(IT_CATEGORY_ID),
     'filters[slug][$eq]': slug,
     'populate': '*',
   });
+  categoryFilterParams(params);
 
   try {
     const json = await fetchJsonWithRetry(`${NEWSROOM_BASE_URL}/api/articles?${params.toString()}`);
