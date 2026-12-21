@@ -251,7 +251,7 @@ const PrivacyPolicyPage = () => {
             </Section>
 
             <Section id="contact" title="7. Contact Us">
-              <div className="bg-gradient-to-br from-rose-500/10 to-amber-500/10 p-8 rounded-3xl border border-rose-500/20">
+              <div className="bg-gradient-to-br from-rose-400/10 to-amber-300/10 p-8 rounded-3xl border border-rose-400/20">
                 <p className="mb-4 font-bold text-slate-900 dark:text-white">Questions about your privacy?</p>
                 <p className="text-slate-600 dark:text-slate-400 mb-6">Our dedicated team is here to help you understand your data rights.</p>
                 <div className="space-y-2 font-black text-rose-500 uppercase tracking-widest text-sm">

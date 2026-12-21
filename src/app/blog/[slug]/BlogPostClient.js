@@ -166,6 +166,45 @@ const BlogPostClient = ({ article, relatedArticles = [] }) => {
                 </a>
               </div>
             </div>
+
+            {/* Same related-posts list as the bottom-of-article grid, but
+                reachable without scrolling all the way down -- right under
+                the CTA card in the sticky sidebar. */}
+            {relatedArticles.length > 0 && (
+              <div className="mt-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 shadow-lg shadow-slate-900/10">
+                <h2 className="text-sm font-bold uppercase tracking-wide text-slate-500 dark:text-slate-400 mb-4">
+                  {s.related}
+                </h2>
+                <div className="flex flex-col gap-4">
+                  {relatedArticles.map((related) => (
+                    <Link
+                      key={related.slug}
+                      href={`/blog/${related.slug}`}
+                      className="group flex items-center gap-3"
+                    >
+                      <div className="relative w-14 h-14 shrink-0 rounded-lg overflow-hidden">
+                        {related.cover ? (
+                          <Image
+                            src={related.cover.url}
+                            alt={related.cover.alt || related.title}
+                            fill
+                            className="object-cover"
+                            sizes="56px"
+                          />
+                        ) : (
+                          <div className="w-full h-full bg-gradient-to-br from-blue-600 to-slate-900 flex items-center justify-center">
+                            <span className="text-white/90 font-bold text-xs">IT</span>
+                          </div>
+                        )}
+                      </div>
+                      <p className="text-sm font-semibold text-slate-800 dark:text-slate-200 group-hover:text-rose-500 transition-colors leading-snug line-clamp-2">
+                        {related.title}
+                      </p>
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            )}
           </aside>
         </div>
 

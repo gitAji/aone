@@ -141,7 +141,7 @@ const ReportView = ({ report, email, onReset }) => {
             {/* The fix-by-fix action plan is sales-assisted, not self-serve --
                 this is the only path to it, for both the fixes above and a
                 full report + strategy call. */}
-            <div className="mt-8 bg-gradient-to-br from-rose-500/10 to-amber-500/10 border border-rose-500/20 rounded-2xl p-6 text-center">
+            <div className="mt-8 bg-gradient-to-br from-rose-400/10 to-amber-300/10 border border-rose-400/20 rounded-2xl p-6 text-center">
                 <h4 className="font-black text-slate-900 dark:text-white uppercase tracking-tight mb-1.5">
                     Get your full report &amp; a strategy call
                 </h4>
@@ -304,7 +304,7 @@ const FreeSeoAuditClient = () => {
                     </div>
 
                     <div className="relative">
-                        <div className="absolute -inset-4 bg-gradient-to-r from-rose-500 to-amber-500 rounded-[2.5rem] blur-2xl opacity-20"></div>
+                        <div className="absolute -inset-4 bg-gradient-to-r from-rose-400 to-amber-300 rounded-[2.5rem] blur-2xl opacity-20"></div>
                         <div className="relative bg-white dark:bg-slate-900 p-8 md:p-12 rounded-[2rem] border border-slate-100 dark:border-slate-800 shadow-2xl">
                             <AnimatePresence mode="wait">
                                 {phase === 'form' && (

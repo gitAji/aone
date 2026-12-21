@@ -108,7 +108,7 @@ const ServicesPage = () => {
             className="max-w-4xl mx-auto"
           >
             <h2 className="text-4xl md:text-6xl font-black text-slate-900 dark:text-white mb-8 tracking-tighter uppercase">
-              Ready to <span className="text-transparent bg-clip-text bg-gradient-to-r from-rose-500 to-amber-500">Scale</span>?
+              Ready to <span className="text-transparent bg-clip-text bg-gradient-to-r from-rose-400 to-amber-300">Scale</span>?
             </h2>
             <p className="text-xl md:text-2xl text-slate-600 dark:text-slate-400 mb-12 font-medium leading-relaxed">
               Join elite businesses using our comprehensive services to dominate their market.

@@ -29,12 +29,30 @@ const HighlightedText = ({ text }) => {
 
 // A single, calm crossfade between phrases -- no letter-by-letter typing
 // effect and no blinking cursor, so the heading reads as plain, settled
-// text rather than something still "animating in".
+// text rather than something still "animating in". Sized up from the
+// original 3xl/4xl/5xl scale for more presence/high-end weight, still
+// plain (no gradient fill).
 const Title = ({ text }) => (
-  <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight leading-[1.15] text-slate-900 dark:text-white font-satoshi">
+  <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.1] text-slate-900 dark:text-white font-satoshi">
     <HighlightedText text={text} />
   </h1>
 );
+
+// Small tracked-out kicker label above the headline -- a quiet, premium
+// "editorial" detail common on high-end agency sites, reusing copy that
+// was already in the translations but unused anywhere.
+const Eyebrow = ({ tagline, inspire }) => {
+  if (!tagline) return null;
+  return (
+    <div className="flex items-center gap-2 mb-5 text-[11px] sm:text-xs font-bold uppercase tracking-[0.2em] text-slate-500 dark:text-slate-400">
+      <span className="w-1.5 h-1.5 rounded-full bg-rose-400" aria-hidden="true" />
+      <span>
+        {tagline}
+        {inspire ? ` ${inspire}` : ""}
+      </span>
+    </div>
+  );
+};
 
 const HeroSection = ({ isHomePage = false, title, subtitle }) => {
   const { t, language } = useLanguage();
@@ -74,10 +92,11 @@ const HeroSection = ({ isHomePage = false, title, subtitle }) => {
         >
           {isHomePage ? (
             <>
+              <Eyebrow tagline={t('hero.tagline')} inspire={t('hero.inspire')} />
 
               {/* Plain crossfade between phrases -- no typing effect, no
                   blinking cursor. */}
-              <div className="h-20 md:h-28 flex items-center justify-center mb-6">
+              <div className="h-24 md:h-32 flex items-center justify-center mb-6">
                 <AnimatePresence mode="wait">
                   <motion.div
                     key={`${language}-${index}`}
@@ -160,16 +179,14 @@ const HeroSection = ({ isHomePage = false, title, subtitle }) => {
                   transition={{ duration: 0.6, delay: 0.2 }}
                   className="mt-8"
                 >
-                  <Link 
-                    href="/pricing" 
-                    className="relative inline-flex items-center justify-center gap-3 px-10 py-4 bg-gradient-to-r from-rose-500 via-amber-500 to-rose-500 bg-[length:200%_auto] text-white rounded-full font-black tracking-wide uppercase shadow-lg shadow-rose-500/20 hover:scale-105 hover:bg-right transition-all duration-500 overflow-hidden group"
+                  {/* Same calm, solid CTA treatment as the homepage hero --
+                      no gradient/shimmer -- for visual consistency. */}
+                  <Link
+                    href="/pricing"
+                    className="group/cta inline-flex items-center justify-center gap-2.5 px-10 py-4 bg-slate-900 dark:bg-white text-white dark:text-slate-900 rounded-2xl rounded-bl-md font-semibold text-lg tracking-tight hover:opacity-90 active:opacity-80 transition-opacity duration-200"
                   >
-                    <span className="relative z-10 flex items-center gap-3">
-                      View Packages
-                      <FaArrowRight className="transform group-hover:translate-x-1 transition-transform" />
-                    </span>
-                    {/* Active Shine Effect */}
-                    <div className="absolute inset-0 -translate-x-full z-0 bg-gradient-to-r from-transparent via-white/30 to-transparent animate-shimmer" />
+                    View Packages
+                    <FaArrowRight className="text-base transition-transform duration-300 group-hover/cta:translate-x-1" />
                   </Link>
                 </motion.div>
               )}

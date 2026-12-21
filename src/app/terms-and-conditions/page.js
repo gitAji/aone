@@ -89,7 +89,7 @@ const TermsAndConditionsPage = () => {
                   "Accessing restricted areas without authorization"
                 ].map((item, i) => (
                   <li key={i} className="flex items-center gap-3 text-slate-600 dark:text-slate-400 p-3 bg-white dark:bg-slate-900/50 rounded-xl border border-slate-100 dark:border-slate-800">
-                    <div className="w-1.5 h-1.5 rounded-full bg-amber-500"></div>
+                    <div className="w-1.5 h-1.5 rounded-full bg-amber-300"></div>
                     {item}
                   </li>
                 ))}

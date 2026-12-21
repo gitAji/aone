@@ -164,7 +164,7 @@ const AISearchShowcase = () => {
             transition={{ duration: 0.5 }}
             className="relative"
           >
-            <div className="absolute -inset-4 bg-gradient-to-r from-rose-500 to-amber-500 rounded-[2.5rem] blur-2xl opacity-20" />
+            <div className="absolute -inset-4 bg-gradient-to-r from-rose-400 to-amber-300 rounded-[2.5rem] blur-2xl opacity-20" />
             <div className="relative bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden">
               {/* window chrome */}
               <div className="flex items-center gap-1.5 px-5 py-3 border-b border-slate-100 dark:border-slate-800">

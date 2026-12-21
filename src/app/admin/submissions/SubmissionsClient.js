@@ -8,12 +8,12 @@ const TYPE_COLORS = {
   contact: 'bg-blue-500/10 text-blue-500',
   consultation: 'bg-purple-500/10 text-purple-500',
   application: 'bg-emerald-500/10 text-emerald-500',
-  quote: 'bg-amber-500/10 text-amber-500',
+  quote: 'bg-amber-300/10 text-amber-500',
   referral: 'bg-cyan-500/10 text-cyan-500',
   support: 'bg-rose-500/10 text-rose-500',
   feedback: 'bg-indigo-500/10 text-indigo-500',
   design_requirements: 'bg-pink-500/10 text-pink-500',
-  seo_audit: 'bg-orange-500/10 text-orange-500',
+  seo_audit: 'bg-orange-300/10 text-orange-500',
   order: 'bg-slate-700/10 dark:bg-slate-300/10 text-slate-700 dark:text-slate-300',
 };
 

@@ -261,7 +261,7 @@ const AiAutomationClient = () => {
           <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="max-w-4xl mx-auto">
             <h2 className="text-4xl md:text-6xl font-black text-slate-900 dark:text-white mb-8 tracking-tighter uppercase">
               {language === "no" ? "Finn dine" : "Find Your"}{" "}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-rose-500 to-amber-500">
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-rose-400 to-amber-300">
                 {language === "no" ? "automatiseringsmuligheter" : "Automation Opportunities"}
               </span>
             </h2>
