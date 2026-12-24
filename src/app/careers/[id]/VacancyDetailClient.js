@@ -139,7 +139,7 @@ export default function VacancyDetail() {
 
         {/* Related Positions */}
         <div className="mt-24 pt-16 border-t border-slate-200 dark:border-slate-800">
-          <h3 className="text-3xl font-black mb-10 text-center uppercase tracking-tighter text-slate-900 dark:text-white">
+          <h3 className="text-3xl font-bold mb-10 text-center tracking-tight text-slate-900 dark:text-white">
             {t("careers.otherOpenPositions") || "Other Open Positions"}
           </h3>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">

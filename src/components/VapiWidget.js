@@ -114,7 +114,7 @@ export default function VapiWidget() {
     <>
       <motion.button
         onClick={() => (open ? endCall() : startCall())}
-        className={`fixed bottom-6 right-6 z-[99999] w-14 h-14 rounded-full text-white shadow-lg flex items-center justify-center transition-colors ${
+        className={`fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-[99999] w-12 h-12 sm:w-14 sm:h-14 rounded-full text-white shadow-lg flex items-center justify-center transition-colors ${
           open ? "bg-slate-700 hover:bg-slate-800 shadow-slate-500/30" : "bg-rose-600 hover:bg-rose-700 shadow-rose-500/30"
         }`}
         aria-label={open ? t.closeLabel : t.openLabel}

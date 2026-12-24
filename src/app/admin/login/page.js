@@ -60,10 +60,10 @@ function AdminLoginForm() {
       <div className="absolute -bottom-32 -right-32 w-[400px] h-[400px] rounded-full bg-gradient-to-br from-rose-400/15 to-amber-300/10 blur-[90px] dark:from-amber-500/5 dark:to-transparent pointer-events-none" />
 
       <div className="relative w-full max-w-sm bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 rounded-3xl shadow-2xl shadow-slate-900/5 dark:shadow-black/40 p-8 sm:p-10">
-        <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-rose-500 to-amber-500 text-white flex items-center justify-center mx-auto mb-6 shadow-lg shadow-rose-500/20 text-xl">
+        <div className="w-14 h-14 rounded-2xl bg-rose-600 text-white flex items-center justify-center mx-auto mb-6 shadow-lg shadow-rose-500/20 text-xl">
           <FaLock />
         </div>
-        <h1 className="text-2xl font-black text-slate-900 dark:text-white mb-1.5 text-center uppercase tracking-tight">Admin Login</h1>
+        <h1 className="text-2xl font-bold text-slate-900 dark:text-white mb-1.5 text-center tracking-tight">Admin Login</h1>
         <p className="text-sm text-slate-500 dark:text-slate-400 mb-8 text-center">Restricted access &mdash; Aone team only</p>
 
         {error && (

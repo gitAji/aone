@@ -56,19 +56,19 @@ const AboutClient = () => {
         </h2>
         <div className="metrics grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
           <div className="metric bg-white dark:bg-slate-900 p-8 rounded-lg shadow-md transform transition duration-300 hover:scale-105 hover:shadow-xl border border-slate-100 dark:border-slate-800">
-            <h3 className="text-5xl font-bold text-blue-600 mb-2">
+            <h3 className="text-5xl font-bold text-slate-900 dark:text-white mb-2">
               <CountUp end={15} duration={2.5} />+
             </h3>
             <p className="text-xl text-gray-700 dark:text-slate-300">{t('about.yearsExpertise')}</p>
           </div>
           <div className="metric bg-white dark:bg-slate-900 p-8 rounded-lg shadow-md transform transition duration-300 hover:scale-105 hover:shadow-xl border border-slate-100 dark:border-slate-800">
-            <h3 className="text-5xl font-bold text-green-600 mb-2">
+            <h3 className="text-5xl font-bold text-slate-900 dark:text-white mb-2">
               <CountUp end={200} duration={2.5} />+
             </h3>
             <p className="text-xl text-gray-700 dark:text-slate-300">{t('about.happyClients')}</p>
           </div>
           <div className="metric bg-white dark:bg-slate-900 p-8 rounded-lg shadow-md transform transition duration-300 hover:scale-105 hover:shadow-xl border border-slate-100 dark:border-slate-800">
-            <h3 className="text-5xl font-bold text-purple-600 mb-2">
+            <h3 className="text-5xl font-bold text-slate-900 dark:text-white mb-2">
               <CountUp end={250} duration={2.5} />+
             </h3>
             <p className="text-xl text-gray-700 dark:text-slate-300">{t('about.projectsDone')}</p>
@@ -145,7 +145,7 @@ const AboutClient = () => {
 
       {/* AI Fact Sheet (GEO Optimization) */}
       <section className="ai-fact-sheet container mx-auto px-4 py-16">
-        <h2 className="text-4xl font-bold text-gray-800 dark:text-white mb-4 text-center uppercase tracking-tight">
+        <h2 className="text-4xl font-bold text-gray-800 dark:text-white mb-4 text-center tracking-tight">
           {t('about.factSheetTitle')}
         </h2>
         <p className="text-slate-500 dark:text-slate-400 text-center max-w-2xl mx-auto mb-12 font-medium">

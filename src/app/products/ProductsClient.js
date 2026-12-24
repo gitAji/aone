@@ -24,7 +24,7 @@ const ProductsClient = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
-            className="text-5xl font-black text-slate-900 dark:text-white mb-16 text-center uppercase tracking-tighter"
+            className="text-5xl font-bold text-slate-900 dark:text-white mb-16 text-center tracking-tight"
           >
             {t('productsPage.header') || "Our Cloud Solutions"}
           </motion.h2>

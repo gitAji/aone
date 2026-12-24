@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import dynamic from "next/dynamic";
+import { MotionConfig } from "framer-motion";
 import Footer from "@/components/Footer";
 import ClientLayoutWrapper from "@/components/ClientLayoutWrapper";
 import CookieConsentManager from "@/components/CookieConsentManager";
@@ -33,6 +34,7 @@ export default function LayoutClientWrapper({ children }) {
   return (
     <LanguageProvider>
       <ThemeProvider>
+        <MotionConfig reducedMotion="user">
         {/* Needs to be inside LanguageProvider (for useLanguage). Owns the
             CookieConsent.run() call and keeps its text in sync with the
             site's EN/NO toggle -- the library injects the banner/modal
@@ -63,6 +65,7 @@ export default function LayoutClientWrapper({ children }) {
             only (checks for a fine pointer itself) -- a common "modern
             agency site" touch. */}
         <CustomCursor />
+      </MotionConfig>
       </ThemeProvider>
     </LanguageProvider>
   );

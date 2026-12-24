@@ -151,7 +151,7 @@ const ReportView = ({ report, email, onReset }) => {
                 </p>
                 <Link
                     href="/request-quote"
-                    className="inline-flex items-center justify-center gap-2 bg-gradient-to-r from-rose-500 to-amber-500 text-white font-black py-3.5 px-8 rounded-xl uppercase tracking-widest text-sm hover:scale-[1.02] active:scale-[0.98] transition-all shadow-lg shadow-rose-500/25"
+                    className="inline-flex items-center justify-center gap-2 bg-rose-600 hover:bg-rose-700 transition-colors text-white font-black py-3.5 px-8 rounded-xl uppercase tracking-widest text-sm hover:scale-[1.02] active:scale-[0.98] transition-all shadow-lg shadow-rose-500/25"
                 >
                     Get My Full Report &amp; Book a Call
                     <FaArrowRight className="text-xs" />
@@ -256,7 +256,7 @@ const FreeSeoAuditClient = () => {
                         <motion.h2
                             initial={{ opacity: 0, x: -20 }}
                             whileInView={{ opacity: 1, x: 0 }}
-                            className="text-3xl md:text-5xl font-black text-slate-900 dark:text-white mb-8 uppercase tracking-tighter"
+                            className="text-3xl md:text-5xl font-bold text-slate-900 dark:text-white mb-8 tracking-tight"
                         >
                             What&apos;s included in your <span className="text-rose-500">Free Audit?</span>
                         </motion.h2>
@@ -316,13 +316,16 @@ const FreeSeoAuditClient = () => {
                                         onSubmit={handleSubmit}
                                         className="space-y-6"
                                     >
-                                        <h3 className="text-2xl font-black text-slate-900 dark:text-white uppercase tracking-tight text-center mb-8">
+                                        <h3 className="text-2xl font-bold text-slate-900 dark:text-white tracking-tight text-center mb-8">
                                             Request Your Audit
                                         </h3>
                                         <div>
                                             <label className="block text-xs font-black uppercase tracking-widest text-slate-400 mb-2">Website URL</label>
                                             <input
                                                 type="text"
+                                                aria-label="Website URL"
+                                                inputMode="url"
+                                                autoComplete="url"
                                                 required
                                                 value={urlValue}
                                                 onChange={(e) => {
@@ -352,6 +355,8 @@ const FreeSeoAuditClient = () => {
                                             <label className="block text-xs font-black uppercase tracking-widest text-slate-400 mb-2">Work Email</label>
                                             <input
                                                 type="email"
+                                                aria-label="Work email"
+                                                autoComplete="email"
                                                 required
                                                 value={emailValue}
                                                 onChange={(e) => setEmailValue(e.target.value)}
@@ -393,7 +398,7 @@ const FreeSeoAuditClient = () => {
                                         )}
                                         <button
                                             type="submit"
-                                            className="w-full bg-gradient-to-r from-rose-500 to-amber-500 text-white font-black py-4 rounded-xl uppercase tracking-widest hover:scale-[1.02] active:scale-[0.98] transition-all shadow-lg shadow-rose-500/25"
+                                            className="w-full bg-rose-600 hover:bg-rose-700 transition-colors text-white font-black py-4 rounded-xl uppercase tracking-widest hover:scale-[1.02] active:scale-[0.98] transition-all shadow-lg shadow-rose-500/25"
                                         >
                                             Run Free Audit
                                         </button>

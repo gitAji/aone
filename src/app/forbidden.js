@@ -22,7 +22,7 @@ export default function Forbidden() {
                         <FaBan className="text-4xl" />
                     </div>
 
-                    <h1 className="text-3xl sm:text-5xl font-black text-slate-950 dark:text-white tracking-tighter mb-4 uppercase">
+                    <h1 className="text-3xl sm:text-5xl font-bold text-slate-950 dark:text-white tracking-tight mb-4">
                         403 -- Not Permitted
                     </h1>
                     <p className="text-base sm:text-lg text-slate-500 dark:text-slate-400 max-w-md mx-auto mb-10 leading-relaxed font-bold">

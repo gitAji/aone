@@ -415,7 +415,7 @@ export const translations = {
         },
         contact: {
             title: "Contact Us",
-            subtitle: "Contact us",
+            subtitle: "Tell us about your project -- we reply within 24 hours.",
             connect: "Let's connect",
             name: "Name",
             email: "Email",
@@ -956,7 +956,7 @@ export const translations = {
         },
         contact: {
             title: "Kontakt oss",
-            subtitle: "Kontakt oss",
+            subtitle: "Fortell oss om prosjektet ditt -- vi svarer innen 24 timer.",
             connect: "La oss koble sammen",
             name: "Navn",
             email: "E-post",

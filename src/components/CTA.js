@@ -88,7 +88,7 @@ const CTASection = () => {
         >
           <Link
             href="/request-quote"
-            className="group relative inline-flex items-center gap-3 px-8 py-4 bg-gradient-to-r from-rose-500 to-amber-500 text-white font-bold rounded-full text-base shadow-2xl shadow-rose-500/25 hover:shadow-rose-500/40 hover:-translate-y-1 transition-all duration-300 overflow-hidden"
+            className="group relative inline-flex items-center gap-3 px-8 py-4 bg-rose-600 hover:bg-rose-700 transition-colors text-white font-bold rounded-full text-base shadow-2xl shadow-rose-500/25 hover:shadow-rose-500/40 hover:-translate-y-1 transition-all duration-300 overflow-hidden"
           >
             <span className="relative z-10 flex items-center gap-3">
               {t('cta.button') || "Get Your Free Quote"}

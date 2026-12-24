@@ -106,11 +106,9 @@ const Projects = () => {
 
         {/* View All Button */}
         <div className="text-center mt-8 md:mt-12">
-          <Link href="/references">
-            <button className="btn-outline-gradient">
+          <Link href="/references" className="inline-flex items-center justify-center btn-outline-gradient">
               <span>{t('projects.viewAll')}</span>
-            </button>
-          </Link>
+            </Link>
         </div>
       </div>
     </section>

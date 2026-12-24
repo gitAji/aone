@@ -65,13 +65,13 @@ const PricingCard = ({ pkg, billingInterval, index }) => {
                 : 'bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800'
             }`}>
             {isRecommended && (
-                <div className="absolute -top-4 left-1/2 -translate-x-1/2 px-6 py-1.5 bg-gradient-to-r from-rose-500 to-amber-500 rounded-full text-[10px] font-black uppercase tracking-[0.2em] text-white shadow-lg z-20">
+                <div className="absolute -top-4 left-1/2 -translate-x-1/2 px-6 py-1.5 bg-rose-600 rounded-full text-[10px] font-black uppercase tracking-[0.2em] text-white shadow-lg z-20">
                     Most Popular
                 </div>
             )}
 
             <div className="mb-8">
-                <h3 className="text-2xl font-black mb-2 tracking-tight uppercase">{pkg.name}</h3>
+                <h3 className="text-2xl font-bold mb-2 tracking-tight">{pkg.name}</h3>
                 <p className={`text-sm leading-relaxed ${isRecommended ? 'text-slate-400' : 'text-slate-500 dark:text-slate-400'}`}>
                     {pkg.description}
                 </p>
@@ -90,7 +90,7 @@ const PricingCard = ({ pkg, billingInterval, index }) => {
                         </div>
                     )}
                     <div className="flex items-baseline gap-1">
-                        <span className="text-4xl md:text-5xl font-black tracking-tighter text-emerald-500 dark:text-emerald-400">
+                        <span className={`text-4xl md:text-5xl font-bold tracking-tight ${isRecommended ? 'text-white' : 'text-slate-900 dark:text-white'}`}>
                             {pkg.isCustom ? 'Custom' : `${displayPrice.toLocaleString()} NOK`}
                         </span>
                         {!pkg.isCustom && (
@@ -119,7 +119,7 @@ const PricingCard = ({ pkg, billingInterval, index }) => {
                 href={`/order?package_id=${pkg.id}&billing=${billingInterval}`}
                 className={`w-full py-4 rounded-2xl font-black text-xs uppercase tracking-[0.2em] flex items-center justify-center gap-3 transition-all duration-300 ${
                     isRecommended
-                    ? 'bg-gradient-to-r from-rose-500 to-amber-500 text-white hover:shadow-xl hover:shadow-rose-500/20 hover:scale-[1.02]'
+                    ? 'bg-rose-600 hover:bg-rose-700 transition-colors text-white hover:shadow-xl hover:shadow-rose-500/20 hover:scale-[1.02]'
                     : 'bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white hover:bg-slate-100 dark:hover:bg-slate-700'
                 }`}
             >
@@ -187,7 +187,7 @@ export default function PricingPage() {
                 {/* Add-ons Section */}
                 <div className="max-w-5xl mx-auto">
                     <div className="text-center mb-16">
-                        <h2 className="text-3xl md:text-5xl font-black mb-4 tracking-tighter uppercase inline-block bg-clip-text text-transparent bg-gradient-to-r from-rose-400 to-amber-300">
+                        <h2 className="text-3xl md:text-5xl font-bold mb-4 tracking-tight inline-block text-rose-500">
                             Power Up Your Solution
                         </h2>
                         <p className="text-slate-500 dark:text-slate-400 font-medium">
@@ -234,7 +234,7 @@ export default function PricingPage() {
                                                : `${addon.price} NOK`}
                                        </div>
                                     )}
-                                    <div className="text-lg flex flex-row font-black text-emerald-500 dark:text-emerald-400">
+                                    <div className="text-lg flex flex-row font-bold text-slate-900 dark:text-white">
                                         {billingInterval === 'monthly' && addon.monthlyPrice > 0 
                                             ? `${Math.round(addon.monthlyPrice * 0.9)} NOK` 
                                             : `${Math.round(addon.price * 0.9)} NOK`}

@@ -145,7 +145,7 @@ const SeoClient = () => {
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="text-4xl md:text-5xl font-black mb-16 text-center uppercase tracking-tighter"
+            className="text-4xl md:text-5xl font-bold mb-16 text-center tracking-tight"
           >
             {language === "no" ? "Hva som er inkludert" : "What's Included"}
           </motion.h2>
@@ -245,9 +245,9 @@ const SeoClient = () => {
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-px bg-gradient-to-r from-transparent via-slate-200 dark:via-slate-800 to-transparent" />
         <div className="container mx-auto px-6 relative z-10">
           <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="max-w-4xl mx-auto">
-            <h2 className="text-4xl md:text-6xl font-black text-slate-900 dark:text-white mb-8 tracking-tighter uppercase">
+            <h2 className="text-4xl md:text-6xl font-bold text-slate-900 dark:text-white mb-8 tracking-tight">
               {language === "no" ? "Se hvor synlig du er" : "See How Visible"}{" "}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-rose-400 to-amber-300">
+              <span className="text-rose-500">
                 {language === "no" ? "i dag" : "You Are Today"}
               </span>
             </h2>
@@ -259,7 +259,7 @@ const SeoClient = () => {
             <div className="flex flex-col sm:flex-row items-center justify-center gap-6">
               <Link
                 href="/free-seo-audit"
-                className="w-full sm:w-auto bg-gradient-to-r from-rose-500 to-amber-500 text-white py-5 px-12 rounded-full hover:scale-105 transition-all duration-300 text-xl font-black shadow-xl uppercase tracking-tighter"
+                className="w-full sm:w-auto bg-rose-600 hover:bg-rose-700 transition-colors text-white py-5 px-12 rounded-full hover:scale-105 transition-all duration-300 text-xl font-black shadow-xl uppercase tracking-tighter"
               >
                 {language === "no" ? "Gratis SEO-sjekk" : "Free SEO Audit"}
               </Link>

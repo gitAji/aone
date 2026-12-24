@@ -27,10 +27,10 @@ const AdminDashboardClient = ({ username }) => {
       <div className="max-w-5xl mx-auto">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-5 mb-8 sm:mb-10">
           <div>
-            <span className="inline-block px-3 py-1 rounded-full bg-gradient-to-r from-rose-500 to-amber-500 text-white text-[10px] font-black uppercase tracking-widest mb-2">
+            <span className="inline-block px-3 py-1 rounded-full bg-rose-600 text-white text-[10px] font-black uppercase tracking-widest mb-2">
               Admin
             </span>
-            <h1 className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white uppercase tracking-tight">Dashboard</h1>
+            <h1 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white tracking-tight">Dashboard</h1>
             <p className="text-sm text-slate-500 dark:text-slate-400 mt-1 break-all">Signed in as {username}</p>
           </div>
           <button

@@ -125,7 +125,7 @@ const AISearchShowcase = () => {
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              className="text-3xl md:text-5xl font-black text-slate-900 dark:text-white mb-6 uppercase tracking-tighter leading-tight"
+              className="text-3xl md:text-5xl font-bold text-slate-900 dark:text-white mb-6 tracking-tight leading-tight"
             >
               {t('aiSearch.title')}
             </motion.h2>
@@ -146,7 +146,7 @@ const AISearchShowcase = () => {
 
             <Link
               href="/pricing#geo"
-              className="inline-flex items-center justify-center gap-2 bg-gradient-to-r from-rose-500 to-amber-500 text-white font-black py-4 px-8 rounded-full uppercase tracking-widest text-sm hover:scale-[1.02] active:scale-[0.98] transition-all shadow-lg shadow-rose-500/25"
+              className="inline-flex items-center justify-center gap-2 bg-rose-600 hover:bg-rose-700 transition-colors text-white font-black py-4 px-8 rounded-full uppercase tracking-widest text-sm hover:scale-[1.02] active:scale-[0.98] transition-all shadow-lg shadow-rose-500/25"
             >
               {t('aiSearch.cta')}
               <FaArrowRight className="text-xs" />
@@ -184,7 +184,7 @@ const AISearchShowcase = () => {
                 {/* AI answer bubble */}
                 <div className="flex justify-start">
                   <div className="flex gap-3 max-w-[90%]">
-                    <div className="shrink-0 w-8 h-8 rounded-full bg-gradient-to-br from-rose-500 to-amber-500 flex items-center justify-center text-white">
+                    <div className="shrink-0 w-8 h-8 rounded-full bg-rose-600 flex items-center justify-center text-white">
                       <FaRobot className="text-xs" />
                     </div>
                     <div className="bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800 text-sm px-4 py-3 rounded-2xl rounded-bl-sm">
@@ -225,7 +225,7 @@ const AISearchShowcase = () => {
                   ) : (
                     <div key={i} className="flex justify-start">
                       <div className="flex gap-3 max-w-[90%]">
-                        <div className="shrink-0 w-8 h-8 rounded-full bg-gradient-to-br from-rose-500 to-amber-500 flex items-center justify-center text-white">
+                        <div className="shrink-0 w-8 h-8 rounded-full bg-rose-600 flex items-center justify-center text-white">
                           <FaRobot className="text-xs" />
                         </div>
                         <div className="bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800 text-sm text-slate-700 dark:text-slate-300 px-4 py-3 rounded-2xl rounded-bl-sm">
@@ -239,7 +239,7 @@ const AISearchShowcase = () => {
                 {isTyping && (
                   <div className="flex justify-start">
                     <div className="flex gap-3 max-w-[90%]">
-                      <div className="shrink-0 w-8 h-8 rounded-full bg-gradient-to-br from-rose-500 to-amber-500 flex items-center justify-center text-white">
+                      <div className="shrink-0 w-8 h-8 rounded-full bg-rose-600 flex items-center justify-center text-white">
                         <FaRobot className="text-xs" />
                       </div>
                       <div className="bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800 rounded-2xl rounded-bl-sm">
@@ -272,7 +272,7 @@ const AISearchShowcase = () => {
                   type="submit"
                   disabled={!input.trim() || isTyping}
                   aria-label={language === "no" ? "Send melding" : "Send message"}
-                  className="shrink-0 w-9 h-9 rounded-full bg-gradient-to-br from-rose-500 to-amber-500 text-white flex items-center justify-center disabled:opacity-40 disabled:cursor-not-allowed hover:scale-105 active:scale-95 transition-all"
+                  className="shrink-0 w-9 h-9 rounded-full bg-rose-600 hover:bg-rose-700 transition-colors text-white flex items-center justify-center disabled:opacity-40 disabled:cursor-not-allowed hover:scale-105 active:scale-95 transition-all"
                 >
                   <FaPaperPlane className="text-xs" />
                 </button>

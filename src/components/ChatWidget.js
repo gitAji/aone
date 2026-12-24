@@ -206,7 +206,7 @@ const ChatWidget = () => {
                       {m.cta && CTA_LABELS[m.cta] && (
                         <Link
                           href={m.cta}
-                          className="inline-flex items-center gap-1.5 text-xs font-bold text-white bg-gradient-to-r from-rose-500 to-amber-500 rounded-full px-4 py-2 hover:opacity-90 transition-opacity"
+                          className="inline-flex items-center gap-1.5 text-xs font-bold text-white bg-rose-600 hover:bg-rose-700 transition-colors rounded-full px-4 py-2 hover:opacity-90 transition-opacity"
                         >
                           {CTA_LABELS[m.cta][isNo ? "no" : "en"]}
                           <FaArrowRight className="text-[10px]" />

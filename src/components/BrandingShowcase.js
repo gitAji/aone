@@ -59,7 +59,7 @@ const BrandingShowcase = () => {
                             Design Atelier portfolio
                         </motion.span>
                         <motion.h2 
-                            className="text-4xl md:text-5xl font-bold text-slate-900 dark:text-white leading-[1.1] tracking-tight font-clash uppercase"
+                            className="text-4xl md:text-5xl font-bold text-slate-900 dark:text-white leading-[1.1] tracking-tight font-clash"
                             initial={{ opacity: 0, y: 20 }}
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true }}
@@ -100,7 +100,7 @@ const BrandingShowcase = () => {
                                     <span className="text-rose-400 text-[10px] font-black uppercase tracking-[0.3em]">
                                         {project.category}
                                     </span>
-                                    <h3 className="text-white text-3xl font-black tracking-tighter leading-none italic uppercase">
+                                    <h3 className="text-white text-3xl font-bold tracking-tight leading-none italic">
                                         {project.name}
                                     </h3>
                                     <div className="h-[2px] w-12 bg-rose-500 mt-4 origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-500" />

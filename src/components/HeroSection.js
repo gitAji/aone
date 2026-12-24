@@ -72,7 +72,7 @@ const HeroSection = ({ isHomePage = false, title, subtitle }) => {
   }, [isHomePage, phrases.length]);
 
   return (
-    <section className={`relative flex items-center justify-center overflow-hidden ${isHomePage ? 'min-h-[100vh] pt-40 md:pt-40 pb-40' : 'min-h-[60vh] pt-32'} bg-slate-50 dark:bg-[#020617]`}>
+    <section className={`relative flex items-center justify-center overflow-hidden ${isHomePage ? 'min-h-[100vh] pt-40 md:pt-40 pb-40' : 'pt-40 pb-20 md:pt-48 md:pb-24'} bg-slate-50 dark:bg-[#020617]`}>
       
       {/* Calm, mostly-neutral backdrop -- the AnimatedGrid's quiet dotted
           network plus a single soft, barely-there warm-gray wash (no

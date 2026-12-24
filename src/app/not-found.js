@@ -56,7 +56,7 @@ export default function NotFound() {
                         <FaFrownOpen className="text-4xl animate-bounce" />
                     </div>
 
-                    <h1 className="text-4xl sm:text-6xl font-black text-slate-950 dark:text-white tracking-tighter mb-4 uppercase">
+                    <h1 className="text-4xl sm:text-6xl font-bold text-slate-950 dark:text-white tracking-tight mb-4">
                         404 Page Not Found
                     </h1>
                     <p className="text-base sm:text-lg text-slate-500 dark:text-slate-400 max-w-lg mx-auto mb-10 leading-relaxed font-bold">
