@@ -159,20 +159,21 @@ const ContactPage = () => {
               <div className="space-y-6 text-gray-800 dark:text-slate-300">
                 <div className="flex items-center">
                   <FaPhone className="text-rose-500 text-2xl mr-4" />
-                  <p>40071654</p>
+                  <a href="tel:40071654" className="py-2 hover:text-rose-600 transition-colors">400 71 654</a>
                 </div>
                 <div className="flex items-center">
                   <FaEnvelope className="text-rose-500 text-2xl mr-4" />
-                  <p>info@aone.no</p>
+                  <a href="mailto:info@aone.no" className="py-2 hover:text-rose-600 transition-colors">info@aone.no</a>
                 </div>
               </div>
 
               <div className="mt-12">
-                <h3 className="text-2xl font-bold text-gray-800 mb-6 text-center">
+                <h3 className="text-2xl font-bold text-gray-800 dark:text-white mb-6 text-center">
                   {t('contact.followUs')}
                 </h3>
                 <div className="flex justify-center space-x-6">
                   <a
+                    aria-label="Aone on Facebook"
                     href="https://www.facebook.com/profile.php?id=100063719223439"
                     target="_blank"
                     rel="noopener noreferrer"
@@ -181,6 +182,7 @@ const ContactPage = () => {
                     <FaFacebook className="text-4xl" />
                   </a>
                   <a
+                    aria-label="Aone on Instagram"
                     href="https://www.instagram.com/aone.no/"
                     target="_blank"
                     rel="noopener noreferrer"

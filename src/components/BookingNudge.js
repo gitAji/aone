@@ -75,10 +75,10 @@ export default function BookingNudge() {
           </div>
 
           <Link href="/free-consultation" onClick={close} className="block mt-3">
-            <button className="w-full flex items-center justify-center gap-2 bg-rose-600 hover:bg-rose-700 text-white text-sm font-bold py-2.5 rounded-xl shadow-md shadow-rose-500/20 transition-all duration-300">
+            <span className="w-full flex items-center justify-center gap-2 bg-rose-600 hover:bg-rose-700 text-white text-sm font-bold py-2.5 rounded-xl shadow-md shadow-rose-500/20 transition-all duration-300">
               <span>{isNo ? "Book en gratis samtale" : "Book a free call"}</span>
               <FaArrowRight className="text-xs" />
-            </button>
+            </span>
           </Link>
         </motion.div>
       )}

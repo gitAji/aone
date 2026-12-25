@@ -15,7 +15,7 @@ const Section = ({ title, children, id }) => (
   >
     <div className="flex items-center gap-4 mb-6">
       <div className="h-[2px] w-8 bg-rose-500 rounded-full"></div>
-      <h2 className="text-2xl md:text-3xl font-black text-slate-900 dark:text-white tracking-tight uppercase">
+      <h2 className="text-2xl md:text-3xl font-bold text-slate-900 dark:text-white tracking-tight">
         {title}
       </h2>
     </div>

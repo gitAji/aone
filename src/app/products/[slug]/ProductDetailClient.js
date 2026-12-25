@@ -37,7 +37,7 @@ const ProductDetailClient = ({ product, prevProduct, nextProduct }) => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
-            className="text-4xl font-black text-slate-900 dark:text-white mb-8 text-center uppercase tracking-tighter"
+            className="text-4xl font-bold text-slate-900 dark:text-white mb-8 text-center tracking-tight"
           >
             {product.title}
           </motion.h2>
@@ -139,7 +139,7 @@ const ProductDetailClient = ({ product, prevProduct, nextProduct }) => {
           transition={{ duration: 0.5 }}
           className="container mx-auto px-6"
         >
-          <h2 className="text-4xl md:text-5xl font-black mb-6 uppercase tracking-tighter">
+          <h2 className="text-4xl md:text-5xl font-bold mb-6 tracking-tight">
             {t('projectDetail.ctaTitle') || "Klar til å løfte din digitale tilstedeværelse?"}
           </h2>
           <p className="text-xl text-slate-300 mb-10 max-w-2xl mx-auto">

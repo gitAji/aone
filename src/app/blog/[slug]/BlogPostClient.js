@@ -136,7 +136,7 @@ const BlogPostClient = ({ article, relatedArticles = [] }) => {
                 </div>
                 <Link
                   href="/contact"
-                  className="inline-flex items-center justify-center rounded-full bg-gradient-to-r from-rose-500 to-orange-500 text-white font-bold text-sm px-6 py-3 hover:opacity-90 transition-opacity"
+                  className="inline-flex items-center justify-center rounded-full bg-rose-600 hover:bg-rose-700 transition-colors text-white font-bold text-sm px-6 py-3 hover:opacity-90 transition-opacity"
                 >
                   {s.ctaButton}
                 </Link>
@@ -150,7 +150,7 @@ const BlogPostClient = ({ article, relatedArticles = [] }) => {
               <p className="text-sm text-slate-600 dark:text-slate-400 mb-5">{s.sideCtaBody}</p>
               <Link
                 href="/free-seo-audit"
-                className="block text-center rounded-full bg-gradient-to-r from-rose-500 to-orange-500 text-white font-bold text-sm px-6 py-3 hover:opacity-90 transition-opacity mb-4"
+                className="block text-center rounded-full bg-rose-600 hover:bg-rose-700 transition-colors text-white font-bold text-sm px-6 py-3 hover:opacity-90 transition-opacity mb-4"
               >
                 {s.sideCtaButton}
               </Link>

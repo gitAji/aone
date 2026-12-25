@@ -57,7 +57,7 @@ function SigningCompleteContent() {
                             <p className="text-slate-600 dark:text-slate-400">Your agreement is legally binding. You can now proceed to payment.</p>
                             <button
                                 onClick={() => router.push(`/order?step=5&order_id=${orderId}`)}
-                                className="w-full py-4 bg-gradient-to-r from-rose-500 to-orange-500 text-white rounded-xl font-bold shadow-lg shadow-rose-500/20 hover:scale-[1.02] transition-all"
+                                className="w-full py-4 bg-rose-600 hover:bg-rose-700 transition-colors text-white rounded-xl font-bold shadow-lg shadow-rose-500/20 hover:scale-[1.02] transition-all"
                             >
                                 Proceed to Payment
                             </button>

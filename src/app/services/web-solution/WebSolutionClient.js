@@ -32,7 +32,7 @@ const WebSolutionClient = () => {
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="text-4xl md:text-5xl font-black text-slate-900 dark:text-white mb-8 uppercase tracking-tighter"
+          className="text-4xl md:text-5xl font-bold text-slate-900 dark:text-white mb-8 tracking-tight"
         >
           Why One Team, One Package
         </motion.h2>
@@ -85,7 +85,7 @@ const WebSolutionClient = () => {
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="text-4xl md:text-5xl font-black mb-16 text-center uppercase tracking-tighter"
+            className="text-4xl md:text-5xl font-bold mb-16 text-center tracking-tight"
           >
             Everything in the Web Solution
           </motion.h2>
@@ -131,8 +131,8 @@ const WebSolutionClient = () => {
             viewport={{ once: true }}
             className="max-w-4xl mx-auto"
           >
-            <h2 className="text-4xl md:text-6xl font-black text-slate-900 dark:text-white mb-8 tracking-tighter uppercase">
-              Ready to build something <span className="text-transparent bg-clip-text bg-gradient-to-r from-rose-400 to-amber-300">extraordinary?</span>
+            <h2 className="text-4xl md:text-6xl font-bold text-slate-900 dark:text-white mb-8 tracking-tight">
+              Ready to build something <span className="text-rose-500">extraordinary?</span>
             </h2>
             <p className="text-xl md:text-2xl text-slate-600 dark:text-slate-400 mb-12 font-medium leading-relaxed">
               One team designing your site, your interface, and your brand together.
@@ -141,7 +141,7 @@ const WebSolutionClient = () => {
             <div className="flex flex-col sm:flex-row items-center justify-center gap-6">
               <Link
                 href="/pricing"
-                className="w-full sm:w-auto bg-gradient-to-r from-rose-500 to-amber-500 text-white py-5 px-12 rounded-full hover:scale-105 transition-all duration-300 text-xl font-black shadow-xl uppercase tracking-tighter"
+                className="w-full sm:w-auto bg-rose-600 hover:bg-rose-700 transition-colors text-white py-5 px-12 rounded-full hover:scale-105 transition-all duration-300 text-xl font-black shadow-xl uppercase tracking-tighter"
               >
                 Get Started
               </Link>

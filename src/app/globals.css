@@ -24,9 +24,9 @@
   --hero-highlight: var(--primary-color);
 
   /* Modern Gradient Tokens */
-  --grad-1: #f43f5e;
-  --grad-2: #fbbf24;
-  --grad-3: #3b82f6;
+  --grad-1: #e11d48;
+  --grad-2: #f43f5e;
+  --grad-3: #fb7185;
 
   /* Spacing */
   --section-spacing: 8rem;
@@ -325,8 +325,11 @@ body.no-scroll {
     margin-bottom: 1.25rem;
     line-height: 1.15;
     font-weight: 700;
-    color: var(--text-color);
+    /* inherit, not --text-color: headings inside dark sections/cards must
+       pick up that surface's light text instead of rendering dark-on-dark. */
+    color: inherit;
     letter-spacing: -0.025em;
+    text-wrap: balance;
   }
 
   h1 {
@@ -599,46 +602,35 @@ body.no-scroll {
   user-select: none;
 }
 
-/* Primary Gradient Button */
+/* Primary button -- one solid accent sitewide. Class names kept for
+   existing markup; the old red/yellow/blue gradient failed text contrast. */
 .btn-primary,
 .btn-gradient-primary,
 .btn-premium-gradient {
-  background: linear-gradient(to right, #ef4444, #eab308, #3b82f6); /* from-red-500 via-yellow-500 to-blue-500 */
-  background-size: 200% auto;
-  color: white;
+  background: #e11d48;
+  color: #fff;
   border: none;
-  box-shadow: 0 10px 25px -5px rgba(239, 68, 68, 0.4);
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  font-weight: 700;
+  font-weight: 600;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border-radius: 0.5rem; /* rounded-lg */
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  position: relative;
-  overflow: hidden;
+  gap: 0.5rem;
+  min-height: 44px;
+  border-radius: 0.75rem;
+  transition: background-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .btn-premium-gradient {
   width: 100%;
-  padding: 1rem 2rem;
-  font-size: 1.25rem; /* text-xl */
+  padding: 0.875rem 2rem;
+  font-size: 1.0625rem;
 }
 
 .btn-primary:hover,
 .btn-gradient-primary:hover,
 .btn-premium-gradient:hover {
-  background-position: right center;
-  transform: translateY(-3px) scale(1.05);
-  box-shadow: 0 20px 35px -10px rgba(239, 68, 68, 0.5);
-}
-
-.btn-primary:active,
-.btn-gradient-primary:active,
-.btn-premium-gradient:active {
-  transform: translateY(-1px) scale(0.98);
+  background: #be123c;
+  box-shadow: 0 10px 24px -10px rgba(225, 29, 72, 0.55);
 }
 
 .btn-primary:disabled,
@@ -646,33 +638,7 @@ body.no-scroll {
 .btn-premium-gradient:disabled {
   opacity: 0.5;
   cursor: not-allowed;
-  transform: none;
   box-shadow: none;
-}
-
-/* Shine effect for primary button */
-.btn-primary::after,
-.btn-gradient-primary::after,
-.btn-premium-gradient::after {
-  content: '';
-  position: absolute;
-  top: -50%;
-  left: -50%;
-  width: 200%;
-  height: 200%;
-  background: linear-gradient(to bottom right, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.2) 50%, rgba(255, 255, 255, 0) 100%);
-  transform: rotate(45deg);
-  transition: all 0.8s ease;
-  z-index: -1;
-  opacity: 0;
-}
-
-.btn-primary:not(:disabled):hover::after,
-.btn-gradient-primary:not(:disabled):hover::after,
-.btn-premium-gradient:not(:disabled):hover::after {
-  opacity: 1;
-  left: 100%;
-  top: 100%;
 }
 
 /* Secondary Button */
@@ -1575,4 +1541,25 @@ html.custom-cursor-active #cc-main [role="switch"] {
 }
 .blog-content li {
   margin-bottom: 0.5em;
+}
+/* Visible keyboard focus everywhere */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid #e11d48;
+  outline-offset: 2px;
+}
+
+/* The footer is dark in both themes, so the logo is always the light version */
+.footer .logo-img {
+  filter: invert(1) brightness(100);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

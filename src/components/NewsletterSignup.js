@@ -76,6 +76,8 @@ const NewsletterSignup = ({ source = "blog" }) => {
           <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-3 justify-center">
             <input
               type="email"
+              aria-label={s.title}
+              autoComplete="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder={s.placeholder}

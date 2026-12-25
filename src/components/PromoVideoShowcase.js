@@ -64,10 +64,10 @@ const PromoVideoShowcase = () => {
             {isNo ? "Se det i aksjon" : "See it in action"}
           </p>
           <Link href="/services/ai-solution" className="shrink-0">
-            <button className="flex items-center gap-2.5 bg-white hover:bg-rose-50 text-slate-900 text-sm font-bold px-5 py-3 rounded-full shadow-xl transition-all duration-300 hover:-translate-y-0.5">
+            <span className="flex items-center gap-2.5 bg-white hover:bg-rose-50 text-slate-900 text-sm font-bold px-5 py-3 rounded-full shadow-xl transition-all duration-300 hover:-translate-y-0.5">
               <span>{isNo ? "Utforsk AI-automasjon" : "Explore AI automation"}</span>
               <FaArrowRight className="text-xs" />
-            </button>
+            </span>
           </Link>
         </div>
       </div>

@@ -26,14 +26,14 @@ const ProjectDetailClient = ({ project, prevProject, nextProject }) => {
 
       <div className="container mx-auto px-4 py-4 flex justify-between items-center">
         <Link href={prevProject.projectLink} passHref>
-          <button className="flex items-center text-gray-800 hover:text-blue-600 transition-colors duration-300">
+          <span className="flex items-center text-gray-800 hover:text-blue-600 transition-colors duration-300">
             <FaArrowLeft className="mr-2" /> {prevTitle}
-          </button>
+          </span>
         </Link>
         <Link href={nextProject.projectLink} passHref>
-          <button className="flex items-center text-gray-800 hover:text-blue-600 transition-colors duration-300">
+          <span className="flex items-center text-gray-800 hover:text-blue-600 transition-colors duration-300">
             {nextTitle} <FaArrowRight className="ml-2" />
-          </button>
+          </span>
         </Link>
       </div>
 

@@ -172,7 +172,7 @@ function SuccessPageContent() {
                 <div className="w-16 h-16 bg-rose-500/10 text-rose-500 rounded-full flex items-center justify-center mb-6">
                     <FaInfoCircle className="text-3xl" />
                 </div>
-                <h1 className="text-2xl font-black text-slate-900 dark:text-white uppercase mb-2">Order Lookup Failed</h1>
+                <h1 className="text-2xl font-bold text-slate-900 dark:text-white mb-2">Order Lookup Failed</h1>
                 <p className="text-slate-500 dark:text-slate-400 max-w-md mb-8 text-sm">{error}</p>
                 <Link href="/" className="px-8 py-3 bg-slate-900 dark:bg-white text-white dark:text-slate-900 rounded-xl font-bold text-sm">
                     Back to Home
@@ -189,7 +189,7 @@ function SuccessPageContent() {
         return (
             <div className="min-h-screen bg-slate-50 dark:bg-slate-950 flex flex-col items-center justify-center px-6 text-center gap-4">
                 <FaClock className="text-4xl text-amber-500" />
-                <h1 className="text-2xl font-black text-slate-900 dark:text-white uppercase">Confirming Your Payment</h1>
+                <h1 className="text-2xl font-bold text-slate-900 dark:text-white">Confirming Your Payment</h1>
                 <p className="text-slate-500 dark:text-slate-400 max-w-md text-sm">
                     {"We're still waiting on final confirmation from Stripe -- this page will update automatically. If this doesn't resolve within a couple of minutes, check your email or contact us with your reference: "}<span className="font-mono">{orderId}</span>.
                 </p>
@@ -214,7 +214,7 @@ function SuccessPageContent() {
                         <FaCheck className="text-4xl stroke-[4]" />
                     </div>
 
-                    <h1 className="text-3xl font-black text-slate-950 dark:text-white mb-2 uppercase tracking-tight">Order Confirmed</h1>
+                    <h1 className="text-3xl font-bold text-slate-950 dark:text-white mb-2 tracking-tight">Order Confirmed</h1>
                     <p className="text-slate-500 dark:text-slate-400 mb-10 text-sm">
                         Thank you, {formData.name || 'valued customer'}. Your order has been registered successfully.
                     </p>

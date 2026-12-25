@@ -23,7 +23,7 @@ export default function Error({ error, reset }) {
                     <FaExclamationTriangle className="text-4xl" />
                 </div>
 
-                <h1 className="text-2xl md:text-3xl font-black text-slate-900 dark:text-white uppercase mb-4 tracking-tight">
+                <h1 className="text-2xl md:text-3xl font-bold text-slate-900 dark:text-white mb-4 tracking-tight">
                     Something went wrong
                 </h1>
                 <p className="text-slate-500 dark:text-slate-400 mb-8 text-sm md:text-base leading-relaxed">
